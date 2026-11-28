@@ -58,6 +58,6 @@ broken$core$label <- NULL
 try(assert_ggseg_atlas(broken))
 #> Error in eval(expr, envir) : 
 #>   `broken` is a <ggseg_atlas> with an invalid structure.
-#> Caused by error in `validate_ggseg_atlas_inputs()`:
+#> Caused by error in `assert_atlas_core()`:
 #> ! `core` must contain columns: label.
 ```

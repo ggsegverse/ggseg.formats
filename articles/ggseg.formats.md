@@ -86,10 +86,11 @@ atlas_type(dk())
 [`atlas_name()`](https://ggsegverse.github.io/ggseg.formats/reference/atlas_name.md)
 is the short name an atlas is published and looked up under, and
 [`atlas_type()`](https://ggsegverse.github.io/ggseg.formats/reference/atlas_type.md)
-is one of the values `atlas_types()` returns: `"cortical"`,
-`"subcortical"`, `"tract"`, `"cerebellar"` or `"wm"`. The type is not
-stored separately from the class — it is read off it, so the two cannot
-disagree.
+is one of the values
+[`atlas_types()`](https://ggsegverse.github.io/ggseg.formats/reference/atlas_types.md)
+returns: `"cortical"`, `"subcortical"`, `"tract"`, `"cerebellar"` or
+`"wm"`. The type is not stored separately from the class — it is read
+off it, so the two cannot disagree.
 
 [`atlas_palette()`](https://ggsegverse.github.io/ggseg.formats/reference/atlas_palette.md)
 is a named character vector mapping labels to hex colours:

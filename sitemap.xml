@@ -16,6 +16,7 @@
 <url><loc>https://ggsegverse.github.io/ggseg.formats/reference/as_polygon_atlas.html</loc></url>
 <url><loc>https://ggsegverse.github.io/ggseg.formats/reference/as_sf_atlas.html</loc></url>
 <url><loc>https://ggsegverse.github.io/ggseg.formats/reference/aseg.html</loc></url>
+<url><loc>https://ggsegverse.github.io/ggseg.formats/reference/assert_atlas_core.html</loc></url>
 <url><loc>https://ggsegverse.github.io/ggseg.formats/reference/assert_ggseg_atlas.html</loc></url>
 <url><loc>https://ggsegverse.github.io/ggseg.formats/reference/atlas_centerlines.html</loc></url>
 <url><loc>https://ggsegverse.github.io/ggseg.formats/reference/atlas_context.html</loc></url>
@@ -41,6 +42,7 @@
 <url><loc>https://ggsegverse.github.io/ggseg.formats/reference/atlas_sf.html</loc></url>
 <url><loc>https://ggsegverse.github.io/ggseg.formats/reference/atlas_structure_reorder.html</loc></url>
 <url><loc>https://ggsegverse.github.io/ggseg.formats/reference/atlas_type.html</loc></url>
+<url><loc>https://ggsegverse.github.io/ggseg.formats/reference/atlas_types.html</loc></url>
 <url><loc>https://ggsegverse.github.io/ggseg.formats/reference/atlas_undrawn.html</loc></url>
 <url><loc>https://ggsegverse.github.io/ggseg.formats/reference/atlas_vertices.html</loc></url>
 <url><loc>https://ggsegverse.github.io/ggseg.formats/reference/atlas_views.html</loc></url>
@@ -60,7 +62,7 @@
 <url><loc>https://ggsegverse.github.io/ggseg.formats/reference/ggseg_data_cortical.html</loc></url>
 <url><loc>https://ggsegverse.github.io/ggseg.formats/reference/ggseg_data_subcortical.html</loc></url>
 <url><loc>https://ggsegverse.github.io/ggseg.formats/reference/ggseg_data_tract.html</loc></url>
-<url><loc>https://ggsegverse.github.io/ggseg.formats/reference/ggseg_data_wm.html</loc></url>
+<url><loc>https://ggsegverse.github.io/ggseg.formats/reference/ggseg_data_white_matter.html</loc></url>
 <url><loc>https://ggsegverse.github.io/ggseg.formats/reference/has_atlas_geometry.html</loc></url>
 <url><loc>https://ggsegverse.github.io/ggseg.formats/reference/index.html</loc></url>
 <url><loc>https://ggsegverse.github.io/ggseg.formats/reference/is_atlas_class.html</loc></url>
