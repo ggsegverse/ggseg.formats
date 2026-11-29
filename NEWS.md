@@ -1,5 +1,8 @@
 # ggseg.formats
 
+- The `hemi` vocabulary and its source spellings are each written once
+  internally, so the three validators that enforce them cannot disagree about
+  what `mid` means.
 - Breaking, with a deprecation path: the atlas type `"wm"` is now
   `"white_matter"`, because the abbreviation reads as jargon next to `tract`
   and hides exactly the distinction a reader needs. `ggseg_data_wm()` and
