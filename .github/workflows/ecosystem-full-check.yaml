@@ -33,6 +33,14 @@ on:
         description: 'ggseg3d branch/tag/SHA'
         required: true
         default: 'main'
+      ggsegmeshes_repo:
+        description: 'ggseg.meshes repo (owner/repo)'
+        required: true
+        default: 'ggsegverse/ggseg.meshes'
+      ggsegmeshes_ref:
+        description: 'ggseg.meshes branch/tag/SHA'
+        required: true
+        default: 'main'
       ggsegextra_repo:
         description: 'ggseg.extra repo (owner/repo)'
         required: true
@@ -82,6 +90,13 @@ jobs:
           repository: ${{ inputs.ggseg_repo || 'ggsegverse/ggseg' }}
           ref: ${{ inputs.ggseg_ref || 'main' }}
           path: ggseg
+
+      - name: Checkout ggseg.meshes
+        uses: actions/checkout@v6
+        with:
+          repository: ${{ inputs.ggsegmeshes_repo || 'ggsegverse/ggseg.meshes' }}
+          ref: ${{ inputs.ggsegmeshes_ref || 'main' }}
+          path: ggseg.meshes
 
       - name: Checkout ggseg3d
         uses: actions/checkout@v6
@@ -136,6 +151,16 @@ jobs:
       - name: Install ggseg
         run: |
           pak::local_install("ggseg")
+        shell: Rscript {0}
+
+      - name: Install ggseg.meshes dependencies
+        run: |
+          pak::local_install_deps("ggseg.meshes", dependencies = TRUE)
+        shell: Rscript {0}
+
+      - name: Install ggseg.meshes
+        run: |
+          pak::local_install("ggseg.meshes")
         shell: Rscript {0}
 
       - name: Install ggseg3d dependencies
