@@ -48,7 +48,6 @@ describe("ggseg_data_cortical", {
   })
 
   it("creates ggseg_data_cortical with both sf and vertices", {
-    skip_if_not_installed("sf")
     sf_geom <- sf::st_sf(
       label = "lh_frontal",
       view = "lateral",
@@ -98,7 +97,6 @@ describe("ggseg_data_subcortical", {
   })
 
   it("creates ggseg_data_subcortical with both sf and meshes", {
-    skip_if_not_installed("sf")
     sf_geom <- sf::st_sf(
       label = "hippocampus",
       view = "axial",
@@ -182,7 +180,6 @@ describe("ggseg_data_tract", {
   })
 
   it("creates ggseg_data_tract with sf geometry", {
-    skip_if_not_installed("sf")
     sf_geom <- sf::st_sf(
       label = "cst_left",
       view = "sagittal",
@@ -291,7 +288,6 @@ describe("compute_tangents", {
 
 describe("print methods", {
   it("prints ggseg_data_cortical with sf and vertices", {
-    skip_if_not_installed("sf")
     sf_geom <- sf::st_sf(
       label = "lh_frontal",
       view = "lateral",
@@ -306,7 +302,6 @@ describe("print methods", {
   })
 
   it("prints ggseg_data_subcortical with sf and meshes", {
-    skip_if_not_installed("sf")
     sf_geom <- sf::st_sf(
       label = "hippocampus",
       view = "axial",
@@ -371,7 +366,6 @@ describe("print methods", {
   })
 
   it("prints ggseg_data_cerebellar with sf and vertices", {
-    skip_if_not_installed("sf")
     sf_geom <- sf::st_sf(
       label = "left_I-IV",
       view = "flatmap",
@@ -389,7 +383,6 @@ describe("print methods", {
   })
 
   it("prints ggseg_data_cerebellar without vertices", {
-    skip_if_not_installed("sf")
     sf_geom <- sf::st_sf(
       label = "left_I-IV",
       view = "flatmap",
@@ -402,7 +395,6 @@ describe("print methods", {
   })
 
   it("prints ggseg_data_tract with sf and centerlines", {
-    skip_if_not_installed("sf")
     sf_geom <- sf::st_sf(
       label = "cst_left",
       view = "sagittal",
@@ -434,7 +426,6 @@ describe("ggseg_data_cerebellar", {
   })
 
   it("creates ggseg_data_cerebellar with sf", {
-    skip_if_not_installed("sf")
     sf_geom <- sf::st_sf(
       label = "left_I-IV",
       view = "flatmap",
@@ -449,7 +440,6 @@ describe("ggseg_data_cerebellar", {
   })
 
   it("creates ggseg_data_cerebellar with both sf and vertices", {
-    skip_if_not_installed("sf")
     sf_geom <- sf::st_sf(
       label = "left_I-IV",
       view = "flatmap",

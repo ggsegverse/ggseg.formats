@@ -26,7 +26,6 @@ describe("validate_sf", {
   })
 
   it("stores sfc-backed sf geometry as the geom slot", {
-    skip_if_not_installed("sf")
     geom <- sf::st_sfc(
       make_polygon()
     )
@@ -38,7 +37,6 @@ describe("validate_sf", {
   })
 
   it("coerces a data.frame with sfc geometry to sf", {
-    skip_if_not_installed("sf")
     geom <- sf::st_sfc(make_polygon())
     df <- as.data.frame(
       sf::st_sf(label = "test", view = "lateral", geometry = geom)
@@ -51,7 +49,6 @@ describe("validate_sf", {
   })
 
   it("errors when geometry is empty", {
-    skip_if_not_installed("sf")
     withr::local_options(lifecycle_verbosity = "quiet")
     sf_bad <- sf::st_sf(
       label = c("region1", "region2"),

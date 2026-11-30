@@ -1,6 +1,5 @@
 describe("attach_sfc()", {
   it("builds a frame sf's own accessors accept", {
-    skip_if_not_installed("sf")
     sf_data <- atlas_sf(dk())
     geometry <- sf_data$geometry
     attrs <- sf_data
@@ -49,7 +48,6 @@ describe("attach_sfc()", {
 
 describe("reorder_sfc()", {
   it("permutes and keeps every sfc attribute", {
-    skip_if_not_installed("sf")
     geometry <- atlas_sf(dk())$geometry
     i <- rev(seq_along(geometry))
 
@@ -61,7 +59,6 @@ describe("reorder_sfc()", {
   })
 
   it("carries a repeated position, as a join expanding rows would", {
-    skip_if_not_installed("sf")
     geometry <- atlas_sf(dk())$geometry
 
     out <- reorder_sfc(geometry, c(1L, 1L, 2L))

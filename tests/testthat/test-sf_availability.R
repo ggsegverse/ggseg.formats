@@ -15,7 +15,6 @@ describe("has_sf()", {
 
 describe("require_sf()", {
   it("returns invisible TRUE when sf is installed", {
-    skip_if_not_installed("sf")
     expect_invisible(require_sf("an operation"))
     expect_true(require_sf("an operation"))
   })
