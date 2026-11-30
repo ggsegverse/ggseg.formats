@@ -62,7 +62,8 @@
 <code>legacy_region_map</code> changes that remap an existing label, rather than only adding new ones — that silently rewrites other people’s published figures</li>
 <li>An exported function’s signature, defaults, or return type changing without deprecation</li>
 <li>A new branch or changed behaviour with no test exercising it</li>
-<li>A new hard dependency in <code>Imports</code> that isn’t justified in the PR description. The package deliberately keeps <code>sf</code> in <code>Suggests</code> — moving it, or making any code path require it unconditionally, is a break (see <code>R/sf_availability.R</code>)</li>
+<li>A new hard dependency in <code>Imports</code> that isn’t justified in the PR description. The package deliberately keeps <code>sf</code> in <code>Suggests</code> — moving it, or making any code path require it unconditionally, is a break (see <code>R/sf_availability.R</code>). The rule governs the package, not its tests: the suite requires <code>sf</code> and no longer runs without it, so the no-sf path is asserted by mocking <code>has_sf()</code> in <code>tests/testthat/test-sf_availability.R</code> rather than by the suite surviving an install without <code>sf</code>
+</li>
 <li>Locale- or platform-dependent behaviour in region sorting or label comparison</li>
 <li>Anything that makes <code>R CMD check</code> fail or adds a CRAN NOTE</li>
 </ul></div>

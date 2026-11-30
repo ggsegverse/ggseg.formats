@@ -42,7 +42,11 @@ Report these as **Important**:
 - A new hard dependency in `Imports` that isn’t justified in the PR
   description. The package deliberately keeps `sf` in `Suggests` —
   moving it, or making any code path require it unconditionally, is a
-  break (see `R/sf_availability.R`)
+  break (see `R/sf_availability.R`). The rule governs the package, not
+  its tests: the suite requires `sf` and no longer runs without it, so
+  the no-sf path is asserted by mocking `has_sf()` in
+  `tests/testthat/test-sf_availability.R` rather than by the suite
+  surviving an install without `sf`
 - Locale- or platform-dependent behaviour in region sorting or label
   comparison
 - Anything that makes `R CMD check` fail or adds a CRAN NOTE
