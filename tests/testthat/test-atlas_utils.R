@@ -605,7 +605,6 @@ describe("atlas_view_keep", {
 
 describe("atlas_region_op", {
   make_op_atlas <- function() {
-    skip_if_not_installed("sf")
     outer <- sf::st_polygon(list(matrix(
       c(0, 0, 10, 0, 10, 10, 0, 10, 0, 0),
       ncol = 2,
@@ -637,7 +636,6 @@ describe("atlas_region_op", {
   }
 
   area_of <- function(atlas, lbl) {
-    skip_if_not_installed("sf")
     g <- atlas_data(atlas)$geom$geometry[atlas_data(atlas)$geom$label == lbl]
     as.numeric(sum(sf::st_area(g)))
   }
@@ -775,7 +773,6 @@ describe("atlas_region_op", {
   })
 
   it("operates on a polygon-only atlas and stays polygon-only", {
-    skip_if_not_installed("sf")
     poly <- as_polygon_atlas(make_op_atlas())
     expect_null(atlas_data(poly)$sf)
 
@@ -797,7 +794,6 @@ describe("atlas_region_op", {
   })
 
   it("matches sf-backed and polygon-only results", {
-    skip_if_not_installed("sf")
     sf_res <- atlas_region_op(
       make_op_atlas(),
       "cortex",
@@ -1973,7 +1969,6 @@ describe("atlas_view_gather", {
   })
 
   it("keeps cortical hemi+view groups spatially coherent", {
-    skip_if_not_installed("sf")
     atlas <- make_cortical_hemi_atlas()
     result <- atlas_view_gather(atlas)
 
@@ -2037,7 +2032,6 @@ describe("atlas_view_reorder", {
   }
 
   it("reorders cortical views with hemi sub-groups", {
-    skip_if_not_installed("sf")
     atlas <- make_cortical_hemi_atlas()
     result <- atlas_view_reorder(atlas, c("medial", "lateral"))
 
@@ -2716,7 +2710,6 @@ describe("guess_type edge cases", {
   }
 
   it("falls back to the legacy bare $sf slot when $data is not unified", {
-    skip_if_not_installed("sf")
     legacy <- structure(
       list(
         atlas = "old",
@@ -2792,7 +2785,6 @@ describe("atlas_region_remove with no sf data", {
 
 describe("atlas_region_op edge cases", {
   make_sq <- function(x, y, s = 2) {
-    skip_if_not_installed("sf")
     sf::st_polygon(list(matrix(
       c(x, y, x + s, y, x + s, y + s, x, y + s, x, y),
       ncol = 2,
@@ -2801,7 +2793,6 @@ describe("atlas_region_op edge cases", {
   }
 
   make_simple_op_atlas <- function() {
-    skip_if_not_installed("sf")
     sf_geom <- sf::st_sf(
       label = c("cortex", "wm"),
       view = c("v1", "v1"),
@@ -2884,7 +2875,6 @@ describe("atlas_region_op edge cases", {
   })
 
   it("skips views with no x geometry but keeps views with both", {
-    skip_if_not_installed("sf")
     sf_geom <- sf::st_sf(
       label = c("a", "b", "b"),
       view = c("v1", "v1", "v2"),
@@ -2911,7 +2901,6 @@ describe("atlas_region_op edge cases", {
   })
 
   it("intersects per view, dropping views with only x", {
-    skip_if_not_installed("sf")
     sf_geom <- sf::st_sf(
       label = c("a", "b", "a"),
       view = c("v1", "v1", "v2"),
@@ -2941,7 +2930,6 @@ describe("atlas_region_op edge cases", {
 
 describe("atlas_context_remove edge cases", {
   make_sq <- function(x, y, s = 2) {
-    skip_if_not_installed("sf")
     sf::st_polygon(list(matrix(
       c(x, y, x + s, y, x + s, y + s, x, y + s, x, y),
       ncol = 2,
@@ -3063,7 +3051,6 @@ describe("atlas_region_contextual on a polygon atlas", {
 
 describe("atlas_view_gather sf early returns", {
   make_sq <- function(x, y, s = 2) {
-    skip_if_not_installed("sf")
     sf::st_polygon(list(matrix(
       c(x, y, x + s, y, x + s, y + s, x, y + s, x, y),
       ncol = 2,
@@ -3072,7 +3059,6 @@ describe("atlas_view_gather sf early returns", {
   }
 
   it("returns the atlas unchanged when sf data has zero rows", {
-    skip_if_not_installed("sf")
     sf_geom <- sf::st_sf(
       label = "a",
       view = "v1",
@@ -3091,7 +3077,6 @@ describe("atlas_view_gather sf early returns", {
   })
 
   it("casts a mixed-geometry sfc to multipolygon before packing", {
-    skip_if_not_installed("sf")
     geom <- sf::st_sfc(
       make_sq(0, 0),
       sf::st_multipolygon(list(list(matrix(
@@ -3191,7 +3176,6 @@ describe("view_reorder_poly with no matching views", {
 
 describe("view_reorder_group_order across atlas types", {
   it("returns the order unchanged for a non-cortical sf atlas", {
-    skip_if_not_installed("sf")
     atlas <- as_sf_atlas(aseg())
     views <- atlas_views(atlas)
     result <- atlas_view_reorder(atlas, views[2])
@@ -3200,7 +3184,6 @@ describe("view_reorder_group_order across atlas types", {
   })
 
   it("expands a partial order into hemi groups for a cortical sf atlas", {
-    skip_if_not_installed("sf")
     result <- atlas_view_reorder(as_sf_atlas(dk()), "lateral")
     expect_identical(unique(atlas_data(result)$geom$view)[1], "lateral")
   })
@@ -3232,7 +3215,6 @@ describe("order_context_behind()", {
 
 describe("atlas_region_op() difference with no second operand", {
   it("returns the first operand's geometry when y matches nothing", {
-    skip_if_not_installed("sf")
     region <- unique(atlas_core(dk())$region)[1]
     res <- atlas_region_op(
       dk(),
@@ -3292,7 +3274,6 @@ describe("rebuild_data_with_geom() cerebellar vertices-only branch", {
 describe("atlas_prune_small(scope = 'piece')", {
   # One region drawn as a big square plus a detached speck, in one view.
   speck_atlas <- function() {
-    skip_if_not_installed("sf")
     sq <- function(x0, y0, w) {
       list(cbind(
         c(x0, x0 + w, x0 + w, x0, x0),
@@ -3321,7 +3302,6 @@ describe("atlas_prune_small(scope = 'piece')", {
     )
   }
   total_area <- function(x) {
-    skip_if_not_installed("sf")
     sum(as.numeric(sf::st_area(atlas_geom(as_sf_atlas(x)))))
   }
 
@@ -3698,7 +3678,6 @@ describe("ignore.case on the pattern-driven region verbs", {
       ),
       {
         if (!polygons) {
-          skip_if_not_installed("sf")
         }
         kept <- atlas_region_remove(
           make_case_atlas(polygons = polygons),
@@ -3845,7 +3824,6 @@ describe("ignore.case on the pattern-driven region verbs", {
   })
 
   it("atlas_prune_region() prunes only the exact-case label on sf", {
-    skip_if_not_installed("sf")
     atlas <- make_case_atlas(polygons = FALSE)
     drawn_in <- function(x, view) {
       geom <- atlas_geom(x)
@@ -3876,7 +3854,6 @@ describe("ignore.case on the pattern-driven region verbs", {
       ),
       {
         if (!polygons) {
-          skip_if_not_installed("sf")
         }
         atlas <- make_case_atlas(polygons = polygons)
         drawn_in <- function(x, view) {

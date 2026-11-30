@@ -190,12 +190,10 @@ describe("set_atlas_core() with a palette no label survives", {
     # Both consumers write `colour` on `!is.null(palette)` alone, so an empty
     # named palette gave every row colour = NA. No column at all is what lets
     # atlas_plot_palette()'s fallback run.
-    skip_if_not_installed("sf")
     expect_false("colour" %in% names(atlas_sf(rekeyed())))
   })
 
   it("does not write an all-NA colour column in as.data.frame()", {
-    skip_if_not_installed("sf")
     expect_false("colour" %in% names(as.data.frame(rekeyed())))
   })
 })

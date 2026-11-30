@@ -145,7 +145,6 @@ describe("base generics reach both representations", {
   })
 
   it("as.data.frame() coerces rather than erroring", {
-    skip_if_not_installed("sf")
     for (atlas in both()) {
       expect_s3_class(as.data.frame(atlas), "data.frame")
     }

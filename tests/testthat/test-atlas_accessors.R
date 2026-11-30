@@ -59,20 +59,17 @@ describe("atlas_polygons", {
 
 describe("atlas_sf", {
   it("returns sf data from atlas", {
-    skip_if_not_installed("sf")
     sf_data <- atlas_sf(dk())
     expect_s3_class(sf_data, "sf")
   })
 
   it("has ggseg_sf as first class", {
-    skip_if_not_installed("sf")
     sf_data <- atlas_sf(dk())
     expect_identical(class(sf_data)[1], "ggseg_sf")
     expect_s3_class(sf_data, "sf")
   })
 
   it("prints without error and keeps its classes", {
-    skip_if_not_installed("sf")
     sf_data <- sf::st_sf(
       label = c("lh_a", "lh_b"),
       view = c("lateral", "medial"),
@@ -96,7 +93,6 @@ describe("atlas_sf", {
   })
 
   it("returns sf joined with core and palette", {
-    skip_if_not_installed("sf")
     sf_geom <- sf::st_sf(
       label = c("lh_frontal", "rh_frontal"),
       view = c("lateral", "lateral"),
@@ -131,7 +127,6 @@ describe("atlas_sf", {
   })
 
   it("removes hemi/region from sf before merge", {
-    skip_if_not_installed("sf")
     sf_geom <- sf::st_sf(
       label = "lh_frontal",
       hemi = "left",
@@ -162,7 +157,6 @@ describe("atlas_sf", {
   })
 
   it("draws contextual rows before core rows (not re-sorted by label)", {
-    skip_if_not_installed("sf")
     sf_geom <- sf::st_sf(
       label = c("lh_zzz", "lh_aaa", "lh_ctx"),
       view = "lateral",

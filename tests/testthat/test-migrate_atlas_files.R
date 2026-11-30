@@ -135,7 +135,6 @@ describe("migrate_atlas_files() column-loss guard", {
   })
 
   it("migrates with a warning when force = TRUE", {
-    skip_if_not_installed("sf")
     dir <- withr::local_tempdir()
     atlas <- sf_atlas_with_reserved_column()
     save(atlas, file = file.path(dir, "atlas.rda"))
