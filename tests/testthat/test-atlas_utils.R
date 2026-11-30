@@ -3677,8 +3677,6 @@ describe("ignore.case on the pattern-driven region verbs", {
         ")"
       ),
       {
-        if (!polygons) {
-        }
         kept <- atlas_region_remove(
           make_case_atlas(polygons = polygons),
           "^lh_area_1$",
@@ -3853,8 +3851,6 @@ describe("ignore.case on the pattern-driven region verbs", {
         ")"
       ),
       {
-        if (!polygons) {
-        }
         atlas <- make_case_atlas(polygons = polygons)
         drawn_in <- function(x, view) {
           geom <- atlas_geom(x)
