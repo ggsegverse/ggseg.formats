@@ -198,6 +198,11 @@ jobs:
           rcmdcheck::rcmdcheck("ggseg", args = c("--no-manual", "--as-cran"), error_on = "error", check_dir = "check-ggseg")
         shell: Rscript {0}
 
+      - name: Check ggseg.meshes
+        run: |
+          rcmdcheck::rcmdcheck("ggseg.meshes", args = c("--no-manual", "--as-cran"), error_on = "error", check_dir = "check-ggseg.meshes")
+        shell: Rscript {0}
+
       - name: Check ggseg3d
         run: |
           rcmdcheck::rcmdcheck("ggseg3d", args = c("--no-manual", "--as-cran"), error_on = "error", check_dir = "check-ggseg3d")
@@ -243,6 +248,8 @@ jobs:
           cat check-ggseg.formats/*.Rcheck/tests/testthat.Rout* 2>/dev/null || echo "No test output"
           echo "=== ggseg ==="
           cat check-ggseg/*.Rcheck/tests/testthat.Rout* 2>/dev/null || echo "No test output"
+          echo "=== ggseg.meshes ==="
+          cat check-ggseg.meshes/*.Rcheck/tests/testthat.Rout* 2>/dev/null || echo "No test output"
           echo "=== ggseg3d ==="
           cat check-ggseg3d/*.Rcheck/tests/testthat.Rout* 2>/dev/null || echo "No test output"
           echo "=== ggseg.extra ==="
