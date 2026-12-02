@@ -55,6 +55,7 @@ reference:
       - attach_sfc
       - reorder_sfc
       - draw_context_first
+      - require_sf
   - title: Mesh coordinate spaces
     desc: |
       Record what a mesh's coordinates mean, so a consumer reads its vertex

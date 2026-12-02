@@ -52,6 +52,7 @@ inherits(rebuilt$geometry, "sfc")
 attribute table.
 
 Other sf-optional helpers:
-\code{\link[=reorder_sfc]{reorder_sfc()}}
+\code{\link[=reorder_sfc]{reorder_sfc()}},
+\code{\link[=require_sf]{require_sf()}}
 }
 \concept{sf-optional helpers}

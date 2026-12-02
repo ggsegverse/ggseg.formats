@@ -1,3 +1,9 @@
+# ggseg.formats 0.0.4.9045
+
+- `require_sf()` is exported, with an `alternative` argument for the caller's
+  own sf-free route. ggseg carried its own copy; the rule it enforces -- a
+  function handing back an `sf` object requires sf -- is the same in both.
+
 # ggseg.formats 0.0.4.9044
 
 - `draw_context_first()` is exported: the row reordering that puts contextual
