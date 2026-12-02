@@ -78,6 +78,13 @@ reference:
     contents:
       - aggregate_brain_values
       - warn_collapsed_rows
+  - title: Joining data to an atlas
+    desc: |
+      Resolve the join keys and join a caller's data onto an atlas, shared by
+      the 2D and 3D plotting packages.
+    contents:
+      - resolve_join_keys
+      - join_atlas_data
   - title: Bundled atlases
     desc: Ready-to-use atlases shipped with the package.
     contents:

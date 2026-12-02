@@ -2162,7 +2162,7 @@ describe("subclass preservation", {
       "cortical_atlas"
     )
     expect_s3_class(
-      atlas_core_add(atlas, data.frame(region = "frontal", x = 1)),
+      atlas_core_add(atlas, data.frame(region = "frontal", score = 1)),
       "cortical_atlas"
     )
   })
