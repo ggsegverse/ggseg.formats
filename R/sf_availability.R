@@ -84,27 +84,46 @@ reorder_sfc <- function(geometry, i) {
 }
 
 
-#' Ensure the sf package is installed
+#' Require the sf package, for a function that hands back an sf object
 #'
-#' Internal guard used by every function in ggseg.formats that uses the
-#' `sf` package. Since `sf` moved to Suggests with the sf-optional
-#' milestone, sf-using functions need to error gracefully (with a pointer
-#' to the polygon alternative) when sf isn't installed.
+#' `sf` is in Suggests, so any function returning an `sf` object has to say so
+#' rather than fail later. The rule this enforces is that a function handing
+#' the user an sf object requires sf to be installed: an `sf`-classed object
+#' built without it looks right and then loses its geometry the first time it
+#' is subset, because sf's own `[`, `cbind()` and `merge()` methods are the
+#' only ones that preserve the representation.
 #'
-#' @param what Character describing the calling function or operation, used
-#'   in the error message.
+#' Exported because the plotting packages need the same rule for the same
+#' reason -- `brain_join()` and `reposition_brain()` in ggseg both return sf
+#' objects -- and a second copy of it would drift.
+#'
+#' Call it after the argument checks, so a malformed atlas reports what is
+#' wrong with it rather than reporting a missing optional dependency.
+#'
+#' @param what Character naming the calling function or operation, used in the
+#'   error message.
+#' @param alternative A sentence naming the sf-free route, shown as the second
+#'   bullet. It is processed for inline markup, so a function reference such as
+#'   `{.fn geom_brain}` renders. Package authors pass their own package's
+#'   route; the default names this package's. `NULL` takes the default.
 #' @return Invisible `TRUE` if sf is installed; aborts otherwise.
-#' @keywords internal
-#' @noRd
-require_sf <- function(what) {
-  if (!has_sf()) {
-    cli::cli_abort(c(
-      "{what} requires the {.pkg sf} package, which is not installed.",
-      "i" = "Install with {.run install.packages(\"sf\")}, or use the
-             polygon-format alternative (see {.fn as_polygon_atlas})."
-    ))
+#' @family sf-optional helpers
+#' @export
+#' @examples
+#' # Succeeds when sf is installed, aborts with the pointer when it is not.
+#' if (rlang::is_installed("sf")) {
+#'   require_sf("my_function()")
+#' }
+require_sf <- function(what, alternative = NULL) {
+  if (has_sf()) {
+    return(invisible(TRUE))
   }
-  invisible(TRUE)
+  cli::cli_abort(c(
+    "{what} requires the {.pkg sf} package, which is not installed.",
+    "i" = "Install with {.run install.packages(\"sf\")}.",
+    "i" = alternative %||%
+      "Or use the polygon format instead; see {.fn as_polygon_atlas}."
+  ))
 }
 
 

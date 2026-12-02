@@ -33,6 +33,7 @@ inherits(reversed, "sfc")
 \code{\link[=attach_sfc]{attach_sfc()}} to put the result back on a data frame.
 
 Other sf-optional helpers:
-\code{\link[=attach_sfc]{attach_sfc()}}
+\code{\link[=attach_sfc]{attach_sfc()}},
+\code{\link[=require_sf]{require_sf()}}
 }
 \concept{sf-optional helpers}
