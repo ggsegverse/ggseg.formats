@@ -336,6 +336,16 @@ the 2D and 3D plotting packages.
 - [`warn_collapsed_rows()`](https://ggsegverse.github.io/ggseg.formats/reference/warn_collapsed_rows.md)
   : Warn once per session when values are collapsed per region
 
+## Joining data to an atlas
+
+Resolve the join keys and join a caller’s data onto an atlas, shared by
+the 2D and 3D plotting packages.
+
+- [`resolve_join_keys()`](https://ggsegverse.github.io/ggseg.formats/reference/resolve_join_keys.md)
+  : The columns to join a caller's data onto an atlas by
+- [`join_atlas_data()`](https://ggsegverse.github.io/ggseg.formats/reference/join_atlas_data.md)
+  : Join a caller's data onto an atlas
+
 ## Bundled atlases
 
 Ready-to-use atlases shipped with the package.

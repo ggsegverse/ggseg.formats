@@ -9,7 +9,7 @@
 
     <a class="navbar-brand me-2" href="../index.html">ggseg.formats</a>
 
-    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">0.0.4.9041</small>
+    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">0.0.4.9042</small>
 
 
     <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbar" aria-controls="navbar" aria-expanded="false" aria-label="Toggle navigation">
@@ -44,7 +44,23 @@
       <small>Source: <a href="https://github.com/ggsegverse/ggseg.formats/blob/main/NEWS.md" class="external-link"><code>NEWS.md</code></a></small>
     </div>
 
-  </main></div>
+    <div class="section level2">
+<h2 class="pkg-version" data-toc-text="0.0.4.9042" id="ggsegformats-0049042">ggseg.formats 0.0.4.9042<a class="anchor" aria-label="anchor" href="#ggsegformats-0049042"></a></h2>
+<div class="section level3">
+<h3 id="breaking-changes-0-0-4-9042">Breaking changes<a class="anchor" aria-label="anchor" href="#breaking-changes-0-0-4-9042"></a></h3>
+<ul><li>
+<code><a href="../reference/tracula.html">tracula()</a></code>’s core column <code>group</code> is now <code>tract_group</code>. <code>group</code> is ggplot2’s, and <code>ggseg</code> assigns it per polygon feature, so the tract classification could not survive being drawn – the 2D path already renamed it to <code>.group</code> to get it out of the way. Read it as <code>atlas_core(tracula())$tract_group</code>.</li>
+<li>
+<code><a href="../reference/atlas_core_add.html">atlas_core_add()</a></code> refuses a column named <code>x</code>, <code>y</code>, <code>group</code>, <code>subgroup</code>, <code>PANEL</code> or <code>flipped_aes</code>. Those belong to the plotting packages, and a classification under one of those names is overwritten at draw time rather than drawn.</li>
+</ul></div>
+<div class="section level3">
+<h3 id="new-features-0-0-4-9042">New features<a class="anchor" aria-label="anchor" href="#new-features-0-0-4-9042"></a></h3>
+<ul><li>
+<code><a href="../reference/join_atlas_data.html">join_atlas_data()</a></code> and <code><a href="../reference/resolve_join_keys.html">resolve_join_keys()</a></code> put the rule for joining a caller’s data onto an atlas in one place, so every plotting package agrees. <code>label</code> is taken alone when present, since it is unique and the other keys can only remove matches; otherwise <code>region</code> and <code>hemi</code>. Rows matching no atlas row are reported by an anti-join over every key rather than dropped in silence, and a column the atlas already defines keeps the caller’s name while the atlas’s moves to <code>atlas_&lt;name&gt;</code>.</li>
+</ul></div>
+</div>
+  </main><aside class="col-md-3"><nav id="toc" aria-label="Table of contents"><h2>On this page</h2>
+    </nav></aside></div>
 
 
     <footer><div class="ggsegverse-footer py-3">
