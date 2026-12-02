@@ -636,46 +636,6 @@ atlas_core_add <- function(atlas, data, by = "region") {
 }
 
 
-#' Names an added core column may not take
-#'
-#' `atlas_core_add()` lets an author carry richer classifications -- a
-#' `network`, a `lobe` -- and those travel into the frame a plot is built
-#' from. A few names cannot survive the trip:
-#'
-#' * `x`, `y`, `group` and `subgroup` are ggplot2's own. `ggseg` assigns
-#'   `group` per polygon feature, so an atlas column of that name is
-#'   overwritten at draw time and the classification is simply lost.
-#' * `PANEL` and `flipped_aes` are ggplot2 internals, with the same problem.
-#'
-#' A clash with a *caller's* data column is ordinary and handled by
-#' [join_atlas_data()]; this is the narrower case of a name the plotting
-#' machinery owns outright.
-#' @param nms Column names being added.
-#' @param call Environment to blame.
-#' @return `invisible(nms)`, called for the error.
-#' @noRd
-check_core_column_names <- function(nms, call = rlang::caller_env()) {
-  reserved <- c("x", "y", "group", "subgroup", "PANEL", "flipped_aes")
-  clashing <- intersect(nms, reserved)
-  if (length(clashing) == 0) {
-    return(invisible(nms))
-  }
-  cli::cli_abort(
-    c(
-      "{.arg data} adds {length(clashing)} column{?s} the plotting packages
-       own: {.field {clashing}}.",
-      "x" = "{cli::qty(length(clashing))}{.fn ggseg::geom_brain} sets
-       {?it/them} per polygon, so the classification would be overwritten at
-       draw time rather than drawn.",
-      "i" = "Give {cli::qty(length(clashing))}{?it/them} a name of
-       {?its/their} own, for example {.field {paste0(\"atlas_\", clashing)}}."
-    ),
-    class = "ggseg_reserved_core_column",
-    call = call
-  )
-}
-
-
 # Atlas view manipulation ----
 
 #' Get available views in atlas
@@ -2217,4 +2177,44 @@ apply_prune_weak <- function(atlas, keep, view_names) {
     atlas <- atlas_view_remove(atlas, empty_views)
   }
   atlas
+}
+
+
+#' Names an added core column may not take
+#'
+#' `atlas_core_add()` lets an author carry richer classifications -- a
+#' `network`, a `lobe` -- and those travel into the frame a plot is built
+#' from. A few names cannot survive the trip:
+#'
+#' * `x`, `y`, `group` and `subgroup` are ggplot2's own. `ggseg` assigns
+#'   `group` per polygon feature, so an atlas column of that name is
+#'   overwritten at draw time and the classification is simply lost.
+#' * `PANEL` and `flipped_aes` are ggplot2 internals, with the same problem.
+#'
+#' A clash with a *caller's* data column is ordinary and handled by
+#' [join_atlas_data()]; this is the narrower case of a name the plotting
+#' machinery owns outright.
+#' @param nms Column names being added.
+#' @param call Environment to blame.
+#' @return `invisible(nms)`, called for the error.
+#' @noRd
+check_core_column_names <- function(nms, call = rlang::caller_env()) {
+  reserved <- c("x", "y", "group", "subgroup", "PANEL", "flipped_aes")
+  clashing <- intersect(nms, reserved)
+  if (length(clashing) == 0) {
+    return(invisible(nms))
+  }
+  cli::cli_abort(
+    c(
+      "{.arg data} adds {length(clashing)} column{?s} the plotting packages
+       own: {.field {clashing}}.",
+      "x" = "{cli::qty(length(clashing))}{.fn ggseg::geom_brain} sets
+       {?it/them} per polygon, so the classification would be overwritten at
+       draw time rather than drawn.",
+      "i" = "Give {cli::qty(length(clashing))}{?it/them} a name of
+       {?its/their} own, for example {.field {paste0(\"atlas_\", clashing)}}."
+    ),
+    class = "ggseg_reserved_core_column",
+    call = call
+  )
 }
