@@ -1170,7 +1170,7 @@ as_data_frame_ggseg_atlas <- function(x, ...) {
     result$colour <- unname(atlas_slot(x, "palette")[result$label])
   }
 
-  result <- order_context_behind(result, atlas_slot(x, "core"))
+  result <- draw_context_first(result, atlas_slot(x, "core"))
 
   geometry <- reorder_sfc(geometry, result$.ggseg_row)
   result$.ggseg_row <- NULL
@@ -1183,7 +1183,7 @@ as_data_frame_ggseg_atlas <- function(x, ...) {
 #' @noRd
 plot_ggseg_atlas <- function(x, ...) {
   flat <- polygons_unnest(atlas_polygons(x))
-  flat <- order_context_behind(flat, atlas_slot(x, "core"))
+  flat <- draw_context_first(flat, atlas_slot(x, "core"))
   fill_colors <- resolve_fill_colors(
     flat$label,
     atlas_plot_palette(x),

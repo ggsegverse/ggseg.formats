@@ -195,7 +195,7 @@ atlas_sf <- function(atlas) {
 
   # `sort = FALSE` keeps the geometry's row order; the default re-sorts by
   # `label`, which would discard the context-behind-core draw order that
-  # `order_context_behind()` establishes upstream. Re-apply that ordering
+  # `draw_context_first()` establishes upstream. Re-apply that ordering
   # afterwards so contextual rows draw behind the core regions, mirroring
   # `as.data.frame.ggseg_atlas()`.
   result <- merge(
@@ -205,7 +205,7 @@ atlas_sf <- function(atlas) {
     all.x = TRUE,
     sort = FALSE
   )
-  result <- order_context_behind(result, atlas_slot(atlas, "core"))
+  result <- draw_context_first(result, atlas_slot(atlas, "core"))
 
   if (!is.null(atlas_slot(atlas, "palette"))) {
     result$colour <- unname(atlas_slot(atlas, "palette")[result$label])

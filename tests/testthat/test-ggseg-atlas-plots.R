@@ -35,13 +35,13 @@ describe("plot.ggseg_atlas", {
   })
 })
 
-describe("order_context_behind", {
+describe("draw_context_first", {
   it("moves contextual rows ahead of core rows", {
     flat <- data.frame(
       label = c("core1", "ctxA", "core2", "ctxB"),
       x = 1:4
     )
-    out <- order_context_behind(flat, core_of(c("core1", "core2")))
+    out <- draw_context_first(flat, core_of(c("core1", "core2")))
     is_ctx <- !out$label %in% c("core1", "core2")
     # every context row precedes every core row
     expect_lt(max(which(is_ctx)), min(which(!is_ctx)))
@@ -52,14 +52,14 @@ describe("order_context_behind", {
     flat <- data.frame(
       label = c("ctxB", "core2", "ctxA", "core1")
     )
-    out <- order_context_behind(flat, core_of(c("core1", "core2")))
+    out <- draw_context_first(flat, core_of(c("core1", "core2")))
     # context block keeps B-before-A; core block keeps 2-before-1
     expect_identical(out$label, c("ctxB", "ctxA", "core2", "core1"))
   })
 
   it("is order-preserving when every row is core", {
     flat <- data.frame(label = c("a", "b", "c"))
-    out <- order_context_behind(flat, core_of(c("a", "b", "c")))
+    out <- draw_context_first(flat, core_of(c("a", "b", "c")))
     expect_identical(out$label, c("a", "b", "c"))
   })
 })
