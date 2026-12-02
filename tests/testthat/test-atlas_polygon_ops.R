@@ -74,7 +74,7 @@ describe("polygons_remove_small()", {
     res <- polygons_remove_small(
       polys,
       min_area = Inf,
-      core_labels = unique(flat$label),
+      core = core_of(unique(flat$label)),
       views = view
     )
     kept <- polygons_unnest(res$polygons)
@@ -304,7 +304,7 @@ describe("area-keyed helpers with an NA label", {
     res <- polygons_remove_small(
       polys,
       min_area = 2,
-      core_labels = c(NA_character_, "NA")
+      core = core_of(c(NA_character_, "NA"))
     )
 
     # The 1x1 "NA" geometry goes; the 2x2 NA-labelled one is not small.

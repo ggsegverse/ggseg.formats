@@ -205,7 +205,7 @@ atlas_sf <- function(atlas) {
     all.x = TRUE,
     sort = FALSE
   )
-  result <- order_context_behind(result, atlas_slot(atlas, "core")$label)
+  result <- order_context_behind(result, atlas_slot(atlas, "core"))
 
   if (!is.null(atlas_slot(atlas, "palette"))) {
     result$colour <- unname(atlas_slot(atlas, "palette")[result$label])

@@ -581,3 +581,46 @@ resolve_label_pattern <- function(selector, atlas) {
   }
   pattern
 }
+
+
+#' Is a label contextual geometry rather than an atlas region?
+#'
+#' Context is geometry drawn as anatomical backdrop -- the cortical silhouette
+#' a subcortical slice sits on, or the medial wall -- rather than a parcel of
+#' the atlas. It keeps a conventional grey, is drawn behind the parcels, and is
+#' left out of any judgement about the palette, so a backdrop row must never be
+#' mistaken for a parcel.
+#'
+#' `core` is the list of parcels. A label that carries geometry but has no
+#' `core` row is therefore not a parcel, and that is the whole rule. No label
+#' name is ever consulted.
+#'
+#' This is what the four atlases in this package do, and they are the template
+#' for every other atlas: `aseg` and `tracula` carry a `cortex` backdrop, `dk`
+#' carries `lh_unknown`/`rh_unknown`, `suit` carries none, and not one of them
+#' has a `core` row that is not a parcel.
+#'
+#' A name-based rule cannot be made robust: it demotes a real parcel that
+#' happens to be called `cerebellum`, and it misses a backdrop label a
+#' third-party atlas named something it never heard of. The reserved backdrop
+#' names are still known to the package, but only as a build-time compliance
+#' lint in `validate_core_context()`, which tells an atlas author that backdrop
+#' has been written into `core` -- the one way an atlas can defeat this rule.
+#'
+#' @param labels Character vector of labels to classify.
+#' @param core The atlas's `core` data.frame.
+#' @return Logical vector, one element per label.
+#' @noRd
+#' @keywords internal
+is_context_label <- function(labels, core) {
+  if (!is.data.frame(core) || !"label" %in% names(core)) {
+    # A bare label vector here would make core$label NULL and so classify
+    # every label as context, which renders a whole atlas as grey backdrop
+    # without erroring. Too quiet to leave unguarded.
+    cli::cli_abort(
+      "{.arg core} must be the atlas's {.field core} data.frame, not
+       {.obj_type_friendly {core}}."
+    )
+  }
+  !labels %in% core$label
+}

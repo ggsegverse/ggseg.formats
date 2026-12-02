@@ -1,3 +1,18 @@
+# ggseg.formats 0.0.4.9043
+
+- Contextual geometry is decided by the atlas, not by the label's name. `core`
+  is the list of parcels, so a label carrying geometry with no `core` row is
+  backdrop; the reserved backdrop names are no longer consulted when colouring
+  or ordering. Nothing an atlas draws changes -- all 120 atlas objects in the
+  published packages produce a byte-identical palette -- but a parcel named
+  like a backdrop can no longer be demoted, and backdrop a third-party atlas
+  named something else is no longer coloured as a parcel.
+
+- Building an atlas whose `core` holds contextual geometry now says so, naming
+  the rows. `core` is the list of parcels, so backdrop inside it is coloured
+  and ordered as one. The message is raised for the atlas author at
+  construction and never reaches the user of a published atlas.
+
 # ggseg.formats 0.0.4.9042
 
 ## Breaking changes
@@ -22,7 +37,7 @@
   in silence, and a column the atlas already defines keeps the caller's name
   while the atlas's moves to `atlas_<name>`.
 
-# ggseg.formats
+# ggseg.formats 0.0.4.9041
 
 - The `hemi` vocabulary and its source spellings are each written once
   internally, so the three validators that enforce them cannot disagree about
