@@ -1,13 +1,5 @@
 context_fill_colour <- "#CCCCCC"
 
-# Labels the atlas pipelines generate for anatomical backdrop rather than for a
-# parcel. Matched case-insensitively, with or without a hemisphere prefix.
-context_label_pattern <- paste0(
-  "^(lh|rh)[_-](unknown|background|medial[_-]?wall)$",
-  "|^(unknown|background|medial[_-]?wall)$",
-  "|^cortex([_-]|$)"
-)
-
 #' Get a plottable palette for an atlas
 #'
 #' Returns the atlas `palette` when it can tell the atlas's regions apart, and
@@ -19,12 +11,13 @@ context_label_pattern <- paste0(
 #' neighbours.
 #'
 #' A palette is treated as unusable when every one of the atlas's regions
-#' resolves to a single colour. Contextual geometry -- the `cortex_` silhouette
-#' and the `unknown` medial wall -- is excluded from that judgement and keeps
+#' resolves to a single colour. Contextual geometry -- the backdrop a slice
+#' sits on, and the medial wall -- is excluded from that judgement and keeps
 #' its conventional grey in the fallback, so backdrop is never mistaken for a
-#' parcel. Atlases with a single region, and palettes that are merely dark but
-#' varied, are left untouched: this replaces palettes that cannot be read, not
-#' palettes that are unusual.
+#' parcel. The atlas says which rows those are, structurally: see
+#' `is_context_label()`. Atlases with a single region, and palettes that are
+#' merely dark but varied, are left untouched: this replaces palettes that
+#' cannot be read, not palettes that are unusual.
 #'
 #' Falling back warns, naming the atlas, because the fix belongs in the atlas's
 #' colour lookup table. An atlas carrying no palette at all is a supported,
@@ -46,7 +39,13 @@ atlas_plot_palette <- function(atlas) {
   plot_labels <- plot_palette_labels(atlas)
   stored <- atlas_slot(atlas, "palette")
 
-  if (palette_is_usable(stored, plot_labels, atlas_slot(atlas, "core")$label)) {
+  if (
+    palette_is_usable(
+      stored,
+      core = atlas_slot(atlas, "core"),
+      labels = plot_labels
+    )
+  ) {
     return(stored)
   }
 
@@ -60,35 +59,9 @@ atlas_plot_palette <- function(atlas) {
     ))
   }
 
-  fallback_palette(plot_labels, atlas_slot(atlas, "core")$label)
+  fallback_palette(plot_labels, atlas_slot(atlas, "core"))
 }
 
-
-#' Is a label contextual geometry rather than an atlas region?
-#'
-#' Context is geometry drawn as anatomical backdrop -- the cortical silhouette a
-#' subcortical slice sits on, or the medial wall -- rather than a parcel of the
-#' atlas. A label is contextual when it is absent from `core_labels`, or when it
-#' carries one of the names the atlas pipelines reserve for backdrop geometry
-#' (`cortex_*`, `unknown`, `Background`, `medial_wall`, with or without a
-#' hemisphere prefix). The name-based half matters because some atlases keep
-#' their medial wall in `core`, and a context region must never be mistaken for
-#' a parcel.
-#'
-#' @param labels Character vector of region labels.
-#' @param core_labels Labels that are atlas regions. `NULL` treats every label
-#'   as a region unless its name says otherwise.
-#' @return Logical vector, one element per label.
-#' @noRd
-#' @keywords internal
-is_context_label <- function(labels, core_labels = NULL) {
-  not_core <- if (is.null(core_labels)) {
-    rep(FALSE, length(labels))
-  } else {
-    !labels %in% core_labels
-  }
-  not_core | grepl(context_label_pattern, labels, ignore.case = TRUE)
-}
 
 #' Can a palette tell the atlas's regions apart?
 #'
@@ -105,19 +78,15 @@ is_context_label <- function(labels, core_labels = NULL) {
 #'
 #' @param palette Named character vector of colours keyed by label, or `NULL`.
 #' @param labels Labels the plot will draw.
-#' @param core_labels Labels that are atlas regions.
+#' @param core The atlas's `core` data.frame.
 #' @return `TRUE` when the palette distinguishes regions.
 #' @noRd
 #' @keywords internal
-palette_is_usable <- function(
-  palette,
-  labels = names(palette),
-  core_labels = NULL
-) {
+palette_is_usable <- function(palette, core, labels = names(palette)) {
   if (is.null(palette) || length(palette) == 0L) {
     return(FALSE)
   }
-  region <- unique(labels[!is_context_label(labels, core_labels)])
+  region <- unique(labels[!is_context_label(labels, core)])
   if (length(region) < 2L) {
     return(TRUE)
   }
@@ -131,13 +100,13 @@ palette_is_usable <- function(
 #' backdrop. Pure and deterministic, so the same atlas always gets the same
 #' colours.
 #'
-#' @inheritParams is_context_label
+#' @inheritParams palette_is_usable
 #' @return Named character vector of colours, one per unique label.
 #' @noRd
 #' @keywords internal
-fallback_palette <- function(labels, core_labels = NULL) {
+fallback_palette <- function(labels, core) {
   labels <- unique(labels[!is.na(labels)])
-  region <- labels[!is_context_label(labels, core_labels)]
+  region <- labels[!is_context_label(labels, core)]
   n <- length(region)
   cols <- stats::setNames(rep(context_fill_colour, length(labels)), labels)
   cols[region] <- grDevices::hcl(

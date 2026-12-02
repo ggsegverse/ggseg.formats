@@ -313,6 +313,7 @@ assert_atlas_core <- function(core, atlas = NA_character_) {
   validate_core_display(core, atlas)
   validate_core_hemi(core, atlas)
   validate_core_label_unique(core, atlas)
+  validate_core_context(core, atlas)
 
   invisible(NULL)
 }
@@ -467,18 +468,14 @@ infer_cortical_hemi <- function(result) {
 #'
 #' @param labels Character vector of region labels (deduplicated internally).
 #' @param palette Optional named character vector of colours keyed by label.
-#' @param core_labels Labels that are atlas regions. Any other label is drawn
-#'   as context. Defaults to treating every label as a region.
+#' @param core The atlas's `core` data.frame, which says which labels are
+#'   parcels. See `is_context_label()`.
 #' @return Named character vector of colours, one per unique label.
 #' @noRd
 #' @keywords internal
-resolve_fill_colors <- function(labels, palette = NULL, core_labels = NULL) {
+resolve_fill_colors <- function(labels, palette = NULL, core) {
   labels <- unique(labels)
-  is_context <- if (is.null(core_labels)) {
-    rep(FALSE, length(labels))
-  } else {
-    !labels %in% core_labels
-  }
+  is_context <- is_context_label(labels, core)
 
   if (!is.null(palette)) {
     vals <- palette[labels]
@@ -489,7 +486,7 @@ resolve_fill_colors <- function(labels, palette = NULL, core_labels = NULL) {
     ))
   }
 
-  fallback_palette(labels, labels[!is_context])
+  fallback_palette(labels, core)
 }
 
 #' Draw a single atlas polygon piece on the current device
@@ -907,6 +904,73 @@ validate_core_display <- function(core, atlas) {
 }
 
 
+#' Backdrop names the pipelines reserve for contextual geometry
+#'
+#' Matched case-insensitively, with or without a hemisphere prefix. This is the
+#' only place in the package that looks at a label's name, and it is a
+#' build-time lint rather than a drawing rule -- see `is_context_label()` for
+#' why a name can never decide what is backdrop.
+#' @noRd
+#' @keywords internal
+reserved_context_names <- function() {
+  paste0(
+    "^(lh|rh)[_-](unknown|background|medial[_-]?wall)$",
+    "|^(unknown|background|medial[_-]?wall)$",
+    "|^cortex([_-]|$)"
+  )
+}
+
+
+#' Nudge an atlas author whose `core` carries contextual geometry
+#'
+#' `core` is the list of parcels, and `is_context_label()` reads it as exactly
+#' that: a label with geometry but no `core` row is backdrop. An atlas defeats
+#' that rule only by putting backdrop inside `core`, where it is then coloured
+#' and ordered as a parcel. Two shapes give it away -- a row with no `region`,
+#' which says the atlas itself declines to call it a parcel, and a row whose
+#' label is one of the names the pipelines reserve for backdrop.
+#'
+#' The fix belongs to the atlas, not to the code reading it: keep the backdrop
+#' geometry and drop its `core` row, which is what the four atlases in this
+#' package do. Raised on construction, where an atlas author stands, and
+#' muffled by `validate_ggseg_atlas()` so a published atlas never nags its
+#' users.
+#' @noRd
+#' @keywords internal
+validate_core_context <- function(core, atlas) {
+  no_region <- if ("region" %in% names(core)) {
+    core$label[is.na(core$region)]
+  } else {
+    character(0)
+  }
+  reserved <- core$label[
+    grepl(reserved_context_names(), core$label, ignore.case = TRUE)
+  ]
+  offenders <- unique(c(no_region, reserved))
+  offenders <- offenders[!is.na(offenders)]
+  if (length(offenders) == 0) {
+    return(invisible())
+  }
+
+  rlang::inform(
+    cli::format_message(c(
+      "i" = "{.arg core} of {.val {atlas}} holds {length(offenders)} row{?s}
+             of what looks like contextual geometry rather than a parcel:
+             {.val {offenders}}.",
+      "i" = "{.field core} is the list of parcels, so backdrop in it is
+             coloured and ordered as a parcel.",
+      "i" = "Keep the geometry and drop the {.field core} row when rebuilding
+             {.val {atlas}}, as {.fn dk} and {.fn aseg} do."
+    )),
+    class = "ggseg.formats_core_context",
+    .frequency = "once",
+    .frequency_id = paste0("ggseg.formats-core-context-", atlas)
+  )
+
+  invisible()
+}
+
+
 #' Print the header and summary block for a ggseg atlas
 #'
 #' Emits the title, type, region count, hemispheres, and (when 2D geometry is
@@ -1106,7 +1170,7 @@ as_data_frame_ggseg_atlas <- function(x, ...) {
     result$colour <- unname(atlas_slot(x, "palette")[result$label])
   }
 
-  result <- order_context_behind(result, atlas_slot(x, "core")$label)
+  result <- order_context_behind(result, atlas_slot(x, "core"))
 
   geometry <- reorder_sfc(geometry, result$.ggseg_row)
   result$.ggseg_row <- NULL
@@ -1119,11 +1183,11 @@ as_data_frame_ggseg_atlas <- function(x, ...) {
 #' @noRd
 plot_ggseg_atlas <- function(x, ...) {
   flat <- polygons_unnest(atlas_polygons(x))
-  flat <- order_context_behind(flat, atlas_slot(x, "core")$label)
+  flat <- order_context_behind(flat, atlas_slot(x, "core"))
   fill_colors <- resolve_fill_colors(
     flat$label,
     atlas_plot_palette(x),
-    atlas_slot(x, "core")$label
+    core = atlas_slot(x, "core")
   )
   dots <- list(...)
 

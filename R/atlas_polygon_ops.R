@@ -193,20 +193,17 @@ polygon_geometry_areas <- function(flat) {
 
 #' Drop region geometries below an area threshold
 #'
-#' Context geometries (labels not in `core_labels`) are never removed.
+#' Contextual geometry is never removed -- a backdrop silhouette is often the
+#' smallest thing on the plot and is the one piece a reader needs for
+#' orientation. `is_context_label()` decides which rows those are.
 #' Returns a list of the new polygons and the count of geometries removed.
 #' @noRd
 #' @keywords internal
-polygons_remove_small <- function(
-  polygons,
-  min_area,
-  core_labels,
-  views = NULL
-) {
+polygons_remove_small <- function(polygons, min_area, core, views = NULL) {
   flat <- polygons_unnest(polygons)
   areas <- polygon_geometry_areas(flat)
 
-  is_small <- areas$area < min_area & areas$label %in% core_labels
+  is_small <- areas$area < min_area & !is_context_label(areas$label, core)
   if (!is.null(views)) {
     is_small <- is_small & areas$view %in% views
   }

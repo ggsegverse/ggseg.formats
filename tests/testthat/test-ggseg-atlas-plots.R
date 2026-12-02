@@ -41,7 +41,7 @@ describe("order_context_behind", {
       label = c("core1", "ctxA", "core2", "ctxB"),
       x = 1:4
     )
-    out <- order_context_behind(flat, core_labels = c("core1", "core2"))
+    out <- order_context_behind(flat, core_of(c("core1", "core2")))
     is_ctx <- !out$label %in% c("core1", "core2")
     # every context row precedes every core row
     expect_lt(max(which(is_ctx)), min(which(!is_ctx)))
@@ -52,14 +52,14 @@ describe("order_context_behind", {
     flat <- data.frame(
       label = c("ctxB", "core2", "ctxA", "core1")
     )
-    out <- order_context_behind(flat, core_labels = c("core1", "core2"))
+    out <- order_context_behind(flat, core_of(c("core1", "core2")))
     # context block keeps B-before-A; core block keeps 2-before-1
     expect_identical(out$label, c("ctxB", "ctxA", "core2", "core1"))
   })
 
   it("is order-preserving when every row is core", {
     flat <- data.frame(label = c("a", "b", "c"))
-    out <- order_context_behind(flat, core_labels = c("a", "b", "c"))
+    out <- order_context_behind(flat, core_of(c("a", "b", "c")))
     expect_identical(out$label, c("a", "b", "c"))
   })
 })
@@ -266,19 +266,24 @@ describe("plot_cells", {
 describe("resolve_fill_colors", {
   it("uses palette entries where present", {
     palette <- c(a = "#FF0000", b = "#00FF00")
-    cols <- resolve_fill_colors(c("a", "b"), palette)
+    cols <- resolve_fill_colors(c("a", "b"), palette, core_of(c("a", "b")))
     expect_identical(cols, c(a = "#FF0000", b = "#00FF00"))
   })
 
   it("falls back to grey for labels missing from the palette", {
-    cols <- resolve_fill_colors(c("a", "missing"), c(a = "#FF0000"))
+    cols <- resolve_fill_colors(
+      c("a", "missing"),
+      c(a = "#FF0000"),
+      core_of(c("a", "missing"))
+    )
     expect_identical(unname(cols["missing"]), "#CCCCCC")
   })
 
   it("falls back to grey for NA palette entries", {
     cols <- resolve_fill_colors(
       c("a", "b"),
-      c(a = "#FF0000", b = NA_character_)
+      c(a = "#FF0000", b = NA_character_),
+      core_of(c("a", "b"))
     )
     expect_identical(unname(cols["b"]), "#CCCCCC")
   })
@@ -286,13 +291,14 @@ describe("resolve_fill_colors", {
   it("deduplicates labels", {
     cols <- resolve_fill_colors(
       c("a", "a", "b"),
-      c(a = "#FF0000", b = "#00FF00")
+      c(a = "#FF0000", b = "#00FF00"),
+      core_of(c("a", "b"))
     )
     expect_named(cols, c("a", "b"))
   })
 
   it("generates one valid hcl colour per label when no palette", {
-    cols <- resolve_fill_colors(c("a", "b", "c"), NULL)
+    cols <- resolve_fill_colors(c("a", "b", "c"), NULL, core_of(letters[1:3]))
     expect_length(cols, 3L)
     expect_named(cols, c("a", "b", "c"))
     expect_true(all(grepl("^#[0-9A-Fa-f]{6}$", cols)))
@@ -300,8 +306,8 @@ describe("resolve_fill_colors", {
 
   it("is deterministic without a seed", {
     expect_identical(
-      resolve_fill_colors(c("a", "b", "c"), NULL),
-      resolve_fill_colors(c("a", "b", "c"), NULL)
+      resolve_fill_colors(c("a", "b", "c"), NULL, core_of(letters[1:3])),
+      resolve_fill_colors(c("a", "b", "c"), NULL, core_of(letters[1:3]))
     )
   })
 
@@ -309,7 +315,7 @@ describe("resolve_fill_colors", {
     cols <- resolve_fill_colors(
       c("a", "cortex_"),
       c(a = "#FF0000", cortex_ = "#00FF00"),
-      core_labels = "a"
+      core_of("a")
     )
     expect_identical(unname(cols["cortex_"]), "#CCCCCC")
     expect_identical(unname(cols[["a"]]), "#FF0000")
@@ -319,15 +325,24 @@ describe("resolve_fill_colors", {
     cols <- resolve_fill_colors(
       c("a", "b", "cortex_"),
       NULL,
-      core_labels = c("a", "b")
+      core_of(c("a", "b"))
     )
     expect_identical(unname(cols["cortex_"]), "#CCCCCC")
     # The two regions still get distinct generated colours.
     expect_length(unique(cols[c("a", "b")]), 2L)
   })
 
-  it("treats every label as a region when core is unknown", {
-    cols <- resolve_fill_colors(c("a", "b"), NULL)
+  it("greys nothing when core lists every label", {
+    cols <- resolve_fill_colors(c("a", "b"), NULL, core_of(c("a", "b")))
     expect_false(any(cols == "#CCCCCC"))
+  })
+
+  it("rejects a bare label vector in place of core", {
+    # core$label on a character vector is NULL, which would classify every
+    # label as context and render the atlas as grey backdrop in silence.
+    expect_error(
+      resolve_fill_colors(c("a", "b"), NULL, c("a", "b")),
+      "must be the atlas"
+    )
   })
 })

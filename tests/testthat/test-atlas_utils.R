@@ -3191,15 +3191,15 @@ describe("view_reorder_group_order across atlas types", {
 
 describe("order_context_behind()", {
   it("returns the geometry unchanged when it is NULL or empty", {
-    expect_null(order_context_behind(NULL, character(0)))
+    expect_null(order_context_behind(NULL, core_of(character(0))))
     poly <- atlas_polygons(as_polygon_atlas(dk()))
     empty <- poly[0, , drop = FALSE]
-    expect_identical(nrow(order_context_behind(empty, "lh_x")), 0L)
+    expect_identical(nrow(order_context_behind(empty, core_of("lh_x"))), 0L)
   })
 
   it("restores the brain_polygons class after reordering", {
     poly <- atlas_polygons(as_polygon_atlas(dk()))
-    out <- order_context_behind(poly, poly$label[1:2])
+    out <- order_context_behind(poly, core_of(poly$label[1:2]))
     expect_s3_class(out, "brain_polygons")
   })
 
@@ -3208,7 +3208,7 @@ describe("order_context_behind()", {
       data.frame(label = c("a", "b"), x = c(0, 1)),
       class = c("brain_polygons", "data.frame")
     )
-    out <- order_context_behind(plain, "a")
+    out <- order_context_behind(plain, core_of("a"))
     expect_s3_class(out, "brain_polygons")
   })
 })
