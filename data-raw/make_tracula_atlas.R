@@ -217,13 +217,13 @@ core_with_meta <- tracula_raw$core |>
   # spelled-out one below replaces it, so drop it rather than collide.
   select(-any_of("display")) |>
   left_join(
-    select(tracula_metadata, label, label_short, region, display, group),
+    select(tracula_metadata, label, label_short, region, display, tract_group),
     by = "label"
   ) |>
   mutate(region = coalesce(region, region_raw)) |>
-  select(hemi, region, label, label_short, display, group)
+  select(hemi, region, label, label_short, display, tract_group)
 
-n_with_group <- sum(!is.na(core_with_meta$group))
+n_with_group <- sum(!is.na(core_with_meta$tract_group))
 n_total <- nrow(core_with_meta)
 cli::cli_alert_info(
   "Tracts with group info: {n_with_group}/{n_total}"
@@ -313,7 +313,7 @@ cli::cli_alert_success("tracula: {nrow(tracula$core)} tracts")
 print(tracula)
 
 cat("\nGroup distribution:\n")
-print(table(tracula$core$group, useNA = "ifany"))
+print(table(tracula$core$tract_group, useNA = "ifany"))
 
 # ── Save ─────────────────────────────────────────────────────────────────
 # make_sysdata.R folds data/tracula.rda into R/sysdata.rda, where the bundled

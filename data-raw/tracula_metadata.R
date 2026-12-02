@@ -8,7 +8,8 @@
 # stripped -- the name FreeSurferColorLUT.txt gives the pathway (ids
 # 5100-5399). `hemi` and `region` are derived mechanically from `label_short`
 # (the lh./rh. prefix becomes `hemi`, the remainder with dots spaced becomes
-# `region`); `group` classifies tracts.
+# `region`); `tract_group` classifies tracts. Not `group`: ggplot2 owns that
+# name, and ggseg assigns it per polygon feature.
 #
 # `display` holds the curated long-form display name: fully spelled out, chosen
 # to read well as a figure label or legend entry. It is deliberately NOT the
@@ -117,7 +118,7 @@ tracula_metadata <- data.frame(
     "superior longitudinal fasciculus III",
     "uncinate fasciculus"
   ),
-  group = c(
+  tract_group = c(
     rep("corpus callosum", 8),
     "commissure",
     "cerebellar",
@@ -149,5 +150,5 @@ tracula_metadata$region <- tracula_metadata$label_short |>
   gsub("\\.", " ", x = _)
 
 tracula_metadata <- tracula_metadata[,
-  c("label", "label_short", "hemi", "region", "display", "group")
+  c("label", "label_short", "hemi", "region", "display", "tract_group")
 ]
