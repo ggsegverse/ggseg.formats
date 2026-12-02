@@ -337,9 +337,9 @@ atlas_region_contextual <- function(
   # order, so move every row whose label is no longer in core (the regions
   # just made contextual, plus pipeline outlines like `cortex`/`Background`)
   # ahead of the core rows. This keeps focus regions on top where context
-  # structures spatially overlap them in projection. `order_context_behind()`
+  # structures spatially overlap them in projection. `draw_context_first()`
   # works on either geometry representation without invoking sf.
-  new_geom <- order_context_behind(
+  new_geom <- draw_context_first(
     geom_from_data(atlas_slot(atlas, "data")),
     new_core
   )
@@ -439,7 +439,7 @@ atlas_region_op <- function(
   new_palette <- atlas_slot(meta, "palette")
 
   # Context regions (not in core) draw behind core regions; keep that order.
-  new_sf <- order_context_behind(new_sf, new_core)
+  new_sf <- draw_context_first(new_sf, new_core)
 
   # Convert the sf result back to polygons so a polygon-only atlas keeps its
   # original representation (the op rehydrates to sf only for the GEOS engine).
@@ -1388,34 +1388,6 @@ guess_type <- function(x) {
   } else {
     "subcortical"
   }
-}
-
-
-#' Move contextual geometry rows behind core rows
-#'
-#' 2D geometry is drawn in row order, so contextual (non-core) regions must
-#' come first to render behind the core regions they may overlap. Stable
-#' within each group, preserving existing view order. Works on either an sf
-#' data.frame (one row per label/view) or a `brain_polygons` data.frame (one row
-#' per label) — both carry a `label` column — so reordering needs no sf.
-#'
-#' @param geom An sf data.frame, a `brain_polygons` data.frame, or NULL.
-#' @param core The atlas's `core` data.frame, which says which labels are
-#'   parcels. See `is_context_label()`.
-#' @return Reordered geometry of the same class, or NULL if `geom` is NULL.
-#' @noRd
-order_context_behind <- function(geom, core) {
-  if (is.null(geom) || nrow(geom) == 0) {
-    return(geom)
-  }
-  if (is.null(core)) {
-    # A legacy atlas can carry no core at all, which states no parcels, so
-    # there is nothing to order the geometry against. Reached only from the
-    # legacy compat path; a ggseg_atlas always has a core.
-    return(geom)
-  }
-  is_context <- is_context_label(geom$label, core)
-  geom[c(which(is_context), which(!is_context)), , drop = FALSE]
 }
 
 

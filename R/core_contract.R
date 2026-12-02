@@ -409,6 +409,43 @@ atlas_types <- function() {
 }
 
 
+#' Put an atlas's contextual geometry first, so it draws behind the parcels
+#'
+#' 2D geometry is drawn in row order, so contextual geometry has to come
+#' *first* in the table to end up *behind* the parcels it sits under. A stored
+#' geometry table's row order is not guaranteed, so a plotting package applies
+#' this at render time rather than trusting what it was given.
+#'
+#' Which rows are contextual follows the `core` contract: a label carrying
+#' geometry with no `core` row is backdrop. See [atlas_context()] for the
+#' labels themselves.
+#'
+#' Works on either an sf data.frame (one row per label and view) or a
+#' `brain_polygons` data.frame (one row per label). Both carry a `label`
+#' column, which is all the reordering needs, so it never loads sf.
+#'
+#' @param geom An sf data.frame, a `brain_polygons` data.frame, or `NULL`.
+#' @param core The atlas's `core` data.frame, which says which labels are
+#'   parcels. `NULL` states no parcels and leaves `geom` untouched, which only
+#'   a legacy list-based atlas does.
+#' @return `geom` reordered, with its class and columns unchanged. `NULL` if
+#'   `geom` is `NULL`.
+#' @export
+#' @examples
+#' polygons <- atlas_polygons(aseg())
+#' head(draw_context_first(polygons, atlas_core(aseg()))$label, 3)
+draw_context_first <- function(geom, core) {
+  if (is.null(geom) || nrow(geom) == 0) {
+    return(geom)
+  }
+  if (is.null(core)) {
+    return(geom)
+  }
+  is_context <- is_context_label(geom$label, core)
+  geom[c(which(is_context), which(!is_context)), , drop = FALSE]
+}
+
+
 #' The values `core$hemi` may hold
 #'
 #' Side, and nothing finer: a distinction below left/right/midline belongs in a

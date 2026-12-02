@@ -1,3 +1,10 @@
+# ggseg.formats 0.0.4.9044
+
+- `draw_context_first()` is exported: the row reordering that puts contextual
+  geometry behind the parcels, which ggseg carried its own copy of. Renamed
+  from the internal `order_context_behind()`, whose name described the result
+  while its body described the row order.
+
 # ggseg.formats 0.0.4.9043
 
 - Contextual geometry is decided by the atlas, not by the label's name. `core`

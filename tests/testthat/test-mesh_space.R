@@ -361,3 +361,43 @@ describe("brain_mesh()", {
     )
   })
 })
+
+describe("check_faces_match_base()", {
+  vertices <- data.frame(x = 1:4, y = 1:4, z = 1:4)
+
+  it("returns the faces invisibly when they match the base", {
+    faces <- data.frame(i = 1L, j = 2L, k = 4L)
+    expect_invisible(check_faces_match_base(faces, vertices, base = 1L))
+    expect_identical(
+      check_faces_match_base(faces, vertices, base = 1L),
+      faces
+    )
+  })
+
+  it("accepts 0-based faces spanning the vertices", {
+    faces <- data.frame(i = 0L, j = 1L, k = 3L)
+    expect_identical(
+      check_faces_match_base(faces, vertices, base = 0L),
+      faces
+    )
+  })
+
+  it("rejects faces one short of the vertex count", {
+    # The off-by-one this exists to catch: 1-based faces declared 0-based run
+    # to the vertex count rather than one below it, and taking the declaration
+    # on trust shifts every vertex.
+    faces <- data.frame(i = 1L, j = 2L, k = 4L)
+    expect_error(
+      check_faces_match_base(faces, vertices, base = 0L),
+      "do not count from"
+    )
+  })
+
+  it("rejects faces that do not reach the last vertex", {
+    faces <- data.frame(i = 1L, j = 2L, k = 3L)
+    expect_error(
+      check_faces_match_base(faces, vertices, base = 1L),
+      "do not count from"
+    )
+  })
+})
