@@ -370,6 +370,13 @@ migrate atlas files.
 
   Reorder an `sfc` without sf
 
+- [`draw_context_first()`](https://ggsegverse.github.io/ggseg.formats/reference/draw_context_first.md)
+  : Put an atlas's contextual geometry first, so it draws behind the
+  parcels
+
+- [`require_sf()`](https://ggsegverse.github.io/ggseg.formats/reference/require_sf.md)
+  : Require the sf package, for a function that hands back an sf object
+
 ## Mesh coordinate spaces
 
 Record what a mesh’s coordinates mean, so a consumer reads its vertex

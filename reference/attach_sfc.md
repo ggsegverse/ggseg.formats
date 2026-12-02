@@ -52,7 +52,8 @@ frame carrying no attribute-geometry relationships.
 to permute the geometry alongside a reordered attribute table.
 
 Other sf-optional helpers:
-[`reorder_sfc()`](https://ggsegverse.github.io/ggseg.formats/reference/reorder_sfc.md)
+[`reorder_sfc()`](https://ggsegverse.github.io/ggseg.formats/reference/reorder_sfc.md),
+[`require_sf()`](https://ggsegverse.github.io/ggseg.formats/reference/require_sf.md)
 
 ## Examples
 

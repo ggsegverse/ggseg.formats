@@ -1,5 +1,21 @@
 # Changelog
 
+## ggseg.formats 0.0.4.9045
+
+- [`require_sf()`](https://ggsegverse.github.io/ggseg.formats/reference/require_sf.md)
+  is exported, with an `alternative` argument for the caller’s own
+  sf-free route. ggseg carried its own copy; the rule it enforces – a
+  function handing back an `sf` object requires sf – is the same in
+  both.
+
+## ggseg.formats 0.0.4.9044
+
+- [`draw_context_first()`](https://ggsegverse.github.io/ggseg.formats/reference/draw_context_first.md)
+  is exported: the row reordering that puts contextual geometry behind
+  the parcels, which ggseg carried its own copy of. Renamed from the
+  internal `order_context_behind()`, whose name described the result
+  while its body described the row order.
+
 ## ggseg.formats 0.0.4.9043
 
 - Contextual geometry is decided by the atlas, not by the label’s name.

@@ -219,9 +219,9 @@ always go through the `atlas_*()` accessor family in
 [atlas_accessors.R](https://ggsegverse.github.io/R/atlas_accessors.R),
 which is the single place that handles the legacy fallback, the
 sf⇄polygon conversion, and guarding every sf-producing path with
-`require_sf()`. When a new code path needs geometry, call an existing
-accessor or add one; never special-case the storage layout at the call
-site.
+[`require_sf()`](https://ggsegverse.github.io/ggseg.formats/reference/require_sf.md).
+When a new code path needs geometry, call an existing accessor or add
+one; never special-case the storage layout at the call site.
 
 ## Bundled atlases
 

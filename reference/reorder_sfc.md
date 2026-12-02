@@ -36,7 +36,8 @@ describing rows that are no longer present.
 to put the result back on a data frame.
 
 Other sf-optional helpers:
-[`attach_sfc()`](https://ggsegverse.github.io/ggseg.formats/reference/attach_sfc.md)
+[`attach_sfc()`](https://ggsegverse.github.io/ggseg.formats/reference/attach_sfc.md),
+[`require_sf()`](https://ggsegverse.github.io/ggseg.formats/reference/require_sf.md)
 
 ## Examples
 

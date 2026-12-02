@@ -9,7 +9,7 @@
 
     <a class="navbar-brand me-2" href="index.html">ggseg.formats</a>
 
-    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">0.0.4.9043</small>
+    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">0.0.4.9045</small>
 
 
     <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbar" aria-controls="navbar" aria-expanded="false" aria-label="Toggle navigation">
@@ -125,7 +125,7 @@
 <ul><li>an <code>sf</code> data.frame (<code>label</code>, <code>view</code>, <code>geometry</code>), <strong>or</strong>
 </li>
 <li>a <code>brain_polygons</code> data.frame (sf-free, see <code><a href="reference/sf_to_polygons.html">sf_to_polygons()</a></code>).</li>
-</ul><p>The class of <code>geom</code> selects the rendering path. Atlases released before the unified slot store geometry in a legacy slot, and the accessors fall back to it. <strong>Never reach into the raw geometry slots directly</strong> — always go through the <code>atlas_*()</code> accessor family in <a href="../R/atlas_accessors.R">atlas_accessors.R</a>, which is the single place that handles the legacy fallback, the sf⇄polygon conversion, and guarding every sf-producing path with <code>require_sf()</code>. When a new code path needs geometry, call an existing accessor or add one; never special-case the storage layout at the call site.</p>
+</ul><p>The class of <code>geom</code> selects the rendering path. Atlases released before the unified slot store geometry in a legacy slot, and the accessors fall back to it. <strong>Never reach into the raw geometry slots directly</strong> — always go through the <code>atlas_*()</code> accessor family in <a href="../R/atlas_accessors.R">atlas_accessors.R</a>, which is the single place that handles the legacy fallback, the sf⇄polygon conversion, and guarding every sf-producing path with <code><a href="reference/require_sf.html">require_sf()</a></code>. When a new code path needs geometry, call an existing accessor or add one; never special-case the storage layout at the call site.</p>
 </div>
 </div>
 <div class="section level2">

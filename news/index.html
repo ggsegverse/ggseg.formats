@@ -9,7 +9,7 @@
 
     <a class="navbar-brand me-2" href="../index.html">ggseg.formats</a>
 
-    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">0.0.4.9043</small>
+    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">0.0.4.9045</small>
 
 
     <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbar" aria-controls="navbar" aria-expanded="false" aria-label="Toggle navigation">
@@ -44,6 +44,16 @@
       <small>Source: <a href="https://github.com/ggsegverse/ggseg.formats/blob/main/NEWS.md" class="external-link"><code>NEWS.md</code></a></small>
     </div>
 
+    <div class="section level2">
+<h2 class="pkg-version" data-toc-text="0.0.4.9045" id="ggsegformats-0049045">ggseg.formats 0.0.4.9045<a class="anchor" aria-label="anchor" href="#ggsegformats-0049045"></a></h2>
+<ul><li>
+<code><a href="../reference/require_sf.html">require_sf()</a></code> is exported, with an <code>alternative</code> argument for the caller’s own sf-free route. ggseg carried its own copy; the rule it enforces – a function handing back an <code>sf</code> object requires sf – is the same in both.</li>
+</ul></div>
+    <div class="section level2">
+<h2 class="pkg-version" data-toc-text="0.0.4.9044" id="ggsegformats-0049044">ggseg.formats 0.0.4.9044<a class="anchor" aria-label="anchor" href="#ggsegformats-0049044"></a></h2>
+<ul><li>
+<code><a href="../reference/draw_context_first.html">draw_context_first()</a></code> is exported: the row reordering that puts contextual geometry behind the parcels, which ggseg carried its own copy of. Renamed from the internal <code>order_context_behind()</code>, whose name described the result while its body described the row order.</li>
+</ul></div>
     <div class="section level2">
 <h2 class="pkg-version" data-toc-text="0.0.4.9043" id="ggsegformats-0049043">ggseg.formats 0.0.4.9043<a class="anchor" aria-label="anchor" href="#ggsegformats-0049043"></a></h2>
 <ul><li><p>Contextual geometry is decided by the atlas, not by the label’s name. <code>core</code> is the list of parcels, so a label carrying geometry with no <code>core</code> row is backdrop; the reserved backdrop names are no longer consulted when colouring or ordering. Nothing an atlas draws changes – all 120 atlas objects in the published packages produce a byte-identical palette – but a parcel named like a backdrop can no longer be demoted, and backdrop a third-party atlas named something else is no longer coloured as a parcel.</p></li>
