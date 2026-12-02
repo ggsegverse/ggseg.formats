@@ -120,15 +120,13 @@ join_atlas_data <- function(
   arg = "data",
   call = rlang::caller_env()
 ) {
+  # Renaming first means df_left_join() never meets a collision, so its own
+  # resolution -- keep x, suffix y with .y -- cannot fire and quietly disagree
+  # with the rule above.
   atlas_data <- rename_shadowed_columns(data, atlas_data, keys, arg = arg)
   warn_unmatched_atlas_data(data, atlas_data, keys, arg = arg)
 
-  dplyr::left_join(
-    atlas_data,
-    data,
-    by = keys,
-    relationship = "many-to-many"
-  )
+  df_left_join(atlas_data, data, by = keys)
 }
 
 
@@ -172,30 +170,29 @@ rename_shadowed_columns <- function(data, atlas_data, keys, arg = "data") {
 #' Report data rows that match no atlas row
 #'
 #' An anti-join over every key, so a row counts as matched only if the whole
-#' combination exists. [dplyr::left_join()] drops the rest, and dropping a
+#' combination exists. `dplyr::left_join()` drops the rest, and dropping a
 #' value the caller asked to plot is worth saying out loud.
 #'
 #' @inheritParams join_atlas_data
 #' @return `invisible(NULL)`, called for the warning.
 #' @noRd
 warn_unmatched_atlas_data <- function(data, atlas_data, keys, arg = "data") {
-  unmatched <- dplyr::anti_join(
-    dplyr::ungroup(data),
-    atlas_data,
-    by = keys
-  )
-  if (nrow(unmatched) == 0) {
+  atlas_key <- do.call(paste, c(atlas_data[keys], sep = "\r"))
+  data_key <- do.call(paste, c(data[keys], sep = "\r"))
+  missing <- !data_key %in% atlas_key
+  if (!any(missing)) {
     return(invisible(NULL))
   }
 
-  shown <- unique(unmatched[keys])
+  unmatched <- data[missing, keys, drop = FALSE]
+  shown <- unique(as.data.frame(unmatched))
   cli::cli_warn(
     c(
-      "{nrow(unmatched)} row{?s} of {.arg {arg}} matched no atlas row,
+      "{sum(missing)} row{?s} of {.arg {arg}} matched no atlas row,
        and {?is/are} not drawn.",
       "i" = "Unmatched {.field {keys}}:",
       " " = paste(
-        utils::capture.output(print(dplyr::as_tibble(shown))),
+        utils::capture.output(print(shown, row.names = FALSE)),
         collapse = "\n"
       )
     ),
