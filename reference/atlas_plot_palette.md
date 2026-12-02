@@ -28,12 +28,13 @@ Named character vector of colours keyed by label.
 ## Details
 
 A palette is treated as unusable when every one of the atlas's regions
-resolves to a single colour. Contextual geometry – the `cortex_`
-silhouette and the `unknown` medial wall – is excluded from that
-judgement and keeps its conventional grey in the fallback, so backdrop
-is never mistaken for a parcel. Atlases with a single region, and
-palettes that are merely dark but varied, are left untouched: this
-replaces palettes that cannot be read, not palettes that are unusual.
+resolves to a single colour. Contextual geometry – the backdrop a slice
+sits on, and the medial wall – is excluded from that judgement and keeps
+its conventional grey in the fallback, so backdrop is never mistaken for
+a parcel. The atlas says which rows those are, structurally: see
+`is_context_label()`. Atlases with a single region, and palettes that
+are merely dark but varied, are left untouched: this replaces palettes
+that cannot be read, not palettes that are unusual.
 
 Falling back warns, naming the atlas, because the fix belongs in the
 atlas's colour lookup table. An atlas carrying no palette at all is a
