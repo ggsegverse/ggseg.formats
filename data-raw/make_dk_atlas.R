@@ -64,7 +64,7 @@ dk_raw <- dk_raw |>
 
 cli::cli_h2("Merging metadata")
 
-core_with_meta <- dk_raw$core |>
+core_with_meta <- atlas_core(dk_raw) |>
   left_join(
     select(dk_metadata, region, names, lobe),
     by = "region"
@@ -77,29 +77,23 @@ cli::cli_alert_info(
   "Regions with lobe info: {n_with_lobe}/{n_total}"
 )
 
-dk <- ggseg_atlas(
-  atlas = dk_raw$atlas,
-  type = dk_raw$type,
-  palette = dk_raw$palette,
-  core = core_with_meta,
-  data = dk_raw$data
-)
+# Set the enriched core on the atlas the pipeline returned, rather than
+# rebuilding one from its parts: the setter revalidates.
+dk <- set_atlas_core(dk_raw, core_with_meta)
 
-cli::cli_alert_success("DK atlas created with {nrow(dk$core)} regions")
+cli::cli_alert_success("DK atlas created with {nrow(atlas_core(dk))} regions")
 print(dk)
 
 plot(dk)
 
 cat("\nRegions:\n")
-print(sort(unique(dk$core$region)))
+print(sort(unique(atlas_regions(dk))))
 
 cat("\nLobes:\n")
-print(table(dk$core$lobe))
+print(table(atlas_core(dk)$lobe))
 
 cat("\nViews:\n")
-if (!is.null(dk$data$sf)) {
-  print(table(dk$data$sf$view))
-}
+print(table(atlas_views(dk)))
 
 usethis::use_data(dk, overwrite = TRUE, compress = "xz")
 cli::cli_alert_success("Saved to data/dk.rda")

@@ -211,7 +211,7 @@ tracula_raw <- atlas_relabel(
   setNames(tracula_metadata$label, tracula_metadata$label_short)
 )
 
-core_with_meta <- tracula_raw$core |>
+core_with_meta <- atlas_core(tracula_raw) |>
   rename(region_raw = region) |>
   # The pipeline derives a mechanical `display` from the label; the curated
   # spelled-out one below replaces it, so drop it rather than collide.
@@ -229,13 +229,9 @@ cli::cli_alert_info(
   "Tracts with group info: {n_with_group}/{n_total}"
 )
 
-tracula <- ggseg_atlas(
-  atlas = "tracula",
-  type = "tract",
-  palette = tracula_raw$palette,
-  core = core_with_meta,
-  data = tracula_raw$data
-)
+# Set the enriched core on the atlas the pipeline returned, rather than
+# rebuilding one from its parts: the setter revalidates.
+tracula <- set_atlas_core(tracula_raw, core_with_meta)
 
 # Cache the unsmoothed atlas so smoothing can be retuned without rebuilding.
 saveRDS(tracula, file.path("data-raw", "tracula_unsmoothed.rds"))
@@ -309,11 +305,11 @@ tracula <- atlas_view_reorder(tracula, slice_mm$name)
 
 plot(tracula)
 
-cli::cli_alert_success("tracula: {nrow(tracula$core)} tracts")
+cli::cli_alert_success("tracula: {nrow(atlas_core(tracula))} tracts")
 print(tracula)
 
 cat("\nGroup distribution:\n")
-print(table(tracula$core$tract_group, useNA = "ifany"))
+print(table(atlas_core(tracula)$tract_group, useNA = "ifany"))
 
 # ── Save ─────────────────────────────────────────────────────────────────
 # make_sysdata.R folds data/tracula.rda into R/sysdata.rda, where the bundled
