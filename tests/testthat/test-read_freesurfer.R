@@ -145,8 +145,7 @@ describe("read_freesurfer_table()", {
 
   it("strips the measure only from the end, not mid-label", {
     tmp <- tempfile(fileext = ".table")
-    # `_area` appears twice in the first column; only the trailing one is the
-    # measure suffix. A global (or regex) strip would also remove the mid one.
+    # `_area` appears twice; only the trailing one is the measure.
     writeLines(
       c(
         "subject\tx_area_y_area\tlh_area",
@@ -163,8 +162,7 @@ describe("read_freesurfer_table()", {
 
   it("keeps the dots in TRACULA labels, so the table still joins", {
     tmp <- tempfile(fileext = ".table")
-    # TRACULA's own labels carry dots, and FreeSurfer's structure names carry
-    # dashes. read.table() mangles both to dots, and that cannot be undone.
+    # TRACULA labels carry dots; FreeSurfer names carry dashes.
     writeLines(
       c(
         "subject\tacomm.bbr.prep\tcc.genu.bbr.prep\tLeft-Thalamus",
@@ -290,9 +288,7 @@ describe("read_freesurfer_stats() header/column mismatch", {
 
 describe("read_freesurfer_table() header handling", {
   it("refuses a repeated column name instead of dropping its values", {
-    # Keeping names verbatim means duplicates survive read.table, and the long
-    # format cannot represent two columns with one label: the second column's
-    # values vanished silently.
+    # Verbatim names mean duplicates survive read.table.
     path <- withr::local_tempfile(fileext = ".txt")
     writeLines(
       c("subject\tLeft-Caudate\tLeft-Caudate", "bert\t1\t2"),
@@ -303,8 +299,7 @@ describe("read_freesurfer_table() header handling", {
   })
 
   it("refuses check.names through ... rather than failing on a double match", {
-    # `check.names` is fixed FALSE on purpose, so passing it used to abort with
-    # R's "matched by multiple actual arguments" instead of saying why.
+    # check.names is fixed FALSE, so passing it used to abort.
     path <- withr::local_tempfile(fileext = ".txt")
     writeLines(c("subject\tLeft-Caudate", "bert\t1"), path)
 

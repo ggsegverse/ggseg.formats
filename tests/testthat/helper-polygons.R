@@ -7,9 +7,7 @@ make_polygon2 <- function() {
   sf::st_polygon(list(matrix(coords, ncol = 2, byrow = TRUE)))
 }
 
-# The bundled atlases (dk, aseg, tracula) now ship in the sf-optional
-# brain_polygons format. Tests that need to exercise the sf path rebuild sf
-# geometry on the fly from the polygon atlas.
+# The bundled atlases now ship as brain_polygons.
 dk_sf_atlas <- function() {
   as_sf_atlas(dk())
 }
@@ -18,11 +16,7 @@ dk_sf_geom <- function() atlas_geom(dk_sf_atlas())
 
 
 # Representation-agnostic fixture geometry --------------------------------
-#
-# A spec is a list of ring entries. Materialising it as sf needs sf;
-# materialising it as `brain_polygons` does not. Fixtures that take
-# `polygons = TRUE` therefore let the tests of the sf-optional path run on an
-# install without sf, instead of skipping the very path they exist to cover.
+# A spec is a list of ring entries.
 ring <- function(label, view, coords) {
   list(label = label, view = view, coords = coords)
 }
@@ -77,9 +71,7 @@ rings_as_geom <- function(spec, polygons = FALSE) {
 }
 
 
-# Two labels differing only in case, plus a context outline absent from core,
-# each drawn in two views. Case folding is locale-dependent, so a verb that
-# cannot be told to match exactly cannot select one of these labels at all.
+# Two labels differing only in case, plus a context outline.
 make_case_atlas <- function(polygons = TRUE) {
   spec <- list(
     ring_square("lh_Area_1", "axial_1", 0, 0),
@@ -116,9 +108,7 @@ case_geom_labels <- function(x) {
 }
 
 
-# A two-region core plus matching `brain_polygons` geometry, for any atlas
-# type. `rings_as_polygons()` needs no sf, so the conversion paths these
-# fixtures feed are exercised on an install without sf too.
+# Two-region core plus matching brain_polygons geometry.
 type_fixture_core <- function() {
   data.frame(
     hemi = c("left", "right"),
@@ -145,8 +135,7 @@ wm_geom_atlas <- function() {
   )
 }
 
-# The pre-3.0.0 shape: `core` alongside separate `sf`/`vertices`/`meshes`
-# slots, which `convert_legacy_structure()` upgrades.
+# Pre-3.0.0 shape: core beside separate sf/vertices/meshes slots.
 legacy_structure_atlas <- function(type) {
   structure(
     list(

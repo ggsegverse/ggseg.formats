@@ -179,8 +179,7 @@ describe("atlas_sf", {
       data = ggseg_data_cortical(geom = sf_geom)
     )
 
-    # lh_zzz demoted to context: it plus the pipeline outline lh_ctx must lead
-    # the remaining core region lh_aaa so focus regions draw on top.
+    # lh_zzz is demoted to context, so it must lead.
     demoted <- atlas_region_contextual(atlas, "zzz", match_on = "region")
     result <- atlas_sf(demoted)
 
@@ -463,8 +462,7 @@ describe("the accessors refuse a non-atlas", {
 
 
 describe("the geometry predicates answer FALSE too", {
-  # These exist so a renderer can ask "is there anything to draw" -- an
-  # answer that is only ever TRUE is not an answer.
+  # A renderer asks 'is there anything to draw' without aborting.
   it("reports no 2D geometry when there is none", {
     expect_false(has_atlas_geom(set_atlas_geom(aseg(), NULL)))
   })

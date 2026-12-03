@@ -223,10 +223,7 @@ describe("plot_cells", {
   })
 
   it("splits hemispheres whose gap falls under the fallback threshold", {
-    # Mirrors ggsegChen's chenTh: a 1.06-wide gap across a 9.14-wide view is
-    # 11.6% of the span, just under the 12% the gap heuristic needs. Both
-    # hemispheres are sampled densely, as real polygon outlines are, so the
-    # inter-hemisphere gap is the widest band in the view.
+    # Mirrors ggsegChen's chenTh: an 11.6% gap.
     hemisphere <- function(from, to) {
       data.frame(
         x = seq(from, to, length.out = 41L),
@@ -338,8 +335,7 @@ describe("resolve_fill_colors", {
   })
 
   it("rejects a bare label vector in place of core", {
-    # core$label on a character vector is NULL, which would classify every
-    # label as context and render the atlas as grey backdrop in silence.
+    # core$label on a character vector is NULL.
     expect_error(
       resolve_fill_colors(c("a", "b"), NULL, c("a", "b")),
       "must be the atlas"

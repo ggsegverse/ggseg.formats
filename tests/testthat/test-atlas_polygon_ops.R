@@ -207,9 +207,7 @@ describe("polygons_renest()", {
 
 
 describe("polygon_geometry_areas()", {
-  # A square with a square hole, a second disjoint piece, and a second label
-  # in a second view: enough shape to tell a scaled, hole-blind, mis-keyed or
-  # first-piece-only implementation from a correct one.
+  # A square with a hole, a disjoint piece, and a second label.
   square <- function(x0, y0, side) {
     data.frame(
       x = c(x0, x0 + side, x0 + side, x0),
@@ -263,10 +261,7 @@ describe("polygon_geometry_areas()", {
 
 
 # The NA label and one spelled "NA" ----
-#
-# All three area-keyed helpers key label x view on match() indices rather than
-# pasted text, because paste() renders NA as the string "NA" and so merges an
-# NA label with one literally spelled "NA".
+# All three area helpers key on match() indices, not pasted strings.
 describe("area-keyed helpers with an NA label", {
   square <- function(x0, side, label, group) {
     data.frame(
@@ -278,8 +273,7 @@ describe("area-keyed helpers with an NA label", {
       subgroup = 1L
     )
   }
-  # Nested by hand: `polygons_renest()` keys with `==`, which cannot select an
-  # NA label, so it is the one input the normal constructor cannot build.
+  # polygons_renest() keys with ==, which cannot select an NA label.
   nest_by_label <- function(flat) {
     labels <- unique(flat$label)
     out <- as_tbl(data.frame(label = labels))
@@ -328,14 +322,9 @@ describe("area-keyed helpers with an NA label", {
 
 
 describe("polygons_remove_small_pieces() row alignment", {
-  # `areas` is re-indexed by `rows_by_key[pieces_key]` so element i belongs to
-  # pieces[i, ]. Everything downstream -- the `ave()` grouping, `pieces$view`,
-  # `pieces$label` -- indexes against that. Dropping the re-index leaves the
-  # areas in split()'s sorted key order, which is NOT pieces order once there
-  # are enough pieces, and the wrong ones get pruned.
+  # `areas` is re-indexed, so element i belongs to piece i.
   many_piece_flat <- function() {
-    # Ten pieces whose keys sort out of row order: group 10 sorts before
-    # group 2 as a string, so the mis-indexed form picks different pieces.
+    # Keys that sort out of row order: group 10 sorts before group 2.
     sizes <- c(10, 1, 9, 1, 8, 1, 7, 1, 6, 1)
     do.call(
       rbind,
@@ -355,8 +344,7 @@ describe("polygons_remove_small_pieces() row alignment", {
   }
 
   it("scopes piece pruning to the requested views", {
-    # The old code read the view back out of the key with strsplit(); the
-    # rewrite takes it from `pieces$view`, and nothing exercised that.
+    # The old code read the view back out of the key with strsplit().
     flat <- many_piece_flat()
     other <- flat
     other$view <- "medial"

@@ -518,9 +518,7 @@ describe("legacy_region_map", {
 })
 
 describe("display is the curated display name, not the legacy key", {
-  # The two were briefly the same column. Keeping them apart is a deliberate
-  # decision, so assert the specific values that would regress if `display` were
-  # ever repurposed as the migration table again.
+  # The two were briefly the same column; keeping them apart is deliberate.
   it("spells out the aseg regions 0.0.4 abbreviated", {
     core <- atlas_core(aseg())
     name_of <- function(label) core$display[core$label == label]
@@ -642,19 +640,14 @@ describe("a missing display column is silent outside construction", {
   })
 
   it("stays silent on a predicate for an atlas with duplicate core labels", {
-    # Such an atlas can no longer be constructed, but a published one may
-    # already carry alias rows. The predicate must report FALSE without
-    # signalling, so renderers can branch on it.
-    # Exercises the legacy-list path: an S7 atlas cannot be constructed with
-    # duplicated core labels, so the fixture is a legacy tagged list.
+    # Such an atlas can no longer be built, but a published one exists.
     atlas <- legacy_list_atlas(atlas_without_names("dupes-predicate"))
     atlas$core <- rbind(atlas$core, atlas$core[1, , drop = FALSE])
     expect_no_message(expect_no_warning(expect_false(is_ggseg_atlas(atlas))))
   })
 
   it("still reports a structurally invalid atlas as FALSE, silently", {
-    # Exercises the legacy-list path: an S7 atlas cannot be constructed with
-    # a core missing its columns, so the fixture is a legacy tagged list.
+    # Legacy-list path: an S7 atlas cannot be built without the column.
     broken <- legacy_list_atlas(atlas_without_names("silent-invalid"))
     broken$core <- data.frame(hemi = "left")
     expect_no_message(expect_no_warning(expect_false(is_ggseg_atlas(broken))))

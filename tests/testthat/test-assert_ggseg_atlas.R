@@ -26,8 +26,7 @@ describe("assert_ggseg_atlas", {
     cnd <- rlang::catch_cnd(outer(42), "error")
     expect_identical(conditionCall(cnd), quote(outer(42)))
 
-    # Exercises the legacy-list path: an S7 atlas cannot be constructed
-    # invalid, so the invalid fixture is a legacy tagged list.
+    # Legacy-list path: an S7 atlas cannot be constructed invalid.
     broken <- legacy_list_atlas(dk())
     broken$core$label <- NULL
     cnd <- rlang::catch_cnd(outer(broken), "error")
@@ -35,8 +34,6 @@ describe("assert_ggseg_atlas", {
   })
 
   it("surfaces a missing core column instead of the class", {
-    # Exercises the legacy-list path: an S7 atlas cannot be constructed
-    # invalid, so the invalid fixture is a legacy tagged list.
     atlas <- legacy_list_atlas(dk())
     atlas$core$label <- NULL
 
@@ -48,8 +45,6 @@ describe("assert_ggseg_atlas", {
   })
 
   it("surfaces a duplicated core label", {
-    # Exercises the legacy-list path: an S7 atlas cannot be constructed
-    # invalid, so the invalid fixture is a legacy tagged list.
     atlas <- legacy_list_atlas(dk())
     atlas$core$label[2] <- atlas$core$label[1]
 
@@ -72,8 +67,6 @@ describe("assert_ggseg_atlas", {
   })
 
   it("surfaces an unnamed palette", {
-    # Exercises the legacy-list path: an S7 atlas cannot be constructed
-    # invalid, so the invalid fixture is a legacy tagged list.
     atlas <- legacy_list_atlas(dk())
     atlas$palette <- unname(atlas_palette(atlas))
 
@@ -98,8 +91,6 @@ describe("assert_ggseg_atlas", {
   })
 
   it("surfaces a data slot that is not a ggseg_atlas_data", {
-    # Exercises the legacy-list path: an S7 atlas cannot be constructed
-    # invalid, so the invalid fixture is a legacy tagged list.
     atlas <- legacy_list_atlas(dk())
     atlas$data <- data.frame(label = "lh_bankssts")
 
@@ -111,8 +102,6 @@ describe("assert_ggseg_atlas", {
   })
 
   it("surfaces a type that disagrees with the data class", {
-    # Exercises the legacy-list path: an S7 atlas cannot be constructed
-    # invalid, so the invalid fixture is a legacy tagged list.
     atlas <- legacy_list_atlas(dk())
     class(atlas$data) <- c(
       "ggseg_data_subcortical",
@@ -138,8 +127,6 @@ describe("validate_ggseg_atlas", {
     expect_length(valid, 1)
     expect_null(attributes(valid))
 
-    # Exercises the legacy-list path: an S7 atlas cannot be constructed
-    # invalid, so the invalid fixture is a legacy tagged list.
     atlas <- legacy_list_atlas(atlas)
     atlas$core$label <- NULL
     expect_silent(invalid <- validate_ggseg_atlas(atlas))
@@ -150,8 +137,6 @@ describe("validate_ggseg_atlas", {
 
 describe("atlas format converters", {
   it("report why an invalid atlas cannot be converted", {
-    # Exercises the legacy-list path: an S7 atlas cannot be constructed
-    # invalid, so the invalid fixture is a legacy tagged list.
     atlas <- legacy_list_atlas(dk())
     atlas$core$label[2] <- atlas$core$label[1]
 

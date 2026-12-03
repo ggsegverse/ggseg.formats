@@ -1,8 +1,6 @@
 describe("atlas_types()", {
   it("is the governed vocabulary, pinned so a change cannot pass unremarked", {
-    # Consumers match.arg() against this, and every atlas package declares a
-    # type from it. Growing or narrowing it is a contract change, which is
-    # why it is written out here rather than derived.
+    # Consumers match.arg() against this vocabulary.
     expect_identical(
       atlas_types(),
       c("cortical", "subcortical", "tract", "cerebellar", "white_matter")
@@ -47,9 +45,7 @@ describe("a white-matter atlas", {
   })
 
   it("is also a subcortical atlas, so methods written for one apply", {
-    # The reason the parent is in the class vector at all: a white-matter
-    # atlas stores what a subcortical one stores and is drawn the same way,
-    # so nothing has to be written twice.
+    # The parent is in the class vector because wm stores subcortical data.
     expect_true(is_subcortical_atlas(white_matter_atlas_fixture()))
   })
 
@@ -65,8 +61,7 @@ describe("a white-matter atlas", {
   })
 
   it("does not make a subcortical atlas a white-matter one", {
-    # Inheritance runs one way. A plain subcortical atlas must not start
-    # answering to is_white_matter_atlas().
+    # Inheritance runs one way.
     sub <- ggseg_atlas(
       atlas = "demo_sub",
       type = "subcortical",
@@ -116,10 +111,7 @@ describe("ggseg_data_white_matter()", {
 
 describe("a wm atlas cannot be built invalid", {
   it("refuses a subcortical payload at construction", {
-    # `wm_atlas` sits under `subcortical_atlas`, and S7 runs the validator
-    # while the two-level subclass is still stamped with its parent -- so the
-    # `type` the validator computed was "subcortical" and a wm atlas carrying
-    # a subcortical payload was constructed, invalid the moment it existed.
+    # S7 runs the validator while the two-level subclass is built.
     # nolint start: undesirable_operator_linter.
     expect_error(
       ggseg.formats:::new_ggseg_atlas(
@@ -135,10 +127,7 @@ describe("a wm atlas cannot be built invalid", {
   })
 
   it("keeps the wm payload through a geometry verb", {
-    # `rebuild_data_with_geom()` sniffs which slots are filled, so a wm
-    # payload came back as `ggseg_data_subcortical` and the atlas no longer
-    # validated -- with the validator now running, that would be a hard error
-    # out of every view and region verb.
+    # rebuild_data_with_geom() sniffs which slots are filled.
     atlas <- ggseg_atlas(
       atlas = "wmtest",
       type = "white_matter",
@@ -177,8 +166,7 @@ describe("the pre-0.1.0 `wm` spelling", {
   }
 
   it("is repaired by the constructor, with a deprecation warning", {
-    # expect_error()/expect_no_warning() cannot see a lifecycle warning
-    # without the class, so name it.
+    # expect_error() cannot see a lifecycle warning without the class.
     expect_warning(
       atlas <- ggseg_atlas(
         atlas = "demo",

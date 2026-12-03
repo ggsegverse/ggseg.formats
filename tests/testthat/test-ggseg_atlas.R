@@ -362,9 +362,7 @@ describe("the sf seam", {
   })
 
   it("as.data.frame() keeps the geometry column an sfc", {
-    # Every base-R frame operation in the pipeline strips a different part of
-    # the sf representation when sf is not loaded, which left the result
-    # claiming to be sf over a bare list.
+    # Every base-R frame op strips a different part of the sf representation.
     for (atlas in list(dk(), aseg())) {
       out <- as.data.frame(atlas)
       expect_s3_class(out, "sf")
@@ -809,8 +807,7 @@ describe("as.data.frame with legacy data structure", {
 
 describe("as.list() keeps the build record", {
   it("round-trips provenance through the legacy list recipe", {
-    # `structure(as.list(a), class = ...)` is the documented way to make a
-    # legacy copy, so a dropped `provenance` is lost for good.
+    # structure(as.list(a), class = ...) is the documented legacy copy.
     record <- list(pipeline = "mine", created = "2026-01-01")
     atlas <- set_atlas_provenance(dk(), record)
 
@@ -828,9 +825,7 @@ describe("as.list() keeps the build record", {
 })
 
 describe("the atlas interface is accessors only", {
-  # The headline of this release: `$` is removed, not deprecated, and `type`
-  # is computed from the class. Both are stated in prose in AGENTS.md and the
-  # vignette; this is what holds them.
+  # `$` is removed, not deprecated.
   it("refuses every way into the slots but the accessors", {
     atlas <- dk()
 
@@ -843,8 +838,7 @@ describe("the atlas interface is accessors only", {
     atlas <- dk()
 
     expect_error(S7::prop(atlas, "type") <- "tract")
-    # `set_atlas_type()` is the retype route, and it cannot be used to make
-    # the type disagree with the payload either.
+    # set_atlas_type() cannot make the type disagree with the class.
     expect_error(set_atlas_type(atlas, "tract"), "ggseg_data_tract")
   })
 })
@@ -902,8 +896,7 @@ describe("assert_atlas_core()", {
   })
 
   it("is the same gate the constructor applies", {
-    # The constructor must not grow a second copy of these rules: a core the
-    # checker rejects has to be one the constructor rejects too.
+    # The constructor must not grow a second copy of these rules.
     dupe <- data.frame(region = c("a", "a"), label = c("x", "x"))
     expect_error(
       ggseg_atlas(

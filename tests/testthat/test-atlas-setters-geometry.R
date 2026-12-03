@@ -31,9 +31,7 @@ describe("set_atlas_geom()", {
   })
 
   it("clears the legacy sf slot, so the write is not shadowed", {
-    # `atlas_geom()` falls back to the legacy `sf` slot when `geom` is absent.
-    # A write that left `sf` in place would be invisible on an atlas that
-    # still carried one.
+    # atlas_geom() falls back to the legacy `sf` slot.
     atlas <- dk()
     written <- set_atlas_geom(atlas, utils::head(atlas_geom(atlas), 2))
     expect_null(atlas_data(written)$sf)
@@ -75,9 +73,7 @@ describe("set_atlas_core()", {
   })
 
   it("lands core and palette together, which stepwise assignment cannot", {
-    # The validator spans properties, so assigning a core whose labels the
-    # current palette does not key would fail on its own. This is the whole
-    # reason the setter takes both.
+    # The validator spans properties, so core and palette move together.
     atlas <- dk()
     keep <- utils::head(atlas_core(atlas), 2)
     pal <- stats::setNames(c("#000000", "#FFFFFF"), keep$label)
@@ -134,8 +130,7 @@ describe("has_atlas_*() geometry predicates", {
   })
 
   it("is FALSE, not an error, for an atlas missing that geometry", {
-    # The accessors abort in this case; the predicates exist precisely so a
-    # caller can ask without catching an error.
+    # The accessors abort here; the predicates exist so a caller can ask.
     expect_false(has_atlas_centerlines(dk()))
     expect_error(atlas_centerlines(dk()))
   })
@@ -143,11 +138,7 @@ describe("has_atlas_*() geometry predicates", {
 
 
 describe("every setter works on a legacy list atlas", {
-  # An atlas package built before 3.0.0 ships a tagged list, and those are
-  # valid atlases -- `is_ggseg_atlas()` says so. Reaching a property with `@`
-  # on one makes R try S4 semantics and fail with "not a defined class", so
-  # every setter has to go through the representation bridge instead. All of
-  # them did this wrong until a published atlas was poked at.
+  # A pre-3.0.0 package ships a tagged list, which is still valid.
   legacy <- function() {
     structure(
       as.list(dk()),
@@ -214,10 +205,7 @@ describe("every setter works on a legacy list atlas", {
 
 describe("set_atlas_geom() on a legacy atlas", {
   it("writes geometry that survives the next coercion", {
-    # A pre-2.0 atlas keeps geometry in a top-level `sf` with no payload at
-    # all. Writing `geom` beside it left the old `sf` to shadow the write,
-    # which then won at the next coercion -- a ggseg.extra pipeline that
-    # smoothed a legacy atlas saved the unsmoothed geometry, silently.
+    # A pre-2.0 atlas keeps geometry in a top-level `sf`.
     a <- dk()
     geom <- atlas_geom(a)
     legacy <- structure(

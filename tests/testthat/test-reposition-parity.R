@@ -1,6 +1,5 @@
 describe("gather/reorder layout is representation-independent", {
-  # Same geometry, two views, two hemispheres, built so each view sits at a
-  # distinct x so group centroids are unambiguous.
+  # Same geometry, two views, two hemispheres.
   spec <- list(
     ring_square("lh_a", "lateral", 0, 0),
     ring_square("rh_a", "lateral", 2, 0),
@@ -23,9 +22,7 @@ describe("gather/reorder layout is representation-independent", {
     )
   }
 
-  # Built lazily inside a function: `rings_as_geom(polygons = FALSE)` skips
-  # when sf is not installed, so the parity blocks skip rather than fail while
-  # the polygon-only blocks still run.
+  # Built lazily: rings_as_geom(polygons = FALSE) skips without sf.
   sf_atlas <- function() mk_atlas(rings_as_geom(spec, polygons = FALSE))
   poly_atlas <- function() mk_atlas(rings_as_geom(spec, polygons = TRUE))
 
@@ -61,9 +58,7 @@ describe("gather/reorder layout is representation-independent", {
     )
   })
 
-  # Row order matters as much as coordinates: geom_brain() lays panels out in
-  # the order it meets the views, so geometry that moves without its rows
-  # moving leaves the plot unchanged.
+  # Row order matters as much as coordinates.
   view_row_order <- function(atlas) {
     unique(polygons_unnest(atlas_polygons(atlas))$view)
   }
@@ -107,8 +102,7 @@ describe("gather/reorder layout is representation-independent", {
     xr$group[order(xr$xmin)]
   }
 
-  # lateral sits left of medial in the source, so both halves of lateral
-  # precede both halves of medial after gathering.
+  # lateral sits left of medial in the source.
   it("gather orders polygon groups left-to-right by centroid", {
     expect_identical(
       layout_order(poly_atlas()),

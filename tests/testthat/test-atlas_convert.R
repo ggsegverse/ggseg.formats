@@ -977,9 +977,7 @@ describe("as_atlas_data default branch", {
 
 describe("convert_legacy_brain_atlas across every atlas type", {
   it("keeps a cerebellar atlas cerebellar", {
-    # Before the type map was shared, the payload came out
-    # <ggseg_data_cortical> and the constructor rejected it as the data's
-    # fault: "Atlas type cerebellar requires <ggseg_data_cerebellar>".
+    # Before the shared type map, the payload came out cortical.
     withr::local_options(lifecycle_verbosity = "quiet")
     result <- suppressMessages(convert_legacy_brain_atlas(atlas_2d = suit()))
     expect_identical(atlas_type(result), "cerebellar")
@@ -987,10 +985,7 @@ describe("convert_legacy_brain_atlas across every atlas type", {
   })
 
   it("keeps a cerebellar 3D atlas's meshes", {
-    # A cerebellar atlas stores its deep nuclei as per-region meshes, but
-    # `cerebellar` was missing from the mesh-bearing types, so the call fell
-    # through to the vertex and cortical branches -- which do nothing for it --
-    # and every mesh was dropped with no warning.
+    # A cerebellar atlas stores deep nuclei as per-region meshes.
     withr::local_options(lifecycle_verbosity = "quiet")
     mock_3d <- data.frame(atlas = "test_3d", hemi = "left", surf = "LCBC")
     mock_3d$ggseg_3d <- list(
@@ -1027,9 +1022,7 @@ describe("convert_legacy_brain_atlas across every atlas type", {
   })
 
   it("converts a legacy rgl tract atlas end to end", {
-    # convert_rgl_mesh() used to drop `metadata`, where the centerline lives,
-    # so meshes_to_centerlines() aborted with "No valid centerlines could be
-    # extracted from meshes" for every legacy tract atlas.
+    # convert_rgl_mesh() used to drop `metadata`, where centerlines live.
     withr::local_options(lifecycle_verbosity = "quiet")
     centerline <- matrix(as.numeric(1:30), ncol = 3)
     rgl_mesh <- list(
