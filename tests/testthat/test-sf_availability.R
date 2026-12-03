@@ -26,9 +26,7 @@ describe("require_sf()", {
   })
 
   it("shows the caller's own alternative in place of the default", {
-    # The whole reason this is exported rather than copied: ggseg points at
-    # `geom_brain()`, this package points at `as_polygon_atlas()`, and the
-    # pointer is the only part that legitimately differs between them.
+    # Exported rather than copied: ggseg names its own route.
     local_mocked_bindings(has_sf = function() FALSE)
     expect_error(
       require_sf("brain_join()", "Or use {.fn geom_brain}."),

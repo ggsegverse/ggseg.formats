@@ -160,9 +160,7 @@ describe("print_data_head", {
 
 describe("df_nest()", {
   it("groups an NA key on its own instead of corrupting both groups", {
-    # `df[[key]] == k` is NA for an NA key, and an NA index yields a row of
-    # NAs: the NA row leaked into "a" as an all-NA row AND the NA group came
-    # back as every row filled with NA. Both groups were wrong.
+    # An NA index yields a row of NAs.
     flat <- data.frame(
       label = c("a", NA, "a"),
       x = c(1, 2, 3),
@@ -184,9 +182,7 @@ describe("df_nest()", {
     nested <- df_nest(flat, "label", "geometry")
 
     expect_identical(nested$label, c("z", "a"))
-    # `split()` names its result by level label, so without unname() the
-    # list-column carries "1", "2" and stops being identical() to a frame
-    # built before the change.
+    # split() names its result by level label.
     expect_null(names(nested$geometry))
   })
 
@@ -199,10 +195,7 @@ describe("df_nest()", {
 
     back <- df_unnest(df_nest(flat, "label", "geometry"), "geometry")
 
-    # Pins the label-to-value PAIRING, which sorting each column separately
-    # does not: that would pass an implementation nesting row 1's x under the
-    # wrong key. Row order is grouped by key rather than restored, so the
-    # frames are not comparable whole.
+    # Pins the label-to-value pairing, which sorting does not.
     expect_identical(back$x[back$label == "a"], c(1, 3))
     expect_identical(back$x[back$label == "b"], 2)
     expect_identical(nrow(back), nrow(flat))
@@ -212,16 +205,14 @@ describe("df_nest()", {
 
 describe("df_key", {
   it("keeps an NA distinct from a value spelled \"NA\"", {
-    # The reason this keys on indices: paste() renders NA as the string "NA",
-    # so pasting the values themselves merges these two rows.
+    # paste() renders NA as the string "NA".
     df <- data.frame(label = c(NA, "NA"), stringsAsFactors = FALSE)
 
     expect_length(unique(df_key(df, "label")), 2L)
   })
 
   it("keeps doubles that print alike distinct", {
-    # as.character() on a double loses precision, so 0.1 + 0.2 and 0.3 paste
-    # to the same string while being different numbers.
+    # as.character() on a double loses precision.
     df <- data.frame(value = c(0.1 + 0.2, 0.3))
     expect_identical(as.character(df$value[1]), as.character(df$value[2]))
 
@@ -243,8 +234,7 @@ describe("df_key", {
   })
 
   it("separates the columns, so indices cannot run together", {
-    # Without a separator, index 11 beside index 1 and index 1 beside index 11
-    # both paste to "111".
+    # Without a separator, 11 beside 1 and 1 beside 11 both paste alike.
     df <- data.frame(
       a = c(letters[11], letters[1]),
       b = c(letters[1], letters[11]),
@@ -262,9 +252,7 @@ describe("df_key", {
   })
 
   it("puts two frames in one key space when given shared levels", {
-    # What the polygon ops need: rows of `flat` and the distinct pieces must
-    # produce the SAME key for the same combination, which only holds when
-    # both are matched against one level table.
+    # Rows of `flat` and the distinct pieces must agree.
     flat <- data.frame(
       label = c("b", "a", "b"),
       view = c("x", "x", "y"),

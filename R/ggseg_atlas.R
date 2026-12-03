@@ -379,10 +379,7 @@ as_sf_for_data_frame <- function(x) {
   if (!has_2d_slot) {
     cli::cli_abort("Cannot convert ggseg_atlas to data.frame: no 2D geometry.")
   }
-  # The geom slot is already an sf-class frame in both representations --
-  # polygons_to_sf() builds one through sfheaders -- so that path needs no sf.
-  # The legacy fallback does: the payload is a plain frame whose geometry column
-  # has to be promoted, which only st_as_sf() can do.
+  # The geom slot is an sf-class frame in both representations.
   sf_data <- if (!is.null(geom)) {
     if (inherits(geom, "brain_polygons")) polygons_to_sf(geom) else geom
   } else {
@@ -1080,12 +1077,8 @@ new_ggseg_atlas <- function(
     provenance = provenance,
     schema = atlas_schema_version()
   )
-  # The validator computes `type` from the class, and S7 runs it while a
-  # two-level subclass -- `white_matter_atlas` under `subcortical_atlas` --
-  # carries
-  # its parent, so the type it checks against is the parent's and a wm atlas
-  # with a subcortical payload passes. Revalidating the finished object closes
-  # that, for this subclass and any added later.
+  # S7 runs the validator under the parent while a two-level subclass
+  # is still being built.
   out <- S7::validate(out)
   tag_legacy_atlas_classes(out)
 }
@@ -1121,10 +1114,7 @@ as_list_ggseg_atlas <- function(x, ...) {
     core = atlas_slot(x, "core"),
     data = atlas_slot(x, "data")
   )
-  # With `$`, `[[` and `unclass()` gone this is the only list view, and
-  # `structure(as.list(a), class = ...)` is the documented way to make a
-  # legacy copy -- so dropping the build record loses it for good. `schema`
-  # stays out: it describes the S7 object, and a list is not one.
+  # The only list view left once `$`, `[[` and unclass() are gone.
   provenance <- atlas_slot(x, "provenance")
   if (!is.null(provenance)) {
     out$provenance <- provenance
@@ -1137,9 +1127,8 @@ as_list_ggseg_atlas <- function(x, ...) {
 as_data_frame_ggseg_atlas <- function(x, ...) {
   sf_data <- as_sf_for_data_frame(x)
 
-  # Geometry travels out of band. Base merge(), cbind() and `[` each strip a
-  # different part of the sf representation when sf is not loaded, so every
-  # operation below runs on attributes only, paired back by `.ggseg_row`.
+  # merge(), cbind() and `[` each strip a different part of the sf
+  # representation, so geometry travels out of band.
   sf_column <- attr(sf_data, "sf_column")
   if (is.null(sf_column)) {
     sf_column <- "geometry"
@@ -1157,10 +1146,7 @@ as_data_frame_ggseg_atlas <- function(x, ...) {
     result <- infer_cortical_hemi(result)
   }
 
-  # merge.sf moves the geometry column to the end of the merged frame, so with
-  # sf loaded it has always landed after the core columns and before the three
-  # added below. Insert it there, so the column order does not depend on
-  # whether sf happens to be installed.
+  # merge.sf moves the geometry column to the end.
   geom_pos <- ncol(result) - 1L
 
   result$atlas <- atlas_slot(x, "atlas")
@@ -1191,9 +1177,7 @@ plot_ggseg_atlas <- function(x, ...) {
   )
   dots <- list(...)
 
-  # One panel per spatially separate piece, arranged in a near-square grid so
-  # each gets enough room to read. This is a quick overview of the atlas, not a
-  # publication figure.
+  # One panel per separate piece, in a near-square grid.
   cell <- plot_cells(flat, resolve_plot_hemi(flat$label, atlas_slot(x, "core")))
   cells <- order_cells_spatially(cell, flat$x)
   ncol <- ceiling(sqrt(length(cells)))
@@ -1215,9 +1199,7 @@ plot_ggseg_atlas <- function(x, ...) {
       ylim = range(cf$y, na.rm = TRUE),
       asp = 1
     )
-    # Factor levels follow first appearance (not the alphabetical order a bare
-    # character split would impose) so the context-behind ordering set above is
-    # honoured when the pieces are drawn.
+    # Levels follow first appearance, not alphabetical order.
     piece_id <- piece_keys(cf)
     pieces <- split(cf, factor(piece_id, levels = unique(piece_id)))
     invisible(lapply(pieces, function(piece) {

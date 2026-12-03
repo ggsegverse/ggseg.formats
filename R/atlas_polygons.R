@@ -50,9 +50,8 @@ sf_to_polygons <- function(sf_data) {
     cli::cli_abort("{.arg sf_data} missing columns: {.field {miss}}.")
   }
 
-  # validate_sf() rejects empty geometry at construction, but an atlas
-  # deserialised from .rda was never constructed here, so it can still carry
-  # one. Without this the per-row assembly below fails on a length mismatch.
+  # An atlas deserialised from .rda was never constructed, so empty
+  # geometry can reach here.
   empty_geom <- lengths(sf_data$geometry) == 0
   if (any(empty_geom)) {
     cli::cli_abort(c(
@@ -179,8 +178,7 @@ polygons_to_sf <- function(polygons) {
     keep = FALSE
   )
 
-  # Attributes are attached here rather than via sfheaders `keep = TRUE`, which
-  # refuses list-columns.
+  # Not sfheaders keep = TRUE, which refuses list-columns.
   attr_cols <- setdiff(names(flat), polygon_coord_columns())
   src <- match(out$.feature_id, feature_id)
   for (nm in attr_cols) {
@@ -190,8 +188,7 @@ polygons_to_sf <- function(polygons) {
 
   cols <- unique(c("label", "view", attr_cols, "geometry"))
   out <- out[, cols, drop = FALSE]
-  # Column subsetting drops `sf_column` when sf is not installed to register
-  # `[.sf`, which leaves an sf object its own methods cannot modify.
+  # Subsetting drops sf_column unless sf is loaded to register `[.sf`.
   attr(out, "sf_column") <- "geometry"
   out
 }
@@ -294,9 +291,8 @@ resolve_geom <- function(geom = NULL, ..., .fn) {
       sprintf("%s(geom)", .fn),
       details = "sf input is converted to polygons via `sf_to_polygons()`."
     )
-    # Forced in two steps: as a nested call R's lazy evaluation enters
-    # `sf_to_polygons()` first, so a malformed `sf` on an install without sf
-    # reported the missing dependency instead of what was wrong with the input.
+    # Two steps: as a nested call, lazy evaluation enters sf_to_polygons()
+    # first and reports the wrong problem.
     checked <- validate_sf(dots$sf)
     geom <- sf_to_polygons(checked)
   }

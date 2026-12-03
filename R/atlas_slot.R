@@ -25,10 +25,7 @@ NULL
 #' @noRd
 atlas_slot <- function(atlas, name) {
   if (S7::S7_inherits(atlas, ggseg_atlas_class)) {
-    # A legacy atlas is a list, and `$` on a list answers NULL for a slot it
-    # does not have. The conversion paths lean on that: they ask for `sf`,
-    # `vertices` and `meshes`, which are legacy slots and not properties of
-    # any S7 atlas, and branch on the NULL.
+    # `$` on a legacy list answers NULL for a slot it does not have.
     if (!name %in% S7::prop_names(atlas)) {
       return(NULL)
     }

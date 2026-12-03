@@ -428,8 +428,7 @@ validate_centerlines <- function(centerlines) {
 compute_tangents <- function(points) {
   n <- nrow(points)
 
-  # Finite differences: forward at the first point, backward at the last,
-  # central in between.
+  # Finite differences: forward, backward at the ends, central between.
   diffs <- matrix(0, nrow = n, ncol = 3)
   diffs[1, ] <- points[2, ] - points[1, ]
   diffs[n, ] <- points[n, ] - points[n - 1, ]

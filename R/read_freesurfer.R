@@ -77,9 +77,7 @@ read_atlas_files <- function(subjects_dir, atlas) {
 
   stats <- lapply(stats_files, read_freesurfer_stats)
 
-  # Strip the `subjects_dir` prefix by length (not as a regex) so paths
-  # containing regex metacharacters are handled, then take the first path
-  # component — the subject directory — independent of a trailing slash.
+  # Strip by length, not regex: a path can hold regex metacharacters.
   prefix <- sub("/+$", "", subjects_dir)
   rel <- substring(stats_files, nchar(prefix) + 1L)
   subject <- vapply(rel, find_subject_fromdir, character(1))
@@ -137,14 +135,11 @@ read_freesurfer_table <- function(path, measure = NULL, ...) {
     ))
   }
 
-  # check.names = FALSE: mangling `Left-Thalamus` to `Left.Thalamus` cannot be
-  # undone, since a tract label like `lh.af.bbr.prep` has dots of its own.
+  # check.names = FALSE: mangling `Left-Thalamus` cannot be undone.
   dat <- read.table(path, header = TRUE, check.names = FALSE, ...)
   names(dat)[1] <- "subject"
 
-  # Keeping the names verbatim means duplicates survive read.table, and the
-  # long format below cannot represent two columns with the same label: the
-  # second one's values are dropped without a word.
+  # Verbatim names mean duplicates survive read.table().
   dupes <- unique(names(dat)[duplicated(names(dat))])
   if (length(dupes)) {
     cli::cli_abort(c(
@@ -162,9 +157,7 @@ read_freesurfer_table <- function(path, measure = NULL, ...) {
   )
 
   if (!is.null(measure)) {
-    # the measure is a trailing `_<measure>` suffix on the column name; strip
-    # it literally from the end so a label containing the measure mid-string
-    # (or a measure with regex metacharacters) is not over-stripped.
+    # Strip the trailing `_<measure>` literally, from the end.
     suffix <- paste0("_", measure)
     has_suffix <- endsWith(dat$label, suffix)
     dat$label[has_suffix] <- substr(

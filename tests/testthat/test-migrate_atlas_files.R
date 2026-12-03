@@ -104,8 +104,7 @@ describe("migrate_atlas_object()", {
 
 
 describe("migrate_atlas_files() column-loss guard", {
-  # An sf atlas whose geometry carries a column the polygon format reserves.
-  # Built with sfheaders, so the guard itself is testable without sf.
+  # An sf atlas whose geometry carries a reserved column.
   sf_atlas_with_reserved_column <- function() {
     atlas <- as_sf_atlas(dk())
     atlas@data$geom$group <- 1L
@@ -185,9 +184,7 @@ describe("migrate_atlas_files() column-loss guard", {
   })
 })
 describe("write_rda_atomically()", {
-  # `save()` used to write straight into the user's file, so an interrupted
-  # write left a truncated atlas and no backup. These are the only copy of
-  # most published atlases.
+  # save() used to write straight into the user's file.
   it("leaves the original intact when the save itself fails", {
     dir <- withr::local_tempdir()
     atlas <- dk_sf_atlas()

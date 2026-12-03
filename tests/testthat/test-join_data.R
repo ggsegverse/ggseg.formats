@@ -7,9 +7,7 @@ describe("resolve_join_keys()", {
   )
 
   it("takes label alone when the data carries it", {
-    # label is unique within an atlas, so region and hemi can only remove
-    # matches. Joining by label AND a stale region matches nothing, and
-    # left_join() drops the row.
+    # label is unique, so region and hemi can only remove matches.
     keys <- resolve_join_keys(
       data.frame(label = "lh_a", region = "WRONG", hemi = "right", p = 1),
       atlas
@@ -73,8 +71,7 @@ describe("join_atlas_data()", {
   })
 
   it("reports a combination that exists only in pieces", {
-    # region "b" exists and hemi "right" exists, but not together: the kind
-    # of row a single-key check waves through.
+    # region "b" and hemi "right" both exist, but not together.
     expect_warning(
       join_atlas_data(
         data.frame(region = "b", hemi = "right", p = 1),
@@ -135,8 +132,7 @@ describe("join_atlas_data()", {
 
 describe("check_core_column_names()", {
   it("refuses a name the plotting packages own", {
-    # ggseg assigns `group` per polygon feature, so an atlas column of that
-    # name is overwritten at draw time rather than drawn.
+    # ggseg assigns `group` per polygon feature.
     expect_error(
       atlas_core_add(
         dk(),

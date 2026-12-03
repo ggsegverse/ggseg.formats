@@ -1,8 +1,4 @@
-# The bundled atlases are data, so no code change can break them and no test
-# that only inspects their shape will notice when the data itself is wrong.
-# These contracts pin the properties a consumer relies on, derived from the
-# atlas rather than hard-coded, so they survive region additions, renames and
-# row reordering while still failing on a mis-keyed or mirrored atlas.
+# The bundled atlases are data: no code change can break them.
 
 bundled_atlases <- function() {
   list(dk = dk(), aseg = aseg(), suit = suit(), tracula = tracula())

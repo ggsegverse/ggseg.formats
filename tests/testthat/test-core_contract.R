@@ -4,8 +4,7 @@ describe("atlas_region_semantics()", {
   })
 
   it("reports a per-hemisphere naming as such", {
-    # The source named its parcels per hemisphere, so no name is shared and
-    # grouping by region aggregates nothing. Not a defect to strip away.
+    # The source named parcels per hemisphere, so no name is shared.
     atlas <- dk()
     atlas@core$region <- paste0(
       substr(atlas_core(atlas)$hemi, 1, 1),
@@ -16,8 +15,7 @@ describe("atlas_region_semantics()", {
   })
 
   it("says the question does not arise for a one-sided atlas", {
-    # With one side there are no two hemispheres for a name to be shared
-    # between, so neither convention applies.
+    # With one side, no name is shared between hemispheres.
     atlas <- dk()
     atlas@core$hemi <- "left"
     expect_identical(atlas_region_semantics(atlas), "unilateral")
@@ -39,9 +37,7 @@ describe("atlas_undrawn()", {
   })
 
   it("names the regions left behind when views are narrowed", {
-    # The sparsest view, found rather than assumed: a view that happens to
-    # show every region leaves nothing behind, so picking one by position
-    # tests nothing the day the atlas is rebuilt with different slabs.
+    # The sparsest view, found rather than assumed.
     atlas <- aseg()
     drawn <- atlas_geom(atlas)
     per_view <- table(unlist(lapply(
@@ -69,9 +65,7 @@ describe("atlas_context()", {
   })
 
   it("finds a cortical atlas's medial wall", {
-    # `dk` draws the unlabelled medial wall as backdrop, under a different
-    # spelling from the subcortical silhouette -- which is the reason this
-    # accessor exists rather than every caller matching on a name.
+    # dk draws the unlabelled medial wall under another spelling.
     expect_identical(atlas_context(dk()), c("lh_unknown", "rh_unknown"))
   })
 
@@ -85,8 +79,7 @@ describe("atlas_context()", {
 
 describe("strip_hemi_affix()", {
   it("takes off exactly one affix, keeping the source's own", {
-    # Glasser publishes `L_V1_ROI`; the label is `lh_L_V1_ROI` and the
-    # display name is the published one, not `V1_ROI`.
+    # Glasser publishes `L_V1_ROI`; the label gains a hemi prefix.
     expect_identical(strip_hemi_affix("lh_L_V1_ROI"), "L_V1_ROI")
     expect_identical(
       strip_hemi_affix("left_Cerebelum_Crus1_L"),
@@ -107,8 +100,7 @@ describe("strip_hemi_affix()", {
 
 describe("migrate_atlas_display()", {
   it("fills an absent column with the source name from the label", {
-    # Verified against every atlas in the library that already carries the
-    # column: 1996 rows, no disagreement.
+    # Verified against every atlas already carrying the column.
     atlas <- dk()
     atlas@core$display <- NULL
 
@@ -119,9 +111,7 @@ describe("migrate_atlas_display()", {
   })
 
   it("never overwrites a curated display name", {
-    # `dk` publishes "banks of superior temporal sulcus" for `lh_bankssts`.
-    # That is editorial knowledge, not something a label can be stripped
-    # down to, and filling the column must never cost it.
+    # dk publishes 'banks of superior temporal sulcus'.
     atlas <- dk()
     curated <- atlas_display(atlas)[1]
     expect_identical(curated, "banks of superior temporal sulcus")
@@ -149,10 +139,7 @@ describe("migrate_atlas_display()", {
 
 
 describe("migrate_atlas_hemi()", {
-  # The hemi vocabulary is an invariant of the class, checked on construction
-  # and on every assignment, so a `ggseg_atlas` cannot carry a legacy spelling
-  # and there is nothing for the migration to repair. What it repairs is a
-  # legacy list atlas, which is what these fixtures are.
+  # The hemi vocabulary is an invariant of the class.
   it("maps the legacy spellings onto the vocabulary", {
     atlas <- legacy_list_atlas(dk())
     atlas$core$hemi[1] <- "middle"
@@ -173,9 +160,7 @@ describe("migrate_atlas_hemi()", {
   })
 
   it("repairs an atlas that can no longer be constructed", {
-    # `ggsegAal`'s `.aal3_cerebellum` carries "middle", so every verb that
-    # validates refuses it -- including the display migration. Repairing
-    # `core` directly is the only way in.
+    # ggsegAal's .aal3_cerebellum carries 'middle'.
     atlas <- legacy_list_atlas(dk())
     atlas$core$hemi[1] <- "middle"
     expect_error(
@@ -213,16 +198,13 @@ describe("context() and regions()", {
   })
 
   it("matches nothing when there is no backdrop", {
-    # An empty alternation would match everything, which would quietly
-    # polish the parcels with the backdrop's settings.
+    # An empty alternation would match everything.
     atlas <- atlas_context_remove(dk())
     expect_false(any(grepl(context()(atlas), atlas_core(atlas)$label)))
   })
 
   it("escapes a label that holds regex metacharacters", {
-    # FreeSurfer spells its medial wall
-    # `Background+FreeSurfer_Defined_Medial_Wall`; an unescaped `+` would
-    # make the pattern match something else entirely.
+    # FreeSurfer spells its medial wall with a `+`.
     pattern <- labels_to_pattern("Background+FreeSurfer_Defined_Medial_Wall")
     expect_true(grepl(pattern, "Background+FreeSurfer_Defined_Medial_Wall"))
     expect_false(grepl(pattern, "BackgrounddFreeSurfer_Defined_Medial_Wall"))
@@ -243,12 +225,7 @@ describe("context() and regions()", {
 
 describe("the published dispatch surface", {
   it("is exactly the set of methods consumers may rely on", {
-    # REVIEW.md treats a narrowed or dropped S3 method as a breaking change,
-    # because ggseg, ggseg3d, ggseg.extra and every atlas package dispatch
-    # through these generics. Enumerating the surface here is what makes that
-    # rule enforceable: a method added or removed changes this snapshot, so it
-    # cannot pass review unremarked. Previously the surface was written out in
-    # REVIEW.md by hand, and had drifted from NAMESPACE.
+    # REVIEW.md treats a narrowed S3 method as a breaking change.
     surface <- vapply(
       c(
         "as_ggseg_atlas",
@@ -268,12 +245,7 @@ describe("the published dispatch surface", {
   })
 
   it("includes the base generics, which the generic-keyed view cannot see", {
-    # Keying on generic names only covers the generics named here, so it is
-    # blind to `print()`, `plot()`, `as.list()` and `as.data.frame()` --
-    # exactly the 14 registrations the S7 migration moved out of
-    # `S3method()`. Dropping `plot` for the legacy class would have left
-    # every published atlas falling through to `plot.default()` with this
-    # snapshot unchanged. Keying on our own classes closes that.
+    # Keying on generic names is blind to new ones.
     classes <- c(
       "ggseg_atlas",
       "brain_atlas",
@@ -286,11 +258,7 @@ describe("the published dispatch surface", {
       "ggseg_data_tract",
       "ggseg_data_white_matter"
     )
-    # Only generics a consumer can actually reach: the package's own exports
-    # plus the base generics. An internal dispatcher is visible to
-    # `methods()` under `load_all()` and not in an installed package, so
-    # enumerating everything makes the snapshot disagree with itself between
-    # `devtools::test()` and `R CMD check`.
+    # Only generics a consumer can actually reach.
     published <- c(
       getNamespaceExports("ggseg.formats"),
       "print",
@@ -314,10 +282,7 @@ describe("the published dispatch surface", {
 })
 
 describe("atlas_views_empty", {
-  # The flow this exists for: the user's own edits leave a view drawing
-  # nothing. Keeping a single region strips every other region from every
-  # view, and whichever view that region never appears in is left with
-  # context only.
+  # The user's own edits leave a view drawing nothing.
   stripped <- function(atlas) {
     keep <- atlas_regions(atlas)[1]
     suppressMessages(
@@ -336,9 +301,7 @@ describe("atlas_views_empty", {
 
     empty <- atlas_views_empty(after)
 
-    # The view is still there -- that is the point, it has to be reported
-    # rather than silently gone -- and it still holds context geometry, so
-    # emptiness has to be judged against `core`, not against any geometry.
+    # The view is still there: it has to be reported, not removed.
     expect_gt(length(empty), 0L)
     expect_in(empty, atlas_views(after))
     still_drawn <- unique(polygons_unnest(atlas_polygons(after))$view)
@@ -377,8 +340,7 @@ describe("atlas_views_empty", {
 
 describe("brain_join_keys()", {
   it("names only columns the core actually carries", {
-    # The vocabulary is useless if it names a column no atlas has: an
-    # intersect() against the core would then quietly drop that key.
+    # A vocabulary naming a column no atlas has is useless.
     expect_setequal(
       intersect(brain_join_keys(), names(atlas_core(dk()))),
       brain_join_keys()
@@ -392,8 +354,7 @@ describe("brain_join_keys()", {
 
 describe("the hemi vocabulary is written once", {
   it("is the set the three validators enforce", {
-    # These were three separate writings of one list. A test per validator
-    # would pass with three different lists, so the claim is that they agree.
+    # These were three separate writings of one list.
     expect_identical(atlas_hemis(), c("left", "right", "midline"))
 
     bad <- data.frame(region = "a", label = "x", hemi = "sideways")
@@ -421,9 +382,7 @@ describe("the hemi vocabulary is written once", {
   })
 
   it("repairs the legacy spellings and leaves the rest to the parser", {
-    # migrate_atlas_hemi() repairs a stored legacy spelling; it must not
-    # reinterpret `subcort`, which hemi_aliases() maps to NA for the legacy
-    # conversion path only.
+    # migrate_atlas_hemi() repairs a stored spelling, not a declared one.
     expect_setequal(names(legacy_hemi_map()), c("middle", "vermis", "mid"))
     expect_true(all(legacy_hemi_map() %in% atlas_hemis()))
     expect_identical(

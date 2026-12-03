@@ -1,10 +1,5 @@
 # The core schema's three name columns ----
-#
-# `label`, `region` and `display` each answer a different question, and an
-# atlas that blurs them is unusable for joining results across parcellations.
-# This file holds the contract and the accessors that let a consumer ask
-# which of the two `region` conventions an atlas follows, rather than
-# testing for it.
+# `label`, `region` and `display` each answer a different question.
 
 #' What an atlas's three name columns mean
 #'
@@ -651,9 +646,8 @@ resolve_label_pattern <- function(selector, atlas) {
 #' @keywords internal
 is_context_label <- function(labels, core) {
   if (!is.data.frame(core) || !"label" %in% names(core)) {
-    # A bare label vector here would make core$label NULL and so classify
-    # every label as context, which renders a whole atlas as grey backdrop
-    # without erroring. Too quiet to leave unguarded.
+    # A bare label vector makes core$label NULL, classing everything as
+    # context without erroring.
     cli::cli_abort(
       "{.arg core} must be the atlas's {.field core} data.frame, not
        {.obj_type_friendly {core}}."

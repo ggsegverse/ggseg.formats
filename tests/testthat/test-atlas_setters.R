@@ -58,12 +58,7 @@ describe("set_atlas_type", {
   })
 
   it("is idempotent when the type is unchanged", {
-    # Compared slot by slot rather than whole. From S7 1.0.0 an object carries
-    # a shared *reference* to its class, so two atlases built separately from
-    # the same class are never `identical()` however equal their contents --
-    # the reference is an environment. Whole-object identity is not a claim
-    # S7 supports, and asserting it tests the object system rather than the
-    # setter.
+    # Slot by slot: from S7 1.0.0 an object carries a shared attribute.
     a <- aseg()
     b <- set_atlas_type(a, atlas_type(a))
 
@@ -133,10 +128,7 @@ describe("atlas provenance", {
     expect_error(set_atlas_provenance(list(), record), "must be a")
   })
 
-  # The reason provenance is a constructor argument rather than an attribute.
-  # Every reshaping verb rebuilds the atlas through ggseg_atlas(), so anything
-  # the constructor does not copy is dropped without a word. Each of these
-  # reshapes an existing atlas, so each must preserve how it was built.
+  # Provenance is a constructor argument, not an attribute.
   it("survives every verb that reshapes an existing atlas", {
     atlas <- set_atlas_provenance(dk(), record)
     labels <- unique(atlas_labels(atlas))
@@ -145,10 +137,7 @@ describe("atlas provenance", {
     reshaped <- list(
       region_remove = atlas_region_remove(atlas, one),
       region_keep = atlas_region_keep(atlas, one),
-      # These two assembled the object themselves rather than calling the
-      # constructor, so they dropped the record while every other verb kept
-      # it. atlas_view_gather() runs on nearly every built atlas, so the loss
-      # was total in practice and invisible in principle.
+      # These assembled the object themselves instead of calling it.
       view_gather = atlas_view_gather(atlas),
       region_contextual = atlas_region_contextual(atlas, one),
       region_rename = atlas_region_rename(
@@ -181,15 +170,12 @@ describe("set_atlas_core() with a palette no label survives", {
   }
 
   it("clears the palette rather than keeping it empty", {
-    # A zero-length *named* vector is not NULL, and the consumers below only
-    # test !is.null(), so keeping an empty one greyed out every region.
+    # A zero-length *named* vector is not NULL.
     expect_null(atlas_palette(rekeyed()))
   })
 
   it("does not write an all-NA colour column in atlas_sf()", {
-    # Both consumers write `colour` on `!is.null(palette)` alone, so an empty
-    # named palette gave every row colour = NA. No column at all is what lets
-    # atlas_plot_palette()'s fallback run.
+    # Both consumers write `colour` on !is.null(palette) alone.
     expect_false("colour" %in% names(atlas_sf(rekeyed())))
   })
 

@@ -171,9 +171,7 @@ extract_3d_data <- function(
   meshes <- NULL
   vertices <- NULL
 
-  # Cerebellar belongs here too: its deep nuclei are per-region meshes. Left
-  # out, a cerebellar 3D atlas fell through to the vertex and cortical
-  # branches, which do nothing for it, and the meshes were dropped in silence.
+  # Cerebellar too: left out, a cerebellar 3D atlas lost its nuclei.
   mesh_types <- c("subcortical", "tract", "white_matter", "cerebellar")
   if (type %in% mesh_types && "mesh" %in% names(dt)) {
     meshes <- extract_meshes_from_rgl(dt)
@@ -221,8 +219,7 @@ convert_rgl_mesh <- function(m) {
       j = if ("it" %in% names(m)) m$it[2, ] else m$faces$j,
       k = if ("it" %in% names(m)) m$it[3, ] else m$faces$k
     ),
-    # `meshes_to_centerlines()` reads `centerline`/`tangents` from here, so a
-    # legacy tract atlas has no centerlines at all without this.
+    # A legacy tract atlas has no centerlines to read.
     metadata = m$metadata
   )
 }
@@ -278,8 +275,7 @@ extract_2d_data <- function(atlas_2d) {
       c("i" = "Created atlas from 2D only; 3D rendering needs vertex data.")
     )
   }
-  # A cerebellar atlas keeps its deep nuclei as per-region meshes alongside the
-  # surface vertices, so dropping them loses labels the core still lists.
+  # A cerebellar atlas keeps deep nuclei as per-region meshes.
   list(
     core = NULL,
     palette = NULL,

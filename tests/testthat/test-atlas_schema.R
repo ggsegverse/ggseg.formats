@@ -38,8 +38,7 @@ describe("atlas_schema()", {
   })
 
   it("every bundled atlas is current", {
-    # These ship inside the package, so a bump that is not followed by a
-    # sysdata rebuild would leave the package's own atlases stale.
+    # A bump not followed by a sysdata rebuild ships a stale atlas.
     for (atlas in list(dk(), aseg(), tracula(), suit())) {
       expect_true(atlas_schema_is_current(atlas))
     }
@@ -48,10 +47,7 @@ describe("atlas_schema()", {
 
 
 describe("a stale schema", {
-  # The failure this machinery exists for: an atlas built against an older
-  # class definition carries that definition frozen inside it, so a property
-  # added since is not merely missing -- reading it is an error, while S7's
-  # own validate() passes, because the validator it runs is the frozen one.
+  # An atlas built against an older class definition.
   stale_atlas <- function() {
     atlas <- dk()
     S7::prop(atlas, "schema") <- atlas_schema_version() - 1L
@@ -94,8 +90,7 @@ describe("a stale schema", {
   })
 
   it("does not fire for a legacy list, which is a different problem", {
-    # A legacy list has no frozen class to be stale against. It gets the
-    # deprecation and the structural check, not the schema complaint.
+    # A legacy list has no frozen class to be stale against.
     legacy <- legacy_list_atlas(dk())
     expect_no_error(assert_ggseg_atlas(legacy))
   })
@@ -103,12 +98,7 @@ describe("a stale schema", {
 
 
 describe("base generics reach both representations", {
-  # The S7 conversion silently broke these. Registering an S7 method on a base
-  # generic stops this package's S3 method for the same generic reaching
-  # base's dispatch table, so `plot()` on a legacy list atlas fell through to
-  # `plot.default()` and `print()` dumped 520 lines of raw list where it had
-  # shown a 22-line summary. No test noticed, because every fixture was an S7
-  # atlas. These check both.
+  # An S7 method on a base generic breaks pkgload's shims.
   both <- function() {
     list(
       S7 = dk(),
@@ -166,8 +156,7 @@ describe("base generics reach both representations", {
   })
 
   it("the unqualified class tags lead, so S3 finds our methods first", {
-    # An S7 atlas whose qualified names led reached S7's print.S7_object
-    # before ever reaching print.ggseg_atlas.
+    # Qualified names used to reach S7's print.S7_object first.
     expect_identical(class(dk())[1], "cortical_atlas")
     expect_identical(class(dk())[2], "ggseg_atlas")
   })

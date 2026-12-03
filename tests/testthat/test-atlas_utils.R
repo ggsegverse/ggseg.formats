@@ -325,8 +325,7 @@ describe("guess_type", {
 # atlas_region_remove ----
 
 describe("the region verbs on a pattern that matches nothing", {
-  # A pattern written for another parcellation, or simply mistyped, used to
-  # do its nothing in silence.
+  # A mistyped pattern used to do its nothing silently.
   it("says so rather than removing nothing quietly", {
     atlas <- make_test_atlas(polygons = TRUE)
 
@@ -665,11 +664,9 @@ describe("atlas_region_op", {
   })
 
   it("x and y accept selectors", {
-    # The backdrop is context (not in core), which is what context() picks
-    # out; wm stays a region, so regions() picks it.
+    # The backdrop is context; wm stays core.
     base <- make_op_atlas()
-    # The validator spans the properties, so dropping a label from core and
-    # from the palette has to land in one step.
+    # The validator spans properties, so core and palette move together.
     base_core <- atlas_core(base)
     base_palette <- atlas_palette(base)
     S7::props(base) <- list(
@@ -1100,8 +1097,7 @@ describe("atlas_view_keep", {
   it("refuses an sf atlas without sf, as atlas_view_remove does", {
     atlas <- make_multiview_atlas(polygons = FALSE)
     local_mocked_bindings(has_sf = function() FALSE)
-    # Without the guard the call gets as far as reposition_views(), which
-    # aborts naming itself instead, after the sf subsetting has already run.
+    # Without the guard this reaches reposition_views().
     expect_error(atlas_view_keep(atlas, "sagittal"), "atlas_view_keep")
   })
 
@@ -1122,12 +1118,7 @@ describe("atlas_view_keep", {
 
 describe("the deprecated pruning wrappers", {
   it("restate their replacement's signature exactly", {
-    # Each wrapper spells out the real verb's defaults by hand so the
-    # deprecated name keeps a documented usage line. That restatement can
-    # drift: change a default on the replacement and the old name keeps the
-    # old one, while its warning still claims the two are equivalent. The
-    # `match_on` default is the live risk -- the ecosystem used to key on
-    # `region` and now keys on `label`.
+    # Each wrapper spells out the real verb's defaults by hand.
     expect_identical(
       formals(atlas_view_remove_region),
       formals(atlas_prune_region)
@@ -1141,9 +1132,7 @@ describe("the deprecated pruning wrappers", {
   })
 
   it("forwards ignore.case rather than only declaring it", {
-    # Comparing formals() sees the DECLARED argument and can never see whether
-    # it is passed on, so the wrapper could accept `ignore.case` and silently
-    # ignore it -- the failure class this argument exists to remove.
+    # formals() sees the declared argument, not whether it is passed.
     atlas <- make_case_atlas(polygons = TRUE)
     pattern <- "^lh_area_1$"
 
@@ -1156,10 +1145,7 @@ describe("the deprecated pruning wrappers", {
   })
 
   it("warn, naming their replacement, and forward their arguments", {
-    # `relabel_atlas()` is the fourth of these and the only one renamed for
-    # findability rather than for reading wrong: a verb-first name never
-    # appeared when completing `atlas_`, so the function was there and
-    # unfindable.
+    # relabel_atlas() is the only one renamed for findability.
     mapping <- c("Left-Thalamus" = "lh_thalamus")
 
     lifecycle::expect_deprecated(
@@ -1168,8 +1154,7 @@ describe("the deprecated pruning wrappers", {
     )
     expect_identical(old, atlas_relabel(aseg(), mapping))
 
-    # The mapping has to travel: relabelling with it differs from the atlas
-    # left alone, so a wrapper that dropped it would be invisible otherwise.
+    # The mapping has to travel.
     expect_false(identical(atlas_relabel(aseg(), mapping), aseg()))
   })
 })
@@ -1185,10 +1170,7 @@ describe("atlas_view_remove_region (deprecated)", {
     )
     expect_identical(old, atlas_prune_region(atlas, "lh_frontal"))
 
-    # `match_on` and `views` both have to travel. `^frontal$` matches the
-    # *region* and no label at all -- the labels are `lh_frontal`/`rh_frontal`
-    # -- so reading it as a label, which is what an unforwarded `match_on`
-    # would do, matches nothing. Scoping to one view changes the result again.
+    # `match_on` and `views` both have to travel.
     one_view <- atlas_views(atlas)[1]
     by_region <- suppressWarnings(atlas_view_remove_region(
       atlas,
@@ -1202,16 +1184,14 @@ describe("atlas_view_remove_region (deprecated)", {
       match_on = "region",
       views = one_view
     )
-    # Deliberately matches nothing, which `atlas_prune_region()` now warns
-    # about; that it does nothing is the point of the comparison below.
+    # Deliberately matches nothing, which now warns.
     as_label <- expect_warning(
       atlas_prune_region(atlas, "^frontal$", views = one_view),
       "No regions matched"
     )
     unscoped <- atlas_prune_region(atlas, "^frontal$", match_on = "region")
 
-    # Both comparisons have to be able to differ, or the equality below
-    # would hold for a wrapper that forwarded neither.
+    # Both comparisons must be able to differ.
     expect_false(identical(expected, as_label))
     expect_false(identical(expected, unscoped))
     expect_identical(by_region, expected)
@@ -1229,9 +1209,7 @@ describe("atlas_view_remove_small (deprecated)", {
     )
     expect_identical(old, atlas_prune_small(atlas, min_area = 10))
 
-    # `scope` has to travel too: "piece" prunes disconnected specks while
-    # "region" drops a label's whole geometry in a view, so the two give
-    # different atlases and an unforwarded default would be invisible.
+    # `scope` has to travel too.
     by_piece <- suppressWarnings(atlas_view_remove_small(
       atlas,
       min_area = 10,
@@ -1300,13 +1278,7 @@ describe("atlas_prune_region", {
 
 # atlas_prune_weak ----
 
-# Three views over two bilateral regions. `frontal` is drawn large in axial_1
-# and as a sliver in axial_2; `temporal` is the other way round. The sagittal
-# view holds left labels only, at the same size as the large drawings, so it
-# is only competitive once single-hemisphere views are weighted up.
-# A prune_weak fixture built straight from a spec, for the cases the shared
-# fixture above cannot express: it is symmetric, so per-label and per-region
-# keying coincide on it and a regression between them is invisible.
+# Three views over two bilateral regions.
 make_prune_weak_spec_atlas <- function(spec, core, polygons = FALSE) {
   # nolint start: object_usage_linter. Helpers live in helper-polygons.R.
   square <- function(label, view, x_off, size) {
@@ -1425,8 +1397,7 @@ describe("atlas_view_select (deprecated)", {
 
     lifecycle::expect_deprecated(
       suppressMessages(old <- atlas_view_select(atlas)),
-      # The name the warning points at is the point of the rename, so pin it:
-      # without this, naming any other replacement still passes.
+      # Pin the name the warning points at: that is the rename's point.
       regexp = "atlas_prune_weak"
     )
     suppressMessages(new <- atlas_prune_weak(atlas))
@@ -1437,8 +1408,7 @@ describe("atlas_view_select (deprecated)", {
   it("forwards its arguments rather than falling back on the defaults", {
     atlas <- make_prune_weak_atlas()
 
-    # `threshold` reaches the new verb: only its own validation raises this,
-    # and only when handed the value.
+    # `threshold` reaches the new verb.
     suppressWarnings(
       expect_error(
         atlas_view_select(atlas, threshold = 1.5),
@@ -1446,10 +1416,7 @@ describe("atlas_view_select (deprecated)", {
       )
     )
 
-    # `weights` reaches it too. This weighting has to change the answer for
-    # the comparison below to mean anything, so that is asserted rather than
-    # assumed -- a fixture where weights stopped mattering would otherwise
-    # leave this passing while testing nothing.
+    # `weights` reaches it too, and has to change the answer.
     w <- c(sagittal = 0.1)
     suppressWarnings(
       suppressMessages(weighted <- atlas_view_select(atlas, weights = w))
@@ -1477,13 +1444,7 @@ describe("atlas_prune_weak region keying", {
         "]"
       ),
       {
-        # The shared fixture is symmetric, so per-label and per-region keying
-        # agree on it and swapping one for the other is invisible. Here
-        # `lh_frontal` is largest in axial_1 and `rh_frontal` in axial_2 while
-        # the region covers the same area in each, so keying on region keeps
-        # both labels in both views, and keying on label would split the pair
-        # one view each -- the outcome the docs call an error rather than a
-        # choice.
+        # The shared fixture is symmetric, so both keyings agree on it.
         spec <- rbind(
           data.frame(label = "lh_frontal", view = "axial_1", size = 4),
           data.frame(label = "rh_frontal", view = "axial_1", size = 1),
@@ -1514,11 +1475,7 @@ describe("atlas_prune_weak region keying", {
         "]"
       ),
       {
-        # The region is largest in the view holding only its left label, so at
-        # this threshold the view holding the right label loses on area and the
-        # region does not select it. The per-label fallback is what then keeps
-        # that label drawn; without it the label stays in `core`, stays
-        # legended, and is depicted nowhere.
+        # The region is largest in the view holding only its left label.
         spec <- rbind(
           data.frame(label = "lh_frontal", view = "view_a", size = 4),
           data.frame(label = "rh_frontal", view = "view_b", size = 1)
@@ -1547,9 +1504,7 @@ describe("atlas_prune_weak label escaping", {
     sort(unique(flat$view[flat$label == label]))
   }
 
-  # `ggsegBrainnetome` ships `lh_V5-MT+_L`, and an unescaped `^label$` reads
-  # the `+` as a quantifier and matches nothing -- the label survived in the
-  # views it lost. An unbalanced `(` aborts instead of missing quietly.
+  # ggsegBrainnetome ships `lh_V5-MT+_L`; `+` needs escaping.
   for (bad in c("lh_V5-MT+_L", "lh_area(1_L")) {
     for (polygons in c(FALSE, TRUE)) {
       it(
@@ -1577,8 +1532,7 @@ describe("atlas_prune_weak label escaping", {
 
           result <- suppressMessages(atlas_prune_weak(atlas))
 
-          # Both views keep a region, so neither is dropped whole: the label
-          # leaving `view_b` can only be the prune itself.
+          # Both views keep a region, so neither is dropped whole.
           expect_setequal(atlas_views(result), c("view_a", "view_b"))
           expect_identical(views_of(result, bad), "view_a")
           expect_identical(views_of(result, "rh_other"), "view_b")
@@ -1587,8 +1541,7 @@ describe("atlas_prune_weak label escaping", {
     }
   }
 
-  # An unescaped `.` is a wildcard, so `^lh_a.c$` also matches `lh_abc` and
-  # would prune a sibling from a view it should keep.
+  # An unescaped `.` is a wildcard.
   it("does not prune a label the unescaped pattern would over-match", {
     spec <- rbind(
       data.frame(label = "lh_a.c", view = "view_a", size = 4),
@@ -1716,8 +1669,7 @@ describe("atlas_prune_weak", {
         "]"
       ),
       {
-        # Untouched, sagittal holds half the area of a bilateral view and would
-        # lose every region at any threshold above 0.5.
+        # Sagittal holds half the area of a bilateral view.
         atlas <- make_prune_weak_atlas(polygons = polygons)
         expect_message(result <- atlas_prune_weak(atlas, threshold = 0.9))
 
@@ -2646,8 +2598,7 @@ describe("atlas_region_keep with tract atlas", {
   it("keeps only matching regions", {
     result <- atlas_region_keep(tracula(), "cst", match_on = "label")
 
-    # Guard the vacuous pass: all() of nothing is TRUE, so a pattern that
-    # matched nothing used to satisfy the assertion below on an empty atlas.
+    # Guard the vacuous pass: all() of nothing is TRUE.
     expect_gt(nrow(atlas_core(result)), 0L)
     expect_true(all(grepl("cst", atlas_core(result)$label, fixed = TRUE)))
     expect_s3_class(atlas_data(result), "ggseg_data_tract")
@@ -2695,9 +2646,7 @@ describe("guess_type edge cases", {
           core = core,
           data = ggseg_data_cortical(geom = rings_as_geom(spec, polygons))
         )
-        # no legacy $sf slot: the view must be read from $data$geom.
-        # Exercises the legacy-list path: `type` is a read-only property
-        # computed from the class, so an untyped S7 atlas cannot exist.
+        # No legacy $sf slot: the view is read from $data$geom.
         atlas <- legacy_list_atlas(atlas)
         atlas$type <- NULL
         expect_warning(
@@ -3338,11 +3287,7 @@ describe("atlas_prune_small(scope = 'piece')", {
 
 
 describe("how the prune verbs read `views`", {
-  # Same reason as the view verbs: the scope used to be pasted into a regex
-  # and matched as a substring, so scoping to one view silently scoped to
-  # every view whose name contained it. Asserted through atlas_views_empty():
-  # pruning every core region out of a view is exactly what empties it, and
-  # context geometry legitimately stays behind under scope = "region".
+  # The scope used to be pasted into a regex.
   for (polygons in c(FALSE, TRUE)) {
     it(
       paste0(
@@ -3395,9 +3340,7 @@ describe("how the prune verbs read `views`", {
   it("reads \"a|b\" and c(\"a\", \"b\") as the same scope", {
     atlas <- make_multiview_atlas()
 
-    # `pattern = "."` takes the context outlines as well as the regions, so
-    # the scoped views lose every row and drop out of the atlas rather than
-    # surviving as empty panels.
+    # pattern = "." takes the context outlines too.
     joined <- atlas_prune_region(atlas, ".", views = "axial_1|sagittal")
     vectored <- atlas_prune_region(atlas, ".", views = c("axial_1", "sagittal"))
     expect_identical(atlas_views(joined), atlas_views(vectored))
@@ -3427,9 +3370,7 @@ describe("how the prune verbs read `views`", {
 
 
 describe("how the view verbs read `views`", {
-  # The reason this argument is exact by default: a view whose name sits
-  # inside another view's name used to take both views with it, silently,
-  # because the request was pasted into a regex and matched as a substring.
+  # Exact by default: a view name can sit inside another.
   for (polygons in c(FALSE, TRUE)) {
     it(
       paste0(
@@ -3503,10 +3444,7 @@ describe("the view verbs on a view that does not exist", {
   })
 
   it("names an unmatched element of a vector request", {
-    # The view names are read off the atlas rather than written out: a
-    # hard-coded name that stops existing turns this from "the bad one is
-    # named" into "the name appears in the available-views list", which
-    # passes without testing anything.
+    # View names are read off the atlas, not written out.
     real <- atlas_views(aseg())[[1]]
     expect_warning(
       atlas_view_remove(aseg(), c(real, "no_such_view")),
@@ -3552,10 +3490,7 @@ describe("the view verbs on a view that does not exist", {
 
 describe("atlas_prune_small() piece guard", {
   it("drops a speck in one view when the region is drawn in another", {
-    # The guard exists so no region disappears. Held per view, it kept a
-    # 15-unit square outside the brain outline in one slab of
-    # `adhd200_400_subcortical` while the same region covered 256 units in
-    # another.
+    # The guard exists so no region disappears.
     atlas <- aseg()
     before <- atlas_sf(atlas)
     label <- before$label[before$label %in% atlas_core(atlas)$label][1]
@@ -3587,9 +3522,7 @@ describe("atlas_prune_region() pattern guard", {
     expect_identical(result, dk())
   })
 
-  # A label is the obvious thing to pass here, and atlas labels carry regex
-  # metacharacters: `ggsegBrainnetome` ships `lh_V5-MT+_L`, whose `+` reads as
-  # a quantifier, so the call used to be a silent no-op.
+  # Atlas labels carry regex metacharacters.
   it("warns on a label whose metacharacters match nothing", {
     expect_warning(
       atlas_prune_region(dk(), "lh_V5-MT+_L", match_on = "label"),
@@ -3621,17 +3554,14 @@ describe("atlas_prune_region() pattern guard", {
 
 
 describe("atlas_prune_weak() and the no-match guard", {
-  # The guard is scoped to the atlas, not to the views being pruned, because
-  # `atlas_prune_weak()` prunes label by label out of single views and every
-  # one of those labels is legitimately absent from the others.
+  # The guard is scoped to the atlas, not the views being pruned.
   it("does not warn about unmatched regions on a real atlas", {
     expect_no_warning(suppressMessages(atlas_prune_weak(dk())))
   })
 })
 
 describe("the pattern guard across the region verbs", {
-  # Only `atlas_prune_region()` had the guard at first, so its four siblings
-  # still surfaced a bare TRE error for a label holding a bracket.
+  # Only atlas_prune_region() had the guard at first.
   verbs <- list(
     atlas_region_remove = function(a, p) atlas_region_remove(a, p),
     atlas_region_keep = function(a, p) atlas_region_keep(a, p),
@@ -3762,8 +3692,7 @@ describe("ignore.case on the pattern-driven region verbs", {
   })
 
   it("atlas_region_rename() selects rows by the exact case", {
-    # A function replacement rewrites whatever rows were selected, so it is
-    # the row selection this pins rather than the substitution.
+    # A function replacement rewrites whatever rows were selected.
     atlas <- make_case_atlas()
 
     expect_identical(
@@ -3901,10 +3830,7 @@ describe("ignore.case on the pattern-driven region verbs", {
 
 
 describe("apply_prune_weak() call volume", {
-  # The loop used to run label by label, and each `atlas_prune_region()` call
-  # re-packs every view's coordinates and revalidates the whole atlas. Counting
-  # the calls is what pins the inversion: a per-label loop costs one call per
-  # dropped label, a per-view loop one per view and 500-label batch.
+  # The loop used to re-pack every view, label by label.
   it("calls atlas_prune_region() once per view and batch, not per label", {
     view_names <- c("v1", "v2", "v3")
     keep <- matrix(

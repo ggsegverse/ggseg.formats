@@ -318,9 +318,7 @@ atlas_region_contextual <- function(
   keep_mask <- !grepl(pattern, match_col, ignore.case = ignore.case)
   keep_mask[is.na(match_col)] <- TRUE
 
-  # Core-only on purpose, unlike its siblings: this demotes a core region, so
-  # a pattern that matches only an already-contextual outline demotes nothing
-  # and is worth saying out loud.
+  # Core-only on purpose: this demotes a core region.
   if (all(keep_mask)) {
     warn_no_region_match(pattern, "No region was made contextual.", atlas)
     return(atlas)
@@ -333,12 +331,7 @@ atlas_region_contextual <- function(
     !names(atlas_slot(atlas, "palette")) %in% labels_to_remove
   ]
 
-  # Draw contextual regions behind core regions: 2D geometry renders in row
-  # order, so move every row whose label is no longer in core (the regions
-  # just made contextual, plus pipeline outlines like `cortex`/`Background`)
-  # ahead of the core rows. This keeps focus regions on top where context
-  # structures spatially overlap them in projection. `draw_context_first()`
-  # works on either geometry representation without invoking sf.
+  # Context draws behind core: 2D geometry renders in row order.
   new_geom <- draw_context_first(
     geom_from_data(atlas_slot(atlas, "data")),
     new_core
@@ -415,11 +408,7 @@ atlas_region_op <- function(
     match_on
   )
 
-  # Boolean geometry ops need a geometry engine (GEOS, via sf); there is no
-  # pure-polygon equivalent. A polygon-only atlas is rehydrated to sf for the
-  # operation and the result is converted back, so the atlas keeps its
-  # original 2D format. Gated here rather than at entry so the argument and
-  # geometry checks above report their own problems without sf installed.
+  # Boolean geometry ops need GEOS via sf; no pure-polygon equivalent.
   require_sf("atlas_region_op()")
 
   result <- region_op_result(sf_data, x_labels, y_labels, action, into)
@@ -441,8 +430,7 @@ atlas_region_op <- function(
   # Context regions (not in core) draw behind core regions; keep that order.
   new_sf <- draw_context_first(new_sf, new_core)
 
-  # Convert the sf result back to polygons so a polygon-only atlas keeps its
-  # original representation (the op rehydrates to sf only for the GEOS engine).
+  # Back to polygons so a polygon-only atlas keeps its representation.
   new_geom <- if (was_polygon_only) sf_to_polygons(new_sf) else new_sf
   new_data <- rebuild_data_with_geom(atlas_slot(atlas, "data"), new_geom)
   validate_data_labels(new_data, new_core, report_2d_coverage = FALSE)
@@ -562,8 +550,7 @@ atlas_region_keep <- function(
   keep_mask[is.na(match_col)] <- FALSE
 
   if (!any(keep_mask)) {
-    # Unlike its siblings this one cannot no-op: keeping nothing is an atlas
-    # with no regions left, which is worth saying out loud.
+    # Cannot no-op: keeping nothing leaves an atlas with no regions.
     warn_no_region_match(
       pattern,
       "The atlas has been left with no regions.",
@@ -1370,9 +1357,7 @@ guess_type <- function(x) {
 
   cli::cli_warn("Atlas type not set, attempting to guess type.")
 
-  # Modern atlases keep 2D geometry in `$data` (sf or polygons); `atlas_views()`
-  # reads either. Fall back to the legacy bare `$sf` slot, then to a plain
-  # data.frame's own `view` column.
+  # Modern atlases keep 2D geometry in `$data`; fall back for legacy.
   views <- if (inherits(atlas_slot(x, "data"), "ggseg_atlas_data")) {
     views_from_data(atlas_slot(x, "data"))
   } else if (!is.null(atlas_slot(x, "sf"))) {
@@ -1772,8 +1757,7 @@ view_reorder_poly <- function(atlas, order, gap) {
     polygons_unnest(data_poly(atlas_slot(atlas, "data")))[["view"]]
   )
 
-  # As in the sf path: views the request omits are appended, so an empty
-  # result means the atlas has no views rather than that the request missed.
+  # Omitted views are appended, so an empty result means none exist.
   order <- c(order, setdiff(current_views, order))
   order <- order[order %in% current_views]
   if (length(order) == 0) {
@@ -1956,8 +1940,6 @@ pack_views_horizontally <- function(view_data, gap) {
   max_height <- max(vapply(ranges, function(r) max(abs(r$y_range)), numeric(1)))
   gap_size <- max(widths) * gap
 
-  # Running x position of each view's left edge is a prefix sum of preceding
-  # widths plus gaps; offset each view to its packed centre.
   x_left <- cumsum(c(0, widths + gap_size))[seq_along(view_data)]
   x_offsets <- x_left + half_widths
   Map(
@@ -2073,10 +2055,7 @@ check_prune_threshold <- function(threshold) {
 #' left and right sides are selected together rather than competing.
 #' @return Logical matrix, labels by views.
 #' @noRd
-# `flat` holds core geometry only, so a view drawing nothing but context
-# contributes no column. Such a view is still a view of the atlas, and scoring
-# it as zero area is what drops it: it loses every comparison, and the
-# `area_by_view > 0` guard excludes it whatever the threshold.
+# `flat` is core geometry only, so a context-only view has no column.
 area_with_empty_views <- function(area_by_view, view_names) {
   empty <- setdiff(view_names, colnames(area_by_view))
   if (length(empty) > 0) {
@@ -2116,9 +2095,7 @@ prune_weak_matrix <- function(atlas, flat, view_names, threshold, weights) {
   keep <- region_keep[region, , drop = FALSE] & area_by_view > 0
   dimnames(keep) <- dimnames(area_by_view)
 
-  # A region's chosen views can hold no geometry for one of its labels -- a
-  # sagittal plane is one-sided, so the other hemisphere's label would vanish
-  # entirely. Fall back to wherever that label is largest.
+  # A sagittal plane is one-sided, so a label can have no geometry.
   empty <- rowSums(keep) == 0
   for (i in which(empty)) {
     keep[i, which.max(area_by_view[i, ])] <- TRUE
@@ -2131,13 +2108,10 @@ prune_weak_matrix <- function(atlas, flat, view_names, threshold, weights) {
 #' Drop each label from the views its prune matrix rules out
 #' @noRd
 apply_prune_weak <- function(atlas, keep, view_names) {
-  # One call per view, not per label: each call re-packs every view's
-  # coordinates and revalidates the atlas, and views are few where labels
-  # are many.
+  # One call per view: each re-packs coordinates and revalidates.
   for (view in view_names) {
     drop_labels <- rownames(keep)[!keep[, view]]
-    # TRE refuses to compile much past 2500 alternation branches, and the
-    # drop set grows with the atlas, so batch rather than pass it whole.
+    # TRE will not compile much past 2500 alternation branches.
     batches <- split(drop_labels, ceiling(seq_along(drop_labels) / 500L))
     for (batch in batches) {
       atlas <- atlas_prune_region(
@@ -2149,8 +2123,7 @@ apply_prune_weak <- function(atlas, keep, view_names) {
     }
   }
 
-  # Removing every region from a view leaves the view itself behind, drawing
-  # nothing but context. A view that keeps no region is dropped whole.
+  # Removing every region leaves the view behind, drawing only context.
   empty_views <- view_names[colSums(keep) == 0]
   if (length(empty_views)) {
     atlas <- atlas_view_remove(atlas, empty_views)

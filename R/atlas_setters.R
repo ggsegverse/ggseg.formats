@@ -22,9 +22,7 @@ set_atlas_palette <- function(atlas, value) {
     cli::cli_abort("{.arg atlas} must be a {.cls ggseg_atlas} object.")
   }
   if (is.null(value)) {
-    # A palette-less atlas is a state the class allows and the renderers cope
-    # with, so the setter has to be able to produce it. Without this, clearing
-    # a palette was only reachable by assigning the property directly.
+    # A palette-less atlas is a state the class allows.
     return(set_atlas_slot(atlas, "palette", NULL))
   }
 
@@ -181,10 +179,7 @@ set_atlas_geom <- function(atlas, value) {
       "{.arg value} must be an {.cls sf} or {.cls brain_polygons} data frame."
     )
   }
-  # An atlas built before the unified slot keeps geometry in a top-level `sf`
-  # and may have no payload at all. Writing `geom` into that shape leaves the
-  # old `sf` in place to shadow it, and the write is lost at the next
-  # coercion, so upgrade first and write to the one place geometry lives.
+  # A pre-unification atlas keeps geometry in a top-level `sf`.
   atlas <- as_ggseg_atlas(atlas)
   data <- atlas_slot(atlas, "data")
   data$geom <- value
@@ -227,19 +222,14 @@ set_atlas_core <- function(atlas, value, palette = "keep") {
     cli::cli_abort("{.arg value} must be a data.frame.")
   }
 
-  # A legacy list has no validator spanning its slots, so assigning into one
-  # accepted a duplicated label or a `hemi` outside the vocabulary in silence
-  # and handed back an atlas every later check refuses. Upgrade first and the
-  # invariants hold for both representations.
+  # A legacy list has no validator spanning its slots.
   atlas <- as_ggseg_atlas(atlas)
 
   if (identical(palette, "keep")) {
     palette <- atlas_slot(atlas, "palette")
     if (!is.null(palette)) {
       palette <- palette[names(palette) %in% value$label]
-      # A zero-length named vector is not "no palette" to the consumers:
-      # `as.data.frame()` and `atlas_sf()` only test `!is.null()`, so they
-      # would write `colour = NA` for every row.
+      # A zero-length named vector is not 'no palette' to consumers.
       if (length(palette) == 0) {
         palette <- NULL
       }

@@ -37,8 +37,7 @@
 attach_sfc <- function(x, geometry, sf_column = "geometry", after = NULL) {
   x[[sf_column]] <- geometry
   if (!is.null(after)) {
-    # Index rather than head()/tail(): tail(others, -0) drops every column
-    # instead of keeping them, so after = 0 would lose the frame.
+    # Index, not tail(): tail(others, -0) drops every column.
     others <- setdiff(names(x), sf_column)
     before <- others[seq_len(after)]
     x <- x[c(before, sf_column, setdiff(others, before))]

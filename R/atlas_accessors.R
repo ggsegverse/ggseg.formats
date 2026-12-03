@@ -177,8 +177,6 @@ atlas_sf <- function(atlas) {
     cli::cli_abort("Atlas does not contain 2D geometry for rendering.")
   }
 
-  # Gate after the argument checks, so a bad atlas reports what is wrong with
-  # it rather than reporting a missing optional dependency.
   require_sf("atlas_sf()")
 
   sf_geom <- if (inherits(geom, "brain_polygons")) {
@@ -193,11 +191,8 @@ atlas_sf <- function(atlas) {
     sf_data[core_cols] <- NULL
   }
 
-  # `sort = FALSE` keeps the geometry's row order; the default re-sorts by
-  # `label`, which would discard the context-behind-core draw order that
-  # `draw_context_first()` establishes upstream. Re-apply that ordering
-  # afterwards so contextual rows draw behind the core regions, mirroring
-  # `as.data.frame.ggseg_atlas()`.
+  # sort = FALSE: the default re-sorts by label and discards the context
+  # ordering that decides draw order.
   result <- merge(
     sf_data,
     atlas_slot(atlas, "core"),

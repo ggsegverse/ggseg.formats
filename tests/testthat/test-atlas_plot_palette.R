@@ -11,9 +11,7 @@ describe("is_context_label()", {
   })
 
   it("never consults the label's name", {
-    # The old rule demoted any label matching a reserved backdrop name, even
-    # one sitting in core. That demoted a real parcel named `cerebellum` and
-    # missed backdrop a third-party atlas named anything else. core decides.
+    # The old rule demoted any label matching a reserved name.
     backdrop_names <- c(
       "cortex",
       "cortex_",
@@ -31,8 +29,7 @@ describe("is_context_label()", {
   })
 
   it("is how the four template atlases express their backdrop", {
-    # Each carries backdrop geometry with no core row, and no core row that is
-    # not a parcel. They are the shape every other atlas is measured against.
+    # Backdrop geometry with no core row, and no non-parcel core row.
     for (atlas in list(dk(), aseg(), tracula(), suit())) {
       core <- atlas_core(atlas)
       expect_false(anyNA(core$region))
@@ -84,8 +81,7 @@ describe("palette_is_usable()", {
 
   it("does not let a grey medial wall rescue a uniform palette", {
     pal <- c(a = "#000000", b = "#000000", lh_unknown = "#BEBEBE")
-    # The medial wall is backdrop because it has no core row, which is how dk
-    # carries it. Only `a` and `b` are judged, and they are the same colour.
+    # The medial wall is backdrop because it has no core row.
     expect_false(palette_is_usable(
       pal,
       core = core_of(c("a", "b")),
@@ -160,18 +156,14 @@ describe("atlas_plot_palette()", {
   })
 
   it("keeps the backdrop grey when falling back", {
-    # aseg's `cortex` backdrop carries geometry and no core row, which is how
-    # the template atlases express it. A uniform palette forces the fallback;
-    # the backdrop must still come back grey rather than take a parcel colour.
+    # aseg's `cortex` backdrop has geometry and no core row.
     a <- suppressWarnings(set_atlas_palette(aseg(), uniform_palette(aseg())))
     cols <- suppressWarnings(atlas_plot_palette(a))
     expect_identical(unname(cols["cortex"]), context_fill_colour)
   })
 
   it("tells the atlas author when core carries the backdrop instead", {
-    # The one way an atlas defeats the rule: put backdrop in core, where it is
-    # then coloured and ordered as a parcel. The fix belongs to the atlas, so
-    # the signal goes to its author at construction.
+    # The one way an atlas defeats the rule: backdrop inside core.
     extra <- atlas_core(aseg())[1, , drop = FALSE]
     extra$region <- "cortex"
     extra$label <- "cortex_"

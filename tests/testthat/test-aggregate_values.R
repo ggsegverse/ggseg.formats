@@ -1,6 +1,5 @@
 cohort_data <- function() {
-  # `lh_a` is skewed on purpose: with c(1, 3) mean and median are both 2, so
-  # the default `fun = mean` was indistinguishable from `median`.
+  # `lh_a` is skewed on purpose: mean and median differ.
   data.frame(
     label = c("lh_a", "lh_a", "lh_a", "lh_b"),
     hemi = "left",
@@ -21,8 +20,7 @@ describe("aggregate_brain_values()", {
   })
 
   it("keeps an NA key distinct from one spelled \"NA\"", {
-    # `as.character(NA)` is the string "NA", so keying on values merged the two
-    # into one group and averaged a region's value into its namesake.
+    # as.character(NA) is the string "NA".
     agg <- aggregate_brain_values(
       data.frame(label = c("NA", NA, "NA"), value = c(1, 100, 3)),
       "label",
@@ -45,10 +43,7 @@ describe("aggregate_brain_values()", {
   })
 
   it("does not merge two distinct multi-column keys", {
-    # The key is a pasted tuple of INDICES, so it needs its separator. The
-    # first eleven rows make both columns index 1..11; the last two are then
-    # (label 1, view 11) and (label 11, view 1), which unseparated both
-    # render "111" and would merge into one group.
+    # The key is a pasted tuple of indices, so it needs its separator.
     labels <- paste0("L", 1:11)
     views <- paste0("V", 1:11)
     data <- data.frame(

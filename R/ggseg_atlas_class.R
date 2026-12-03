@@ -137,12 +137,7 @@ atlas_invariant_defect <- function(self) {
     return("@palette must be a named character vector, keyed by core$label")
   }
 
-  # `hemi` answers one question with a closed set of answers, and consumers
-  # filter and facet on it, so a fifth spelling is not a stylistic choice but
-  # a row that silently vanishes from `hemi == "left"`. It belongs here rather
-  # than in the constructor alone: the bundled MCALT cerebellar atlas shipped
-  # with `hemi == "vermis"` and was rejected by both renderers at draw time,
-  # which is exactly the failure an invariant checked on assignment prevents.
+  # `hemi` is a closed set: consumers filter and facet on it.
   hemi_defect <- core_hemi_defect(core)
   if (!is.null(hemi_defect)) {
     return(hemi_defect)

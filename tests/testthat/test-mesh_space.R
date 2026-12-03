@@ -159,9 +159,7 @@ describe("set_mesh_space() and get_mesh_space()", {
   })
 
   it("returns NULL for a mesh carrying no record", {
-    # Built here rather than taken from the package: the bundled meshes now
-    # carry a record, and meshes from outside the core packages are exactly
-    # the case this has to keep handling.
+    # Built here: the bundled meshes now carry a real space.
     bare <- list(
       vertices = data.frame(x = 0, y = 0, z = 0),
       faces = data.frame(i = 0L, j = 0L, k = 0L)
@@ -199,9 +197,7 @@ describe("print.mesh_space()", {
 })
 
 describe("the bundled inflated meshes describe themselves", {
-  # Pinned because the alternative is inference. A consumer that guesses a
-  # mesh's vertex space or hemisphere gets it right until a rebuild changes
-  # something, and a mesh guessed wrongly still renders a convincing brain.
+  # Pinned because the alternative is inference.
   it("records vertex space, hemisphere and that they are not anatomical", {
     expected_hemi <- c(lh = "left", rh = "right")
     for (hemi in names(expected_hemi)) {
@@ -265,8 +261,7 @@ describe("brain_mesh()", {
   })
 
   it("refuses faces that do not count from the base declared", {
-    # The whole point: 1-based indices declared as 0-based put the last face
-    # out of range and silently misplace a vertex.
+    # 1-based indices declared 0-based put the last face out of range.
     expect_error(
       brain_mesh(
         vertices = tri_vertices(),
@@ -383,9 +378,7 @@ describe("check_faces_match_base()", {
   })
 
   it("rejects faces one short of the vertex count", {
-    # The off-by-one this exists to catch: 1-based faces declared 0-based run
-    # to the vertex count rather than one below it, and taking the declaration
-    # on trust shifts every vertex.
+    # 1-based faces declared 0-based run one past the vertex count.
     faces <- data.frame(i = 1L, j = 2L, k = 4L)
     expect_error(
       check_faces_match_base(faces, vertices, base = 0L),

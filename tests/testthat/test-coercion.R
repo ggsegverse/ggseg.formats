@@ -34,12 +34,7 @@ describe("as_ggseg_atlas", {
 
 
 describe("as_ggseg_atlas() repairs a published 2.x atlas", {
-  # Six atlas objects published in the 2.x series -- ggsegCraddock's three
-  # cerebellar atlases, ggsegMcalt's, ggsegAal's `aal3_cerebellum` and
-  # ggsegDemoatlas -- ship a legacy `hemi` spelling. They are tagged lists
-  # carrying a modern payload, so they take the `restamp_class()` path, which
-  # upgraded without repairing anything. The spellings are accepted as input;
-  # only the constructed object has to conform.
+  # Six atlas objects published in the 2.x series.
   it("normalises a legacy hemi spelling on the way in", {
     for (spelling in c("vermis", "middle", "lh", "rh")) {
       atlas <- legacy_list_atlas(dk())
@@ -65,9 +60,7 @@ describe("as_ggseg_atlas() repairs a published 2.x atlas", {
     expect_identical(anyDuplicated(atlas_core(result)$label), 0L)
   })
   it("normalises a legacy hemi spelling in an untagged list", {
-    # An untagged list built through the public constructor skipped the
-    # repair, because the constructor must refuse a bad `hemi` from an atlas
-    # author rather than quietly fix it.
+    # An untagged list through the public constructor skipped the repair.
     atlas <- unclass(legacy_list_atlas(dk()))
     atlas$core$hemi[1] <- "vermis"
 
@@ -588,8 +581,7 @@ describe("as_ggseg_atlas() at a package boundary", {
   })
 
   it("still deprecation-warns for a pre-2.0 brain_atlas", {
-    # The one thing the upgrade does not swallow: `brain_atlas` predates the
-    # current class entirely, so the warning is worth hearing.
+    # `brain_atlas` predates the current class.
     old <- structure(
       as.list(dk()),
       class = c("cortical_atlas", "brain_atlas", "list")
@@ -610,8 +602,7 @@ describe("as_ggseg_atlas() at a package boundary", {
 
 describe("legacy upgrade paths cover every atlas_types() member", {
   it("upgrades a legacy-structure cerebellar atlas", {
-    # The switch in convert_legacy_structure() knew only three types and
-    # aborted with "Unknown atlas type: cerebellar" on the other two.
+    # The switch knew only three types.
     withr::local_options(lifecycle_verbosity = "quiet")
     result <- as_ggseg_atlas(legacy_structure_atlas("cerebellar"))
     expect_identical(atlas_type(result), "cerebellar")
@@ -626,8 +617,7 @@ describe("legacy upgrade paths cover every atlas_types() member", {
   })
 
   it("carries legacy vertices and meshes onto the right payload slot", {
-    # as_atlas_data() previously only ever wrapped geometry, so routing the
-    # structure path through it must not silently drop the other two slots.
+    # as_atlas_data() previously only ever wrapped geometry.
     withr::local_options(lifecycle_verbosity = "quiet")
     legacy <- legacy_structure_atlas("cerebellar")
     legacy$vertices <- data.frame(label = c("cst_left", "cst_right"))
@@ -637,10 +627,7 @@ describe("legacy upgrade paths cover every atlas_types() member", {
   })
 
   it("still rejects a type outside atlas_types()", {
-    # The deleted switch had its own "Unknown atlas type" abort. The shared map
-    # falls through to the cortical payload instead, so the only thing stopping
-    # a bogus type becoming a silently cortical atlas is ggseg_atlas()'s
-    # match.arg().
+    # The deleted switch had its own abort; the shared map falls through.
     withr::local_options(lifecycle_verbosity = "quiet")
     expect_error(
       as_ggseg_atlas(legacy_structure_atlas("banana")),
