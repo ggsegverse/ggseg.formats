@@ -84,8 +84,6 @@ migration_target_geom <- function(geom, keep_sf) {
   if (keep_sf) {
     if (inherits(geom, "brain_polygons")) polygons_to_sf(geom) else geom
   } else {
-    # check_migration_loss() has already reported the dropped columns, with the
-    # file and object named, so the converter's own warning is redundant here.
     withCallingHandlers(
       if (inherits(geom, "sf")) sf_to_polygons(geom) else geom,
       ggseg_dropped_columns = function(w) {

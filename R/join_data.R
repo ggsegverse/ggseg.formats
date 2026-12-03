@@ -120,9 +120,7 @@ join_atlas_data <- function(
   arg = "data",
   call = rlang::caller_env()
 ) {
-  # Renaming first means df_left_join() never meets a collision, so its own
-  # resolution -- keep x, suffix y with .y -- cannot fire and quietly disagree
-  # with the rule above.
+  # Rename first so df_left_join() never meets a collision.
   atlas_data <- rename_shadowed_columns(data, atlas_data, keys, arg = arg)
   warn_unmatched_atlas_data(data, atlas_data, keys, arg = arg)
 

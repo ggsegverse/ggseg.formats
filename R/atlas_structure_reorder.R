@@ -67,10 +67,7 @@ atlas_structure_reorder <- function(
   drawn <- geom$label
   move <- resolve_structures(atlas, structures, match_on, drawn, "structures")
 
-  # A label can own more than one row: geometry that has not been gathered
-  # holds a row per structure and view. Move every row a structure owns, in
-  # the order the structures were named, and keep each structure's own rows in
-  # the order they were in.
+  # A label can own several rows: ungathered geometry is per view.
   is_move <- drawn %in% move
   idx <- which(is_move)[order(match(drawn[is_move], move))]
   rest <- which(!is_move)
@@ -129,8 +126,7 @@ resolve_structures <- function(atlas, structures, match_on, drawn, arg) {
     cli::cli_abort("{.arg {arg}} must be a character vector.")
   }
 
-  # Resolve each name in turn so the caller's order is the order they move in.
-  # One region can name several drawn structures (its two hemispheres).
+  # Resolve names in turn so the caller's order is the order they move.
   resolved <- unlist(lapply(structures, function(x) {
     from_core <- atlas_slot(atlas, "core")$label[
       atlas_slot(atlas, "core")[[match_on]] == x

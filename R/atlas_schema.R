@@ -76,10 +76,7 @@ atlas_schema_is_current <- function(atlas) {
 #' `ggseg.formats`, and the fix is a call, not a rebuild from source data.
 #' @noRd
 atlas_schema_defect <- function(atlas, arg = "atlas") {
-  # Only an S7 atlas carries a frozen class, so only an S7 atlas can be stale
-  # in this sense. A legacy list has no schema at all; it is reported by the
-  # structural check and converted by `as_ggseg_atlas()`, which deprecates it
-  # on the way through.
+  # Only an S7 atlas carries a frozen class, so only it can be stale.
   if (!S7::S7_inherits(atlas, ggseg_atlas_class)) {
     return(NULL)
   }
@@ -90,8 +87,7 @@ atlas_schema_defect <- function(atlas, arg = "atlas") {
     return(NULL)
   }
 
-  # Interpolated here rather than left for `cli_abort()`, which would evaluate
-  # the braces in its caller's environment, where these locals do not exist.
+  # Interpolated here: cli_abort() would evaluate braces in its caller.
   c(
     cli::format_inline(
       "{.arg {arg}} was built against atlas schema {stamp}, and this is

@@ -1,9 +1,4 @@
 # Pure-R polygon view operations ----
-#
-# Filtering, area, and repositioning on the `brain_polygons` representation,
-# implemented without sf so the atlas-view helpers work on polygon-only
-# atlases (no GDAL/GEOS/PROJ). All operate on the flat coordinate table
-# (`label`, `view`, `x`, `y`, `group`, `subgroup`) obtained by unnesting.
 
 #' Determine the left-to-right ordering of view groups for repositioning
 #'
@@ -267,12 +262,7 @@ polygons_remove_small_pieces <- function(
     numeric(1)
   )
 
-  # Never drop a region's largest piece anywhere in the atlas, so no region
-  # vanishes. Held per region rather than per region and view: a region whose
-  # only piece in one view is a speck of a few square units is still drawn,
-  # properly, in another -- and keeping the speck put a lone 15-unit square
-  # outside the brain outline in `adhd200_400_subcortical`, where the same
-  # region covers 256 units in the axial view.
+  # Never drop a region's largest piece, so no region vanishes.
   largest <- stats::ave(
     areas,
     match(pieces$label, pieces$label),
@@ -320,36 +310,24 @@ reposition_flat <- function(flat, type = NULL, gap = 0.15, group_order = NULL) {
     (min(flat$x[idx]) + max(flat$x[idx])) / 2
   })
 
-  # `groups` always covers every value of `group_key`, so this factor has no
-  # NAs and the group-wise ops below stay vectorised over the (few) views.
   gk <- factor(group_key, levels = groups)
 
-  # Recentre each group on its own centroid.
   cx <- (tapply(flat$x, gk, min) + tapply(flat$x, gk, max)) / 2
   cy <- (tapply(flat$y, gk, min) + tapply(flat$y, gk, max)) / 2
   flat$x <- flat$x - cx[gk]
   flat$y <- flat$y - cy[gk]
 
-  # Per-group extents after centring; group order follows `groups`.
   widths <- tapply(flat$x, gk, function(z) diff(range(z)))
   half_widths <- tapply(flat$x, gk, function(z) max(abs(z)))
   max_height <- max(abs(flat$y))
   gap_size <- max(widths) * gap
 
-  # Lay groups left-to-right: a group's centre sits at the running left edge
-  # (cumulative widths + gaps of the groups before it) plus its half-width.
   left_edge <- cumsum(c(0, utils::head(widths + gap_size, -1)))
   x_offset <- left_edge + half_widths
   flat$x <- flat$x + x_offset[gk]
   flat$y <- flat$y + max_height
 
-  # Rows follow the group order too, not just the coordinates. Consumers read
-  # view order off the row order -- ggseg::geom_brain() lays the panels out in
-  # the order it meets them -- so leaving the rows alone made
-  # atlas_view_reorder() move the geometry without moving the panels. The sf
-  # branch has always rebuilt its rows group by group; this is the pure-R
-  # branch catching up. order() on a factor is stable, so the structure order
-  # within a view is untouched.
+  # Rows follow group order: consumers read view order off row order.
   flat[order(gk), , drop = FALSE]
 }
 

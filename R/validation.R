@@ -20,9 +20,7 @@ validate_sf <- function(sf) {
     )
   }
 
-  # Everything above is a shape check on a plain data.frame, so it reports the
-  # real problem whether or not sf is installed. Only the coercion and the
-  # emptiness test below need sf itself.
+  # Shape checks on a plain data.frame, so they report without sf.
   require_sf("validate_sf()")
 
   if (!inherits(sf, "sf")) {

@@ -77,12 +77,7 @@ convert_atlas.ggseg_atlas <- function(x) {
     !is.null(atlas_slot(x, "data")) &&
       inherits(atlas_slot(x, "data"), "ggseg_atlas_data")
   ) {
-    # Modern payload, but possibly not the current object: an atlas package
-    # built before 3.0.0 ships a tagged list, and one built against an older
-    # schema is an S7 object carrying a frozen copy of the class it was built
-    # with. Both are upgraded the same way -- rebuilt through the current
-    # constructor. That is the whole upgrade: no source data, no pipeline, no
-    # geometry recomputed, so the result is the same atlas brought up to date.
+    # A package built before 3.0.0 ships a tagged list, not the class.
     if (!S7::S7_inherits(x, ggseg_atlas_class)) {
       return(restamp_class(x))
     }
@@ -311,8 +306,7 @@ restamp_class <- function(x) {
 #' member of `atlas_types()` cannot be reachable from one path and not another.
 #' @noRd
 as_atlas_data <- function(data, type, vertices = NULL, meshes = NULL) {
-  # A legacy object on disk can carry the pre-0.1.0 `wm`, and this is the one
-  # door every conversion path goes through.
+  # A legacy object on disk can carry the pre-0.1.0 `wm`.
   type <- migrate_atlas_type(type)
   if (is.null(vertices) && is.null(meshes)) {
     if (
@@ -366,12 +360,9 @@ legacy_core_from_sf <- function(sf_data, atlas = NA_character_) {
     ]),
     c("hemi", "region", "label")
   )
-  # A legacy atlas's `region` is the long-form display name, which is what
-  # `names` holds in the current schema, so the converted atlas is complete
-  # rather than missing a required column.
+  # A legacy `region` is the long-form display name.
   core$display <- core$region
-  # A legacy `sf` carries the published `hemi` spellings, so this path needs
-  # the same repair as the others.
+  # A legacy `sf` carries the published `hemi` spellings.
   repair_legacy_core(core, atlas)
 }
 
