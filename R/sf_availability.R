@@ -20,7 +20,7 @@
 #'   attribute table.
 #' @family sf-optional helpers
 #' @export
-#' @examples
+#' @examplesIf rlang::is_installed("sf")
 #' atlas <- dk()
 #' sf_data <- atlas_sf(atlas)
 #' geometry <- sf_data$geometry
@@ -71,7 +71,7 @@ attach_sfc <- function(x, geometry, sf_column = "geometry", after = NULL) {
 #' @seealso [attach_sfc()] to put the result back on a data frame.
 #' @family sf-optional helpers
 #' @export
-#' @examples
+#' @examplesIf rlang::is_installed("sf")
 #' geometry <- atlas_sf(dk())$geometry
 #' reversed <- reorder_sfc(geometry, rev(seq_along(geometry)))
 #' inherits(reversed, "sfc")

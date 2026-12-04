@@ -25,9 +25,11 @@ selection that drops geometries leaves \code{bbox} and \code{n_empty} describing
 that are no longer present.
 }
 \examples{
+\dontshow{if (rlang::is_installed("sf")) withAutoprint(\{ # examplesIf}
 geometry <- atlas_sf(dk())$geometry
 reversed <- reorder_sfc(geometry, rev(seq_along(geometry)))
 inherits(reversed, "sfc")
+\dontshow{\}) # examplesIf}
 }
 \seealso{
 \code{\link[=attach_sfc]{attach_sfc()}} to put the result back on a data frame.
