@@ -40,18 +40,23 @@ load(suit_src, envir = suit_env)
 # ggsegSUIT ships the parcel keys only, so the long-form `display` column
 # comes from suit_metadata.R.
 source("data-raw/suit_metadata.R")
-hit <- match(.suit_atlas$core$region, suit_metadata$region)
+suit_core <- atlas_core(.suit_atlas)
+hit <- match(suit_core$region, suit_metadata$region)
 stopifnot("every SUIT region must have a metadata row" = !anyNA(hit))
-.suit_atlas$core$display <- suit_metadata$display[hit]
-.suit_atlas$core <- .suit_atlas$core[,
-  c("hemi", "region", "label", "display")
-]
+suit_core$display <- suit_metadata$display[hit]
 
 # ggsegSUIT marks the vermis as a hemisphere of its own. `hemi` carries only
 # left/right/midline/NA, and the vermis is the cerebellar midline, so it is
 # recorded as such. The labels keep the upstream `vermis_` spelling because
 # they are the join key.
-.suit_atlas$core$hemi[.suit_atlas$core$hemi == "vermis"] <- "midline"
+suit_core$hemi[suit_core$hemi == "vermis"] <- "midline"
+
+# One write through the setter, so the validator sees the finished core
+# rather than each intermediate state.
+.suit_atlas <- set_atlas_core(
+  .suit_atlas,
+  suit_core[, c("hemi", "region", "label", "display")]
+)
 
 usethis::use_data(
   brain_mesh_inflated,
