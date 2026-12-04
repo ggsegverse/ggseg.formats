@@ -33,6 +33,7 @@ and no values set, which is what \code{st_as_sf()} produces for a frame carrying
 no attribute-geometry relationships.
 }
 \examples{
+\dontshow{if (rlang::is_installed("sf")) withAutoprint(\{ # examplesIf}
 atlas <- dk()
 sf_data <- atlas_sf(atlas)
 geometry <- sf_data$geometry
@@ -46,6 +47,7 @@ attrs$keep <- attrs$label \%in\% atlas_labels(atlas)[1:5]
 rebuilt <- attach_sfc(attrs, geometry)
 class(rebuilt)
 inherits(rebuilt$geometry, "sfc")
+\dontshow{\}) # examplesIf}
 }
 \seealso{
 \code{\link[=reorder_sfc]{reorder_sfc()}} to permute the geometry alongside a reordered
