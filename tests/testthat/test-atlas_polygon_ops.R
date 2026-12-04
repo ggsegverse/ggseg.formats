@@ -273,24 +273,8 @@ describe("area-keyed helpers with an NA label", {
       subgroup = 1L
     )
   }
-  # polygons_renest() keys with ==, which cannot select an NA label.
-  nest_by_label <- function(flat) {
-    labels <- unique(flat$label)
-    out <- as_tbl(data.frame(label = labels))
-    out$geometry <- lapply(labels, function(l) {
-      rows <- if (is.na(l)) {
-        is.na(flat$label)
-      } else {
-        !is.na(flat$label) &
-          flat$label == l
-      }
-      as_tbl(flat[rows, setdiff(names(flat), "label"), drop = FALSE])
-    })
-    structure(out, class = unique(c("brain_polygons", class(out))))
-  }
-
   it("polygons_remove_small() keeps the NA label's own geometry", {
-    polys <- nest_by_label(rbind(
+    polys <- polygons_renest(rbind(
       square(0, 2, NA_character_, 1L),
       square(10, 1, "NA", 1L)
     ))
@@ -307,7 +291,7 @@ describe("area-keyed helpers with an NA label", {
   })
 
   it("polygons_remove_small_pieces() scores the NA label on its own", {
-    polys <- nest_by_label(rbind(
+    polys <- polygons_renest(rbind(
       square(0, 1, NA_character_, 1L),
       square(10, 10, "NA", 1L)
     ))
