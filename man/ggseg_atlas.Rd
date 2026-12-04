@@ -5,7 +5,15 @@
 \alias{brain_atlas}
 \title{Constructor for ggseg atlas}
 \usage{
-ggseg_atlas(atlas, type, core, data, palette = NULL, provenance = NULL)
+ggseg_atlas(
+  atlas,
+  type,
+  core,
+  data,
+  palette = NULL,
+  provenance = NULL,
+  space = NULL
+)
 
 brain_atlas(atlas, type, core, data, palette = NULL)
 }
@@ -29,6 +37,12 @@ Must match the specified type.}
 \item{provenance}{optional named list recording how the atlas was built.
 Must carry \code{pipeline} and \code{created} when supplied; see
 \code{\link[=set_atlas_provenance]{set_atlas_provenance()}}. \code{NULL} for an atlas whose build is unrecorded.}
+
+\item{space}{coordinate space the atlas's geometry is in, one of
+\code{\link[=atlas_spaces]{atlas_spaces()}}, or \code{NULL} when it is not known. Records what the
+coordinates mean so two atlases can be checked before being drawn
+together; see \code{\link[=atlas_space]{atlas_space()}}. Leave \code{NULL} for an atlas whose geometry
+is vertex indices rather than coordinates.}
 }
 \value{
 an object of class 'ggseg_atlas'
