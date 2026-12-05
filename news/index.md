@@ -1,5 +1,14 @@
 # Changelog
 
+## ggseg.formats 0.0.4.9046
+
+- [`atlas_space()`](https://ggsegverse.github.io/ggseg.formats/reference/atlas_space.md)
+  and
+  [`atlas_spaces()`](https://ggsegverse.github.io/ggseg.formats/reference/atlas_spaces.md)
+  record which coordinate space an atlas’s geometry is in, so two
+  atlases can be checked before being drawn in one scene. `NULL` means
+  unrecorded, which is what every atlas built before this says.
+
 ## ggseg.formats 0.0.4.9045
 
 - [`require_sf()`](https://ggsegverse.github.io/ggseg.formats/reference/require_sf.md)

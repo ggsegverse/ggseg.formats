@@ -6,7 +6,15 @@ parcellations using ggseg (2D) and ggseg3d (3D).
 ## Usage
 
 ``` r
-ggseg_atlas(atlas, type, core, data, palette = NULL, provenance = NULL)
+ggseg_atlas(
+  atlas,
+  type,
+  core,
+  data,
+  palette = NULL,
+  provenance = NULL,
+  space = NULL
+)
 
 brain_atlas(atlas, type, core, data, palette = NULL)
 ```
@@ -48,6 +56,16 @@ brain_atlas(atlas, type, core, data, palette = NULL)
   `pipeline` and `created` when supplied; see
   [`set_atlas_provenance()`](https://ggsegverse.github.io/ggseg.formats/reference/set_atlas_provenance.md).
   `NULL` for an atlas whose build is unrecorded.
+
+- space:
+
+  coordinate space the atlas's geometry is in, one of
+  [`atlas_spaces()`](https://ggsegverse.github.io/ggseg.formats/reference/atlas_spaces.md),
+  or `NULL` when it is not known. Records what the coordinates mean so
+  two atlases can be checked before being drawn together; see
+  [`atlas_space()`](https://ggsegverse.github.io/ggseg.formats/reference/atlas_space.md).
+  Leave `NULL` for an atlas whose geometry is vertex indices rather than
+  coordinates.
 
 ## Value
 

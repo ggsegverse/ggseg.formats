@@ -104,6 +104,9 @@ Create and inspect ggseg atlas objects.
 - [`atlas_types()`](https://ggsegverse.github.io/ggseg.formats/reference/atlas_types.md)
   : The atlas types this ecosystem draws
 
+- [`atlas_spaces()`](https://ggsegverse.github.io/ggseg.formats/reference/atlas_spaces.md)
+  : Coordinate spaces an atlas's geometry can be in
+
 - [`ggseg_atlas()`](https://ggsegverse.github.io/ggseg.formats/reference/ggseg_atlas.md)
   [`brain_atlas()`](https://ggsegverse.github.io/ggseg.formats/reference/ggseg_atlas.md)
   : Constructor for ggseg atlas
@@ -290,6 +293,9 @@ Query atlas contents without reaching into slots directly.
 
 - [`atlas_sf()`](https://ggsegverse.github.io/ggseg.formats/reference/atlas_sf.md)
   : Get atlas data for 2D rendering
+
+- [`atlas_space()`](https://ggsegverse.github.io/ggseg.formats/reference/atlas_space.md)
+  : The coordinate space an atlas's geometry is in
 
 - [`atlas_type()`](https://ggsegverse.github.io/ggseg.formats/reference/atlas_type.md)
   : Detect atlas type
