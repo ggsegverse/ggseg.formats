@@ -33,6 +33,7 @@ atlas_shared_properties <- function() {
     core = S7::class_data.frame,
     data = atlas_data_class,
     provenance = NULL | S7::class_list,
+    space = NULL | S7::class_character,
     schema = S7::class_integer
   )
 }
@@ -135,6 +136,26 @@ atlas_invariant_defect <- function(self) {
 
   if (!is.null(self@palette) && is.null(names(self@palette))) {
     return("@palette must be a named character vector, keyed by core$label")
+  }
+
+  # `space` is a closed set: add_atlas() refuses on a value it cannot compare.
+  # Read as an attribute, not with @: an atlas serialised before the property
+  # existed does not carry it, and @ errors instead of returning NULL. Setters
+  # re-validate such atlases, so @ here would break every one of them.
+  space <- attr(self, "space", exact = TRUE)
+  if (!is.null(space)) {
+    if (length(space) != 1 || is.na(space)) {
+      return("@space must be a single, non-missing space, or NULL when unknown")
+    }
+    if (!space %in% atlas_spaces()) {
+      return(paste0(
+        "@space must be one of ",
+        toString(atlas_spaces()),
+        "; got ",
+        space,
+        ". NULL means the space is not known."
+      ))
+    }
   }
 
   # `hemi` is a closed set: consumers filter and facet on it.
