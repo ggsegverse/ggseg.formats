@@ -54,6 +54,39 @@ Provides the 'ggseg_atlas' S3 class used across the 'ggsegverse' ecosystem for 2
 
 
     <div class="section level2">
+    <h2 id="where-the-coordinates-sit">Where the coordinates sit<a class="anchor" aria-label="anchor" href="#where-the-coordinates-sit"></a></h2>
+
+
+<p>No atlas stores world coordinates,
+and nothing in an atlas is meant to be measured.
+Each kind of geometry sits in its own frame.</p><ul><li><p>2D geometry (<code><a href="atlas_geom.html">atlas_geom()</a></code>) is in display units, not millimetres.
+Every view is centred on its own bounding box and the views are then
+packed side by side, so <code>x</code> and <code>y</code> describe a layout rather than
+anatomy. Cortical views come from an orthographic projection of an
+inflated surface; the rest from a rasterised voxel projection, where one
+unit is one voxel of the source volume.</p></li>
+<li><p>Subcortical meshes, and the deep-nuclei meshes a volume-built cerebellar
+atlas carries (<code><a href="atlas_meshes.html">atlas_meshes()</a></code>), keep the source volume's own world
+millimetres. They are deliberately left where the volume put them.</p></li>
+<li><p>Tract centerlines (<code><a href="atlas_centerlines.html">atlas_centerlines()</a></code>) are translated onto their own
+collective centroid, and that translation is not kept anywhere in the
+atlas, so it cannot be undone from the object.</p></li>
+<li><p>Cortical and cerebellar surface geometry (<code><a href="atlas_vertices.html">atlas_vertices()</a></code>) is vertex
+indices into a shared surface, not coordinates at all.</p></li>
+</ul><p>The consequence worth knowing is that a frame belongs to one atlas.
+Two atlases of different types need not line up in a single scene,
+and a tract atlas will not line up against a reference surface.
+Nothing in the ecosystem draws either combination today,
+so this is a limit on what the coordinates mean,
+not a fault you can currently see in a plot.</p>
+<p>Orientation is a different matter and is not slack:
+handedness is checked when an atlas is built,
+and a mirrored atlas is a bug.
+See <code>?ggseg.extra</code> for what the atlases are for,
+and why a 3D plot draws a reference surface rather than the brain the
+parcellation came from.</p>
+    </div>
+    <div class="section level2">
     <h2 id="see-also">See also<a class="anchor" aria-label="anchor" href="#see-also"></a></h2>
     <div class="dont-index"><p>Useful links:</p><ul><li><p><a href="https://github.com/ggsegverse/ggseg.formats" class="external-link">https://github.com/ggsegverse/ggseg.formats</a></p></li>
 <li><p><a href="https://ggsegverse.github.io/ggseg.formats/">https://ggsegverse.github.io/ggseg.formats/</a></p></li>
