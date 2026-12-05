@@ -5,7 +5,7 @@
 #' reports that; the other entries name a source space an atlas may still be
 #' in if it was built before the pipelines converted, or by hand.
 #' @return A character vector of the accepted spaces.
-#' @family atlas spaces
+#' @seealso [atlas_space()], which reads the one an atlas records.
 #' @export
 #' @examples
 #' atlas_spaces()
@@ -38,7 +38,8 @@ atlas_spaces <- function() {
 #'
 #' @param atlas A `ggseg_atlas`.
 #' @return One of [atlas_spaces()], or `NULL` when the space is not recorded.
-#' @family atlas spaces
+#' @family atlas accessors
+#' @seealso [atlas_spaces()] for the vocabulary.
 #' @export
 #' @examples
 #' # Not recorded for the bundled atlases built before the field existed.

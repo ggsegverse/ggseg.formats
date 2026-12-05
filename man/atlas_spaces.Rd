@@ -19,7 +19,5 @@ in if it was built before the pipelines converted, or by hand.
 atlas_spaces()
 }
 \seealso{
-Other atlas spaces:
-\code{\link[=atlas_space]{atlas_space()}}
+\code{\link[=atlas_space]{atlas_space()}}, which reads the one an atlas records.
 }
-\concept{atlas spaces}
