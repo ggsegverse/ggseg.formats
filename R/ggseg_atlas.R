@@ -9,6 +9,11 @@
 #' @param provenance optional named list recording how the atlas was built.
 #'   Must carry `pipeline` and `created` when supplied; see
 #'   [set_atlas_provenance()]. `NULL` for an atlas whose build is unrecorded.
+#' @param space coordinate space the atlas's geometry is in, one of
+#'   [atlas_spaces()], or `NULL` when it is not known. Records what the
+#'   coordinates mean so two atlases can be checked before being drawn
+#'   together; see [atlas_space()]. Leave `NULL` for an atlas whose geometry
+#'   is vertex indices rather than coordinates.
 #' @param core data.frame with required columns hemi, region, label. `label` is
 #'   the key the palette and every geometry slot are joined on, so it must be
 #'   unique: a duplicated `label` is an error. May contain additional columns
@@ -60,7 +65,8 @@ ggseg_atlas <- function(
   core,
   data,
   palette = NULL,
-  provenance = NULL
+  provenance = NULL,
+  space = NULL
 ) {
   type <- migrate_atlas_type(type)
   type <- match.arg(type, atlas_types())
@@ -74,8 +80,9 @@ ggseg_atlas <- function(
   }
 
   provenance <- validate_provenance(provenance)
+  space <- validate_space(space)
 
-  new_ggseg_atlas(atlas, type, palette, core, data, provenance)
+  new_ggseg_atlas(atlas, type, palette, core, data, provenance, space)
 }
 
 
@@ -1067,7 +1074,8 @@ new_ggseg_atlas <- function(
   palette,
   core,
   data,
-  provenance = NULL
+  provenance = NULL,
+  space = NULL
 ) {
   out <- atlas_class_for_type(type)(
     atlas = atlas,
@@ -1075,6 +1083,7 @@ new_ggseg_atlas <- function(
     data = data,
     palette = palette,
     provenance = provenance,
+    space = space,
     schema = atlas_schema_version()
   )
   # S7 runs the validator under the parent while a two-level subclass

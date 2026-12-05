@@ -19,6 +19,7 @@ reference:
     contents:
       - core_contract
       - atlas_types
+      - atlas_spaces
       - starts_with("ggseg_")
       - starts_with("is_ggseg")
       - starts_with("as_ggseg")
