@@ -9,7 +9,7 @@
 
     <a class="navbar-brand me-2" href="../index.html">ggseg.formats</a>
 
-    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">0.0.4.9046</small>
+    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">0.0.4.9047</small>
 
 
     <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbar" aria-controls="navbar" aria-expanded="false" aria-label="Toggle navigation">
@@ -82,7 +82,10 @@ as a whole view name. <code>"pattern"</code> takes <code>views</code> as a regul
 instead, matched as a substring — <code>"axial"</code> then reaches <code>axial_1</code> and
 <code>axial_2</code> as well. Prefer <code>"exact"</code>: a name that happens to sit inside
 another view's name silently takes both views with it under
-<code>"pattern"</code>.</p></dd>
+<code>"pattern"</code>, and <code>"axial_1"</code> would reach an <code>axial_10</code> if an atlas ever
+had one. Anchor the term yourself (<code>"^axial_1$"</code>) when that matters. A
+term that is not a valid regular expression is refused by name rather
+than surfacing as a bare regex-compilation error.</p></dd>
 
 
 <dt id="arg-gap">gap<a class="anchor" aria-label="anchor" href="#arg-gap"></a></dt>

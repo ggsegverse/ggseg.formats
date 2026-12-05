@@ -9,7 +9,7 @@
 
     <a class="navbar-brand me-2" href="../index.html">ggseg.formats</a>
 
-    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">0.0.4.9046</small>
+    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">0.0.4.9047</small>
 
 
     <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbar" aria-controls="navbar" aria-expanded="false" aria-label="Toggle navigation">
@@ -45,9 +45,9 @@
     </div>
 
     <div class="section level2">
-<h2 class="pkg-version" data-toc-text="0.0.4.9046" id="ggsegformats-0049046">ggseg.formats 0.0.4.9046<a class="anchor" aria-label="anchor" href="#ggsegformats-0049046"></a></h2>
-<ul><li>
-<code><a href="../reference/atlas_space.html">atlas_space()</a></code> and <code><a href="../reference/atlas_spaces.html">atlas_spaces()</a></code> record which coordinate space an atlas’s geometry is in, so two atlases can be checked before being drawn in one scene. <code>NULL</code> means unrecorded, which is what every atlas built before this says.</li>
+<h2 class="pkg-version" data-toc-text="0.0.4.9047" id="ggsegformats-0049047">ggseg.formats 0.0.4.9047<a class="anchor" aria-label="anchor" href="#ggsegformats-0049047"></a></h2>
+<ul><li><p>A view pattern that is not a valid regular expression is refused by name, the way a region pattern already was. <code>atlas_view_keep(atlas, "axial_[", match = "pattern")</code> surfaced a bare regex-compilation error naming neither <code>views</code> nor <code>match</code>. # ggseg.formats 0.0.4.9046</p></li>
+<li><p><code><a href="../reference/atlas_space.html">atlas_space()</a></code> and <code><a href="../reference/atlas_spaces.html">atlas_spaces()</a></code> record which coordinate space an atlas’s geometry is in, so two atlases can be checked before being drawn in one scene. <code>NULL</code> means unrecorded, which is what every atlas built before this says.</p></li>
 </ul></div>
     <div class="section level2">
 <h2 class="pkg-version" data-toc-text="0.0.4.9045" id="ggsegformats-0049045">ggseg.formats 0.0.4.9045<a class="anchor" aria-label="anchor" href="#ggsegformats-0049045"></a></h2>

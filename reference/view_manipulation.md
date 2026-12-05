@@ -36,7 +36,10 @@ atlas_view_reorder(atlas, order, gap = 0.15)
   instead, matched as a substring — `"axial"` then reaches `axial_1` and
   `axial_2` as well. Prefer `"exact"`: a name that happens to sit inside
   another view's name silently takes both views with it under
-  `"pattern"`.
+  `"pattern"`, and `"axial_1"` would reach an `axial_10` if an atlas
+  ever had one. Anchor the term yourself (`"^axial_1$"`) when that
+  matters. A term that is not a valid regular expression is refused by
+  name rather than surfacing as a bare regex-compilation error.
 
 - gap:
 
