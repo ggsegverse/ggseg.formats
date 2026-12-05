@@ -3857,3 +3857,49 @@ describe("apply_prune_weak() call volume", {
     expect_identical(seen$calls, 4L)
   })
 })
+
+
+describe("view patterns are validated like region patterns", {
+  it("names the argument and the way out, not the TRE internals", {
+    # A region verb has always aborted cleanly here; a view verb let the bare
+    # "invalid regular expression 'axial_['" through, naming neither `views`
+    # nor `match` and reading like an internal fault rather than a typo.
+    expect_error(
+      atlas_view_keep(aseg(), "axial_[", match = "pattern"),
+      "`views` is not a valid regular expression"
+    )
+    expect_error(
+      atlas_view_keep(aseg(), "axial_[", match = "pattern"),
+      "match = \"exact\""
+    )
+  })
+
+  it("reports the term the caller wrote, not the joined alternation", {
+    expect_error(
+      atlas_view_keep(aseg(), c("axial", "coronal_("), match = "pattern"),
+      "coronal_\\("
+    )
+  })
+
+  it("leaves exact matching alone, where a bracket is just a name", {
+    # Nothing compiles the string, so it is simply a view that does not exist.
+    expect_warning(
+      expect_warning(
+        atlas_view_keep(aseg(), "axial_["),
+        "matched no view"
+      ),
+      "No views matched"
+    )
+  })
+
+  it("still takes a real regular expression", {
+    expect_length(
+      atlas_views(atlas_view_keep(aseg(), ".*", match = "pattern")),
+      3L
+    )
+    expect_length(
+      atlas_views(atlas_view_keep(aseg(), "axial", match = "pattern")),
+      1L
+    )
+  })
+})

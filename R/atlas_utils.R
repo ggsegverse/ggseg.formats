@@ -680,7 +680,10 @@ brain_views <- function(atlas) {
 #'   instead, matched as a substring --- `"axial"` then reaches `axial_1` and
 #'   `axial_2` as well. Prefer `"exact"`: a name that happens to sit inside
 #'   another view's name silently takes both views with it under
-#'   `"pattern"`.
+#'   `"pattern"`, and `"axial_1"` would reach an `axial_10` if an atlas ever
+#'   had one. Anchor the term yourself (`"^axial_1$"`) when that matters. A
+#'   term that is not a valid regular expression is refused by name rather
+#'   than surfacing as a bare regex-compilation error.
 #' @param order For `atlas_view_reorder()`: character vector of desired
 #'   view order. Unspecified views appended at end.
 #' @param gap Proportional gap between views (default 0.15 = 15% of max width).
@@ -1241,6 +1244,33 @@ warn_no_region_match <- function(
 #' as a bare TRE error naming neither the argument nor the way out.
 #' @noRd
 check_region_pattern <- function(pattern, call = rlang::caller_env()) {
+  check_pattern_arg(
+    pattern,
+    arg = "pattern",
+    hint = "To match labels literally, wrap them with {.fn labels_to_pattern}.",
+    call = call
+  )
+}
+
+
+#' Refuse a pattern argument that is not a regular expression
+#'
+#' Shared by the region verbs and the view verbs, which both take a regex and
+#' both used to fail differently: a region verb named the argument and the way
+#' out, while a view verb let the bare TRE error through -- "invalid regular
+#' expression 'axial_['" names neither `views` nor `match`, and reads like an
+#' internal fault rather than a typo in the call.
+#'
+#' @param pattern The user's pattern.
+#' @param arg Name of the argument it arrived in, for the message.
+#' @param hint The way out, as a cli string.
+#' @noRd
+check_pattern_arg <- function(
+  pattern,
+  arg = "pattern",
+  hint = NULL,
+  call = rlang::caller_env()
+) {
   ok <- tryCatch(
     {
       grepl(pattern, "", ignore.case = TRUE)
@@ -1252,9 +1282,8 @@ check_region_pattern <- function(pattern, call = rlang::caller_env()) {
   if (!ok) {
     cli::cli_abort(
       c(
-        "{.arg pattern} is not a valid regular expression: {.val {pattern}}.",
-        "i" = "To match labels literally, wrap them with
-          {.fn labels_to_pattern}."
+        "{.arg {arg}} is not a valid regular expression: {.val {pattern}}.",
+        "i" = hint
       ),
       call = call
     )
@@ -1839,6 +1868,7 @@ warn_unmatched_views <- function(
   }
   wanted <- split_view_names(views)
   if (identical(match, "pattern")) {
+    lapply(wanted, check_view_pattern, arg = arg)
     hit <- vapply(
       wanted,
       function(w) any(grepl(w, available, ignore.case = TRUE)),
@@ -1887,6 +1917,22 @@ split_view_names <- function(views) {
 }
 
 
+#' Refuse a view pattern that is not a regular expression
+#'
+#' Checked per term rather than on the joined alternation, so the message
+#' names the term the caller wrote instead of the `|`-joined string the
+#' matcher builds out of it.
+#' @noRd
+check_view_pattern <- function(pattern, arg = "views") {
+  check_pattern_arg(
+    pattern,
+    arg = arg,
+    hint = "To take view names literally, use {.code match = \"exact\"}.",
+    call = rlang::caller_env(4)
+  )
+}
+
+
 #' The atlas's own view names that a `views` argument picks out
 #'
 #' Resolving the request against the atlas before any row is touched keeps
@@ -1894,12 +1940,13 @@ split_view_names <- function(views) {
 #' result, so a view either matched or it did not, and the backends cannot
 #' disagree about it.
 #' @noRd
-match_views <- function(views, available, match = "exact") {
+match_views <- function(views, available, match = "exact", arg = "views") {
   if (length(views) == 0 || length(available) == 0) {
     return(character(0))
   }
   available <- as.character(available)
   if (identical(match, "pattern")) {
+    lapply(split_view_names(views), check_view_pattern, arg = arg)
     pattern <- paste(as.character(views), collapse = "|")
     return(grep(pattern, available, ignore.case = TRUE, value = TRUE))
   }
