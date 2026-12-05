@@ -1,3 +1,10 @@
+# ggseg.formats 0.0.4.9047
+
+- A view pattern that is not a valid regular expression is refused by name,
+  the way a region pattern already was. `atlas_view_keep(atlas, "axial_[",
+  match = "pattern")` surfaced a bare regex-compilation error naming neither
+  `views` nor `match`.
+
 # ggseg.formats 0.0.4.9045
 
 - `require_sf()` is exported, with an `alternative` argument for the caller's

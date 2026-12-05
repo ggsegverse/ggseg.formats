@@ -30,7 +30,10 @@ as a whole view name. \code{"pattern"} takes \code{views} as a regular expressio
 instead, matched as a substring --- \code{"axial"} then reaches \code{axial_1} and
 \code{axial_2} as well. Prefer \code{"exact"}: a name that happens to sit inside
 another view's name silently takes both views with it under
-\code{"pattern"}.}
+\code{"pattern"}, and \code{"axial_1"} would reach an \code{axial_10} if an atlas ever
+had one. Anchor the term yourself (\code{"^axial_1$"}) when that matters. A
+term that is not a valid regular expression is refused by name rather
+than surfacing as a bare regex-compilation error.}
 
 \item{gap}{Proportional gap between views (default 0.15 = 15\% of max width).}
 
