@@ -127,39 +127,6 @@ join_atlas_data <- function(
 }
 
 
-#' Drop a caller column the atlas already defines
-#'
-#' The atlas's classification wins, because it is what every argument naming
-#' a column means: `edge_by = "hemi"` asks the atlas which hemisphere a
-#' region is in. Keeping the caller's instead leaves it `NA` on every region
-#' they brought no data for, and a renderer filtering on it then draws
-#' nothing at all for the rest of the brain.
-#'
-#' @inheritParams join_atlas_data
-#' @return `data`, without the shadowed columns.
-#' @noRd
-drop_shadowed_columns <- function(data, atlas_data, keys, arg = "data") {
-  shadowed <- setdiff(intersect(names(data), names(atlas_data)), keys)
-  if (length(shadowed) == 0) {
-    return(data)
-  }
-
-  cli::cli_warn(
-    c(
-      "The atlas already defines {length(shadowed)} column{?s} that
-       {.arg {arg}} also names.",
-      "i" = "The atlas's {.field {shadowed}} {?is/are} kept; the
-       {?version/versions} in {.arg {arg}} {?is/are} dropped.",
-      "i" = "Rename the column in {.arg {arg}} to plot it alongside the
-       atlas's {.field {shadowed}}."
-    ),
-    class = "ggseg_shadowed_columns"
-  )
-
-  data[setdiff(names(data), shadowed)]
-}
-
-
 #' Report data rows that match no atlas row
 #'
 #' @description
@@ -206,4 +173,37 @@ warn_unmatched_atlas_data <- function(data, atlas_data, keys, arg = "data") {
     class = "ggseg_unmatched_data"
   )
   invisible(NULL)
+}
+
+
+#' Drop a caller column the atlas already defines
+#'
+#' The atlas's classification wins, because it is what every argument naming
+#' a column means: `edge_by = "hemi"` asks the atlas which hemisphere a
+#' region is in. Keeping the caller's instead leaves it `NA` on every region
+#' they brought no data for, and a renderer filtering on it then draws
+#' nothing at all for the rest of the brain.
+#'
+#' @inheritParams join_atlas_data
+#' @return `data`, without the shadowed columns.
+#' @noRd
+drop_shadowed_columns <- function(data, atlas_data, keys, arg = "data") {
+  shadowed <- setdiff(intersect(names(data), names(atlas_data)), keys)
+  if (length(shadowed) == 0) {
+    return(data)
+  }
+
+  cli::cli_warn(
+    c(
+      "The atlas already defines {length(shadowed)} column{?s} that
+       {.arg {arg}} also names.",
+      "i" = "The atlas's {.field {shadowed}} {?is/are} kept; the
+       {?version/versions} in {.arg {arg}} {?is/are} dropped.",
+      "i" = "Rename the column in {.arg {arg}} to plot it alongside the
+       atlas's {.field {shadowed}}."
+    ),
+    class = "ggseg_shadowed_columns"
+  )
+
+  data[setdiff(names(data), shadowed)]
 }
