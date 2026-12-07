@@ -151,19 +151,19 @@ join_atlas_data <- function(
 #' @seealso [join_atlas_data()], [resolve_join_keys()]
 #' @export
 warn_unmatched_atlas_data <- function(data, atlas_data, keys, arg = "data") {
-  atlas_key <- do.call(paste, c(atlas_data[keys], sep = "\r"))
-  data_key <- do.call(paste, c(data[keys], sep = "\r"))
+  # `[` on an sf object keeps the geometry column whatever you ask for, so
+  # subsetting the keys of one would build a key nothing can match.
+  atlas_key <- do.call(paste, c(as.data.frame(atlas_data)[keys], sep = "\r"))
+  data_key <- do.call(paste, c(as.data.frame(data)[keys], sep = "\r"))
   missing <- !data_key %in% atlas_key
   if (!any(missing)) {
     return(invisible(NULL))
   }
 
-  unmatched <- data[missing, keys, drop = FALSE]
-  shown <- unique(as.data.frame(unmatched))
+  shown <- unique(as.data.frame(data)[missing, keys, drop = FALSE])
   cli::cli_warn(
     c(
-      "{sum(missing)} row{?s} of {.arg {arg}} matched no atlas row,
-       and {?is/are} not drawn.",
+      "{sum(missing)} row{?s} of {.arg {arg}} matched no atlas row.",
       "i" = "Unmatched {.field {keys}}:",
       " " = paste(
         utils::capture.output(print(shown, row.names = FALSE)),
