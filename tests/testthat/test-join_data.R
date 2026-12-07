@@ -69,6 +69,44 @@ describe("join_atlas_data()", {
     expect_false("STALE" %in% joined$region)
   })
 
+  it("does not report rows as unmatched for an sf atlas", {
+    # The atlas side is what `brain_join()` passes: `[` on sf keeps the
+    # geometry column there too, and then nothing matches.
+    skip_if_not_installed("sf")
+    sf_atlas <- sf::st_sf(
+      atlas[c("label", "region", "hemi", "lobe")],
+      geometry = sf::st_sfc(lapply(
+        seq_len(nrow(atlas)),
+        function(i) sf::st_point(c(i, i))
+      ))
+    )
+
+    expect_no_warning(
+      warn_unmatched_atlas_data(
+        data.frame(region = "a", p = 1),
+        sf_atlas,
+        keys = "region"
+      ),
+      class = "ggseg_unmatched_data"
+    )
+  })
+
+  it("does not report an sf caller's rows as unmatched", {
+    # `[` on sf keeps the geometry column, so a key built from it matches
+    # nothing and every row looks unmatched.
+    skip_if_not_installed("sf")
+    values <- sf::st_sf(
+      region = c("a", "b"),
+      p = c(1, 2),
+      geometry = sf::st_sfc(sf::st_point(c(0, 0)), sf::st_point(c(1, 1)))
+    )
+
+    expect_no_warning(
+      warn_unmatched_atlas_data(values, atlas, keys = "region"),
+      class = "ggseg_unmatched_data"
+    )
+  })
+
   it("reports a row that matches no atlas row", {
     expect_warning(
       join_atlas_data(data.frame(region = c("a", "nowhere"), p = 1:2), atlas),

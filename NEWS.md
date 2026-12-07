@@ -1,3 +1,11 @@
+# ggseg.formats 0.0.4.9049
+
+- `warn_unmatched_atlas_data()` no longer reports every row as unmatched
+  when the atlas or the data is an `sf` object. `[` on `sf` keeps the
+  geometry column whatever is asked for, so the comparison key matched
+  nothing. The message also no longer says the rows are not drawn, which
+  was untrue for `brain_join()`, whose caller keeps them.
+
 # ggseg.formats 0.0.4.9048
 
 - `join_atlas_data()` drops a `data` column the atlas already defines and
