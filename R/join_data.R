@@ -77,8 +77,7 @@ resolve_join_keys <- function(
 #'
 #' Keys come from [resolve_join_keys()]. Rows of `data` that match no atlas
 #' row are reported rather than dropped in silence, and a column the atlas
-#' already defines is kept under a prefixed name instead of being overwritten
-#' or suffixed.
+#' already defines keeps the atlas's values.
 #'
 #' @details
 #' Atlases may carry richer classifications than the contract requires --
@@ -87,10 +86,10 @@ resolve_join_keys <- function(
 #' the names a caller's own data tends to use, so a clash is ordinary rather
 #' than exotic.
 #'
-#' When one happens the caller's column keeps the plain name, because the
-#' caller's data is the subject of the plot, and the atlas's moves to
-#' `atlas_<name>` so nothing is lost. A warning says so, with what to rename
-#' to keep the atlas's column under its own name.
+#' When one happens the atlas keeps its column and the caller's is dropped,
+#' with a warning naming it. The atlas's classification is what every other
+#' argument means by that name: a plot that reads `hemi` is asking the atlas
+#' which hemisphere a region is in, not the caller.
 #'
 #' The unmatched check is an anti-join over every key in use. Testing one key
 #' passes a row whose `region` exists but whose `hemi` is wrong.
@@ -99,8 +98,8 @@ resolve_join_keys <- function(
 #' @param keys Columns to join by. Resolved with [resolve_join_keys()] when
 #'   left alone; pass it explicitly when the caller has already settled them.
 #'
-#' @return `atlas_data` with `data`'s columns joined on, and any shadowed
-#'   atlas column renamed to `atlas_<name>`.
+#' @return `atlas_data` with `data`'s columns joined on, less any column the
+#'   atlas already defines.
 #'
 #' @examples
 #' atlas <- atlas_core(dk())
@@ -120,60 +119,70 @@ join_atlas_data <- function(
   arg = "data",
   call = rlang::caller_env()
 ) {
-  # Rename first so df_left_join() never meets a collision.
-  atlas_data <- rename_shadowed_columns(data, atlas_data, keys, arg = arg)
+  # Drop first so df_left_join() never meets a collision.
+  data <- drop_shadowed_columns(data, atlas_data, keys, arg = arg)
   warn_unmatched_atlas_data(data, atlas_data, keys, arg = arg)
 
   df_left_join(atlas_data, data, by = keys)
 }
 
 
-#' Move an atlas column the caller's data also names out of the way
+#' Drop a caller column the atlas already defines
 #'
-#' The caller's column keeps the plain name; the atlas's becomes
-#' `atlas_<name>`. Overwriting would lose the atlas's classification, and
-#' letting `dplyr` suffix them to `.x`/`.y` breaks every argument that names a
-#' column, such as ggseg3d's `edge_by`.
+#' The atlas's classification wins, because it is what every argument naming
+#' a column means: `edge_by = "hemi"` asks the atlas which hemisphere a
+#' region is in. Keeping the caller's instead leaves it `NA` on every region
+#' they brought no data for, and a renderer filtering on it then draws
+#' nothing at all for the rest of the brain.
 #'
 #' @inheritParams join_atlas_data
-#' @return `atlas_data`, with any shadowed column renamed.
+#' @return `data`, without the shadowed columns.
 #' @noRd
-rename_shadowed_columns <- function(data, atlas_data, keys, arg = "data") {
+drop_shadowed_columns <- function(data, atlas_data, keys, arg = "data") {
   shadowed <- setdiff(intersect(names(data), names(atlas_data)), keys)
   if (length(shadowed) == 0) {
-    return(atlas_data)
+    return(data)
   }
-
-  moved <- paste0("atlas_", shadowed)
-  names(atlas_data)[match(shadowed, names(atlas_data))] <- moved
-  # An atlas_<name> the caller also brought would collide in turn.
-  names(atlas_data) <- make.unique(names(atlas_data), sep = "_")
 
   cli::cli_warn(
     c(
       "The atlas already defines {length(shadowed)} column{?s} that
        {.arg {arg}} also names.",
-      "i" = "{.arg {arg}} keeps {.field {shadowed}}; the atlas's
-       {?version/versions} {?is/are} now {.field {moved}}.",
-      "i" = "Rename the column in {.arg {arg}} to keep the atlas's
-       {.field {shadowed}} under {?its/their} own name."
+      "i" = "The atlas's {.field {shadowed}} {?is/are} kept; the
+       {?version/versions} in {.arg {arg}} {?is/are} dropped.",
+      "i" = "Rename the column in {.arg {arg}} to plot it alongside the
+       atlas's {.field {shadowed}}."
     ),
     class = "ggseg_shadowed_columns"
   )
 
-  atlas_data
+  data[setdiff(names(data), shadowed)]
 }
 
 
 #' Report data rows that match no atlas row
 #'
+#' @description
 #' An anti-join over every key, so a row counts as matched only if the whole
-#' combination exists. `dplyr::left_join()` drops the rest, and dropping a
-#' value the caller asked to plot is worth saying out loud.
+#' combination exists. A left join drops the rest, and dropping a value the
+#' caller asked to plot is worth saying out loud.
+#'
+#' [join_atlas_data()] calls this itself. Use it directly when a package
+#' joins atlas geometry its own way -- a ggplot2 layer resolving keys once
+#' at setup and joining once per panel, say -- so every package in the
+#' ecosystem reports an unmatched row in the same words and under the same
+#' condition class, `"ggseg_unmatched_data"`.
 #'
 #' @inheritParams join_atlas_data
 #' @return `invisible(NULL)`, called for the warning.
-#' @noRd
+#'
+#' @examples
+#' atlas <- atlas_core(dk())
+#' values <- data.frame(region = c("insula", "nowhere"), p = c(1, 2))
+#' try(warn_unmatched_atlas_data(values, atlas, keys = "region"))
+#'
+#' @seealso [join_atlas_data()], [resolve_join_keys()]
+#' @export
 warn_unmatched_atlas_data <- function(data, atlas_data, keys, arg = "data") {
   atlas_key <- do.call(paste, c(atlas_data[keys], sep = "\r"))
   data_key <- do.call(paste, c(data[keys], sep = "\r"))

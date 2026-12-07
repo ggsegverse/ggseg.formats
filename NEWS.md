@@ -1,3 +1,13 @@
+# ggseg.formats 0.0.4.9048
+
+- `join_atlas_data()` drops a `data` column the atlas already defines and
+  keeps the atlas's, instead of renaming the atlas's to `atlas_<name>`. A
+  caller's `hemi` column used to leave the atlas's unreachable under the
+  name every plotting argument means by it.
+- `warn_unmatched_atlas_data()` is exported, so a package joining atlas
+  geometry its own way reports an unmatched row in the same words and under
+  the same condition class as `join_atlas_data()` does.
+
 # ggseg.formats 0.0.4.9047
 
 - A view pattern that is not a valid regular expression is refused by name,
