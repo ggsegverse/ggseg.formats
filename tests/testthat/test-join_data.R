@@ -55,12 +55,18 @@ describe("join_atlas_data()", {
   })
 
   it("matches on label even when the data's region disagrees", {
-    # The case key precedence exists for.
-    joined <- join_atlas_data(
-      data.frame(label = "lh_a", region = "STALE", p = 3),
-      atlas
+    # The case key precedence exists for: the stale region is dropped, so
+    # the row still lands and the atlas's own region survives it.
+    expect_warning(
+      joined <- join_atlas_data(
+        data.frame(label = "lh_a", region = "STALE", p = 3),
+        atlas
+      ),
+      class = "ggseg_shadowed_columns"
     )
+
     expect_identical(joined$p[joined$label == "lh_a"], 3)
+    expect_false("STALE" %in% joined$region)
   })
 
   it("reports a row that matches no atlas row", {
@@ -87,7 +93,7 @@ describe("join_atlas_data()", {
     )
   })
 
-  it("gives the caller's column the plain name and keeps the atlas's", {
+  it("keeps the atlas's column and drops the caller's", {
     expect_warning(
       joined <- join_atlas_data(
         data.frame(region = "a", lobe = "mine", p = 1),
@@ -96,27 +102,19 @@ describe("join_atlas_data()", {
       class = "ggseg_shadowed_columns"
     )
 
-    expect_identical(unique(joined$lobe[joined$region == "a"]), "mine")
-    expect_identical(unique(joined$atlas_lobe[joined$region == "a"]), "frontal")
+    # The atlas's value reaches every row, not just the one the caller
+    # brought: a renderer reading `lobe` draws the whole brain.
+    expect_identical(unique(joined$lobe[joined$region == "a"]), "frontal")
+    expect_false(anyNA(joined$lobe))
+    expect_false("atlas_lobe" %in% names(joined))
     expect_false(any(grepl("lobe.x", names(joined), fixed = TRUE)))
   })
 
-  it("tells the caller how to keep the atlas's name", {
+  it("tells the caller how to plot their own column too", {
     expect_warning(
       join_atlas_data(data.frame(region = "a", lobe = "mine", p = 1), atlas),
       "Rename the column"
     )
-  })
-
-  it("survives a caller who also brought atlas_lobe", {
-    expect_warning(
-      joined <- join_atlas_data(
-        data.frame(region = "a", lobe = "mine", atlas_lobe = "also mine"),
-        atlas
-      ),
-      class = "ggseg_shadowed_columns"
-    )
-    expect_false(anyDuplicated(names(joined)) > 0)
   })
 
   it("takes keys the caller already resolved", {

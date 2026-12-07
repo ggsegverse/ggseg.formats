@@ -88,6 +88,7 @@ reference:
     contents:
       - resolve_join_keys
       - join_atlas_data
+      - warn_unmatched_atlas_data
   - title: Bundled atlases
     desc: Ready-to-use atlases shipped with the package.
     contents:

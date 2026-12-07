@@ -26,8 +26,8 @@ left alone; pass it explicitly when the caller has already settled them.}
 \item{call}{Environment to blame in an error.}
 }
 \value{
-\code{atlas_data} with \code{data}'s columns joined on, and any shadowed
-atlas column renamed to \verb{atlas_<name>}.
+\code{atlas_data} with \code{data}'s columns joined on, less any column the
+atlas already defines.
 }
 \description{
 One join for the whole ecosystem, so \code{ggseg}, \code{ggseg3d} and anything else
@@ -35,8 +35,7 @@ plotting an atlas treat a caller's data the same way.
 
 Keys come from \code{\link[=resolve_join_keys]{resolve_join_keys()}}. Rows of \code{data} that match no atlas
 row are reported rather than dropped in silence, and a column the atlas
-already defines is kept under a prefixed name instead of being overwritten
-or suffixed.
+already defines keeps the atlas's values.
 }
 \details{
 Atlases may carry richer classifications than the contract requires --
@@ -45,10 +44,10 @@ with \code{\link[=atlas_core_add]{atlas_core_add()}}. Those names (\code{network
 the names a caller's own data tends to use, so a clash is ordinary rather
 than exotic.
 
-When one happens the caller's column keeps the plain name, because the
-caller's data is the subject of the plot, and the atlas's moves to
-\verb{atlas_<name>} so nothing is lost. A warning says so, with what to rename
-to keep the atlas's column under its own name.
+When one happens the atlas keeps its column and the caller's is dropped,
+with a warning naming it. The atlas's classification is what every other
+argument means by that name: a plot that reads \code{hemi} is asking the atlas
+which hemisphere a region is in, not the caller.
 
 The unmatched check is an anti-join over every key in use. Testing one key
 passes a row whose \code{region} exists but whose \code{hemi} is wrong.
