@@ -9,7 +9,7 @@
 
     <a class="navbar-brand me-2" href="../index.html">ggseg.formats</a>
 
-    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">0.0.4.9047</small>
+    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">0.0.4.9048</small>
 
 
     <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbar" aria-controls="navbar" aria-expanded="false" aria-label="Toggle navigation">
@@ -44,6 +44,13 @@
       <small>Source: <a href="https://github.com/ggsegverse/ggseg.formats/blob/main/NEWS.md" class="external-link"><code>NEWS.md</code></a></small>
     </div>
 
+    <div class="section level2">
+<h2 class="pkg-version" data-toc-text="0.0.4.9048" id="ggsegformats-0049048">ggseg.formats 0.0.4.9048<a class="anchor" aria-label="anchor" href="#ggsegformats-0049048"></a></h2>
+<ul><li>
+<code><a href="../reference/join_atlas_data.html">join_atlas_data()</a></code> drops a <code>data</code> column the atlas already defines and keeps the atlas’s, instead of renaming the atlas’s to <code>atlas_&lt;name&gt;</code>. A caller’s <code>hemi</code> column used to leave the atlas’s unreachable under the name every plotting argument means by it.</li>
+<li>
+<code><a href="../reference/warn_unmatched_atlas_data.html">warn_unmatched_atlas_data()</a></code> is exported, so a package joining atlas geometry its own way reports an unmatched row in the same words and under the same condition class as <code><a href="../reference/join_atlas_data.html">join_atlas_data()</a></code> does.</li>
+</ul></div>
     <div class="section level2">
 <h2 class="pkg-version" data-toc-text="0.0.4.9047" id="ggsegformats-0049047">ggseg.formats 0.0.4.9047<a class="anchor" aria-label="anchor" href="#ggsegformats-0049047"></a></h2>
 <ul><li><p>A view pattern that is not a valid regular expression is refused by name, the way a region pattern already was. <code>atlas_view_keep(atlas, "axial_[", match = "pattern")</code> surfaced a bare regex-compilation error naming neither <code>views</code> nor <code>match</code>. # ggseg.formats 0.0.4.9046</p></li>

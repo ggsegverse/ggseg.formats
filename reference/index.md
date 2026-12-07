@@ -358,6 +358,8 @@ the 2D and 3D plotting packages.
   : The columns to join a caller's data onto an atlas by
 - [`join_atlas_data()`](https://ggsegverse.github.io/ggseg.formats/reference/join_atlas_data.md)
   : Join a caller's data onto an atlas
+- [`warn_unmatched_atlas_data()`](https://ggsegverse.github.io/ggseg.formats/reference/warn_unmatched_atlas_data.md)
+  : Report data rows that match no atlas row
 
 ## Bundled atlases
 

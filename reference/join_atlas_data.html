@@ -3,13 +3,11 @@
 plotting an atlas treat a caller's data the same way.
 Keys come from resolve_join_keys(). Rows of data that match no atlas
 row are reported rather than dropped in silence, and a column the atlas
-already defines is kept under a prefixed name instead of being overwritten
-or suffixed."><meta property="og:description" content="One join for the whole ecosystem, so ggseg, ggseg3d and anything else
+already defines keeps the atlas's values."><meta property="og:description" content="One join for the whole ecosystem, so ggseg, ggseg3d and anything else
 plotting an atlas treat a caller's data the same way.
 Keys come from resolve_join_keys(). Rows of data that match no atlas
 row are reported rather than dropped in silence, and a column the atlas
-already defines is kept under a prefixed name instead of being overwritten
-or suffixed."><meta property="og:image" content="https://ggsegverse.github.io/ggseg.formats/logo.png"></head><body>
+already defines keeps the atlas's values."><meta property="og:image" content="https://ggsegverse.github.io/ggseg.formats/logo.png"></head><body>
     <a href="#main" class="visually-hidden-focusable">Skip to contents</a>
 
 
@@ -19,7 +17,7 @@ or suffixed."><meta property="og:image" content="https://ggsegverse.github.io/gg
 
     <a class="navbar-brand me-2" href="../index.html">ggseg.formats</a>
 
-    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">0.0.4.9047</small>
+    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">0.0.4.9048</small>
 
 
     <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbar" aria-controls="navbar" aria-expanded="false" aria-label="Toggle navigation">
@@ -60,8 +58,7 @@ or suffixed."><meta property="og:image" content="https://ggsegverse.github.io/gg
 plotting an atlas treat a caller's data the same way.</p>
 <p>Keys come from <code><a href="resolve_join_keys.html">resolve_join_keys()</a></code>. Rows of <code>data</code> that match no atlas
 row are reported rather than dropped in silence, and a column the atlas
-already defines is kept under a prefixed name instead of being overwritten
-or suffixed.</p>
+already defines keeps the atlas's values.</p>
     </div>
 
     <div class="section level2">
@@ -103,8 +100,8 @@ left alone; pass it explicitly when the caller has already settled them.</p></dd
 </dl></div>
     <div class="section level2">
     <h2 id="value">Value<a class="anchor" aria-label="anchor" href="#value"></a></h2>
-    <p><code>atlas_data</code> with <code>data</code>'s columns joined on, and any shadowed
-atlas column renamed to <code>atlas_&lt;name&gt;</code>.</p>
+    <p><code>atlas_data</code> with <code>data</code>'s columns joined on, less any column the
+atlas already defines.</p>
     </div>
     <div class="section level2">
     <h2 id="details">Details<a class="anchor" aria-label="anchor" href="#details"></a></h2>
@@ -113,10 +110,10 @@ atlas column renamed to <code>atlas_&lt;name&gt;</code>.</p>
 with <code><a href="atlas_core_add.html">atlas_core_add()</a></code>. Those names (<code>network</code>, <code>group</code>, <code>name</code>) are also
 the names a caller's own data tends to use, so a clash is ordinary rather
 than exotic.</p>
-<p>When one happens the caller's column keeps the plain name, because the
-caller's data is the subject of the plot, and the atlas's moves to
-<code>atlas_&lt;name&gt;</code> so nothing is lost. A warning says so, with what to rename
-to keep the atlas's column under its own name.</p>
+<p>When one happens the atlas keeps its column and the caller's is dropped,
+with a warning naming it. The atlas's classification is what every other
+argument means by that name: a plot that reads <code>hemi</code> is asking the atlas
+which hemisphere a region is in, not the caller.</p>
 <p>The unmatched check is an anti-join over every key in use. Testing one key
 passes a row whose <code>region</code> exists but whose <code>hemi</code> is wrong.</p>
     </div>

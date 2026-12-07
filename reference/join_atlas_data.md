@@ -6,8 +6,8 @@ else plotting an atlas treat a caller's data the same way.
 Keys come from
 [`resolve_join_keys()`](https://ggsegverse.github.io/ggseg.formats/reference/resolve_join_keys.md).
 Rows of `data` that match no atlas row are reported rather than dropped
-in silence, and a column the atlas already defines is kept under a
-prefixed name instead of being overwritten or suffixed.
+in silence, and a column the atlas already defines keeps the atlas's
+values.
 
 ## Usage
 
@@ -53,8 +53,8 @@ join_atlas_data(
 
 ## Value
 
-`atlas_data` with `data`'s columns joined on, and any shadowed atlas
-column renamed to `atlas_<name>`.
+`atlas_data` with `data`'s columns joined on, less any column the atlas
+already defines.
 
 ## Details
 
@@ -67,10 +67,10 @@ has `structure`, and an author can add their own with
 Those names (`network`, `group`, `name`) are also the names a caller's
 own data tends to use, so a clash is ordinary rather than exotic.
 
-When one happens the caller's column keeps the plain name, because the
-caller's data is the subject of the plot, and the atlas's moves to
-`atlas_<name>` so nothing is lost. A warning says so, with what to
-rename to keep the atlas's column under its own name.
+When one happens the atlas keeps its column and the caller's is dropped,
+with a warning naming it. The atlas's classification is what every other
+argument means by that name: a plot that reads `hemi` is asking the
+atlas which hemisphere a region is in, not the caller.
 
 The unmatched check is an anti-join over every key in use. Testing one
 key passes a row whose `region` exists but whose `hemi` is wrong.
