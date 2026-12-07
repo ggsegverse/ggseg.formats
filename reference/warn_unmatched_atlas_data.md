@@ -58,7 +58,7 @@ warn_unmatched_atlas_data(data, atlas_data, keys, arg = "data")
 atlas <- atlas_core(dk())
 values <- data.frame(region = c("insula", "nowhere"), p = c(1, 2))
 try(warn_unmatched_atlas_data(values, atlas, keys = "region"))
-#> Warning: 1 row of `data` matched no atlas row, and is not drawn.
+#> Warning: 1 row of `data` matched no atlas row.
 #> ℹ Unmatched region:
 #>   region nowhere
 ```

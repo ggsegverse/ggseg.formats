@@ -9,7 +9,7 @@
 
     <a class="navbar-brand me-2" href="../index.html">ggseg.formats</a>
 
-    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">0.0.4.9048</small>
+    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">0.0.4.9049</small>
 
 
     <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbar" aria-controls="navbar" aria-expanded="false" aria-label="Toggle navigation">
@@ -44,6 +44,11 @@
       <small>Source: <a href="https://github.com/ggsegverse/ggseg.formats/blob/main/NEWS.md" class="external-link"><code>NEWS.md</code></a></small>
     </div>
 
+    <div class="section level2">
+<h2 class="pkg-version" data-toc-text="0.0.4.9049" id="ggsegformats-0049049">ggseg.formats 0.0.4.9049<a class="anchor" aria-label="anchor" href="#ggsegformats-0049049"></a></h2>
+<ul><li>
+<code><a href="../reference/warn_unmatched_atlas_data.html">warn_unmatched_atlas_data()</a></code> no longer reports every row as unmatched when the atlas or the data is an <code>sf</code> object. <code>[</code> on <code>sf</code> keeps the geometry column whatever is asked for, so the comparison key matched nothing. The message also no longer says the rows are not drawn, which was untrue for <code>brain_join()</code>, whose caller keeps them.</li>
+</ul></div>
     <div class="section level2">
 <h2 class="pkg-version" data-toc-text="0.0.4.9048" id="ggsegformats-0049048">ggseg.formats 0.0.4.9048<a class="anchor" aria-label="anchor" href="#ggsegformats-0049048"></a></h2>
 <ul><li>
