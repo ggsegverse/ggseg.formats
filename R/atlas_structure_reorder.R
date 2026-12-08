@@ -110,7 +110,8 @@ atlas_structure_reorder <- function(
     palette = atlas_slot(atlas, "palette"),
     core = atlas_slot(atlas, "core"),
     data = new_data,
-    provenance = atlas_slot(atlas, "provenance")
+    provenance = atlas_slot(atlas, "provenance"),
+    space = attr(atlas, "space", exact = TRUE)
   )
 }
 

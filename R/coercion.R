@@ -220,7 +220,8 @@ convert_legacy_brain_data <- function(x) {
     palette = palette,
     core = core,
     data = data,
-    provenance = atlas_slot(x, "provenance")
+    provenance = atlas_slot(x, "provenance"),
+    space = attr(x, "space", exact = TRUE)
   )
 }
 
@@ -258,7 +259,8 @@ convert_legacy_structure <- function(x) {
     palette = atlas_slot(x, "palette"),
     core = core,
     data = data,
-    provenance = atlas_slot(x, "provenance")
+    provenance = atlas_slot(x, "provenance"),
+    space = attr(x, "space", exact = TRUE)
   )
 }
 
@@ -287,7 +289,8 @@ restamp_class <- function(x) {
     atlas_slot(x, "palette"),
     repair_legacy_core(atlas_slot(x, "core"), atlas_slot(x, "atlas")),
     as_atlas_data(atlas_slot(x, "data"), type),
-    atlas_slot(x, "provenance")
+    atlas_slot(x, "provenance"),
+    space = attr(x, "space", exact = TRUE)
   )
 }
 

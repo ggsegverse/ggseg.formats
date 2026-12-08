@@ -292,7 +292,8 @@ atlas_region_remove <- function(
     palette = new_palette,
     core = new_core,
     data = new_data,
-    provenance = atlas_slot(atlas, "provenance")
+    provenance = atlas_slot(atlas, "provenance"),
+    space = attr(atlas, "space", exact = TRUE)
   )
 }
 
@@ -350,7 +351,8 @@ atlas_region_contextual <- function(
     new_palette,
     new_core,
     new_data,
-    atlas_slot(atlas, "provenance")
+    atlas_slot(atlas, "provenance"),
+    space = attr(atlas, "space", exact = TRUE)
   )
 }
 
@@ -440,7 +442,8 @@ atlas_region_op <- function(
     new_palette,
     new_core,
     new_data,
-    atlas_slot(atlas, "provenance")
+    atlas_slot(atlas, "provenance"),
+    space = attr(atlas, "space", exact = TRUE)
   )
 }
 
@@ -526,7 +529,8 @@ atlas_region_rename <- function(
     palette = atlas_slot(atlas, "palette"),
     core = new_core,
     data = atlas_slot(atlas, "data"),
-    provenance = atlas_slot(atlas, "provenance")
+    provenance = atlas_slot(atlas, "provenance"),
+    space = attr(atlas, "space", exact = TRUE)
   )
 }
 
@@ -577,7 +581,8 @@ atlas_region_keep <- function(
     palette = new_palette,
     core = new_core,
     data = new_data,
-    provenance = atlas_slot(atlas, "provenance")
+    provenance = atlas_slot(atlas, "provenance"),
+    space = attr(atlas, "space", exact = TRUE)
   )
 }
 
@@ -618,7 +623,8 @@ atlas_core_add <- function(atlas, data, by = "region") {
     palette = atlas_slot(atlas, "palette"),
     core = new_core,
     data = atlas_slot(atlas, "data"),
-    provenance = atlas_slot(atlas, "provenance")
+    provenance = atlas_slot(atlas, "provenance"),
+    space = attr(atlas, "space", exact = TRUE)
   )
 }
 
@@ -1665,7 +1671,8 @@ rebuild_atlas <- function(atlas, new_data) {
     atlas_slot(atlas, "palette"),
     atlas_slot(atlas, "core"),
     new_data,
-    atlas_slot(atlas, "provenance")
+    atlas_slot(atlas, "provenance"),
+    space = attr(atlas, "space", exact = TRUE)
   )
 }
 

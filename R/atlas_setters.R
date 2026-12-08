@@ -84,7 +84,8 @@ set_atlas_type <- function(atlas, value) {
     core = atlas_slot(atlas, "core"),
     data = atlas_slot(atlas, "data"),
     palette = atlas_slot(atlas, "palette"),
-    provenance = atlas_slot(atlas, "provenance")
+    provenance = atlas_slot(atlas, "provenance"),
+    space = attr(atlas, "space", exact = TRUE)
   )
 }
 

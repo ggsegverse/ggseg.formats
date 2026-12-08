@@ -66,6 +66,7 @@ reference:
       # starts_with("set_") already lists under Setters, and
       # has_concept("mesh spaces") here would list it a second time.
       - mesh_space
+      - atlas_surfaces
       - brain_mesh
   - title: Atlas manipulation
     desc: |

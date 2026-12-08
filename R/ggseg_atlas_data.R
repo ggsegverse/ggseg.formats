@@ -548,7 +548,9 @@ print_ggseg_data_cerebellar <- function(x, n = 10, ...) {
   }
 
   if (!is.null(x$vertices)) {
-    cli::cli_text("{.strong 3D (ggseg3d):} vertex indices (SUIT surface)")
+    cli::cli_text(
+      "{.strong 3D (ggseg3d):} vertex indices (SUIT surface)"
+    )
     print_data_head(x$vertices, n)
   }
 
