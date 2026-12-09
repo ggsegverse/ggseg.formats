@@ -57,6 +57,7 @@ of range, which is the failure this refuses.
 ## See also
 
 Other mesh spaces:
+[`atlas_surfaces()`](https://ggsegverse.github.io/ggseg.formats/reference/atlas_surfaces.md),
 [`mesh_space()`](https://ggsegverse.github.io/ggseg.formats/reference/mesh_space.md),
 [`set_mesh_space()`](https://ggsegverse.github.io/ggseg.formats/reference/set_mesh_space.md)
 

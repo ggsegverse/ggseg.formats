@@ -9,7 +9,7 @@
 
     <a class="navbar-brand me-2" href="../index.html">ggseg.formats</a>
 
-    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">0.0.4.9049</small>
+    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">0.0.4.9050</small>
 
 
     <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbar" aria-controls="navbar" aria-expanded="false" aria-label="Toggle navigation">
@@ -44,6 +44,12 @@
       <small>Source: <a href="https://github.com/ggsegverse/ggseg.formats/blob/main/NEWS.md" class="external-link"><code>NEWS.md</code></a></small>
     </div>
 
+    <div class="section level2">
+<h2 class="pkg-version" data-toc-text="0.0.4.9050" id="ggsegformats-0049050">ggseg.formats 0.0.4.9050<a class="anchor" aria-label="anchor" href="#ggsegformats-0049050"></a></h2>
+<ul><li>An atlas keeps the space it was built in when a verb rebuilds it. <code><a href="../reference/atlas_space.html">atlas_space()</a></code> was added in 0.0.4.9047 but only the constructor carried it, so <code><a href="../reference/region_manipulation.html">atlas_region_remove()</a></code>, <code><a href="../reference/atlas_core_add.html">atlas_core_add()</a></code>, <code><a href="../reference/atlas_relabel.html">atlas_relabel()</a></code> and every other verb returned an atlas with the space dropped, and <code>ggseg3d::add_atlas()</code> then refused to combine anatomy that had never moved.</li>
+<li>
+<code><a href="../reference/atlas_surface.html">atlas_surface()</a></code> reports the surface a vertex-based atlas is drawn on: <code>fsaverage5</code> for cortical atlases, <code>suit</code> for cerebellar ones, and <code>NULL</code> for subcortical and tract atlases, which carry their own meshes and centerlines and have a space rather than a surface. There is one flatmap per structure, so the surface follows from the type rather than being recorded per atlas. <code><a href="../reference/atlas_surfaces.html">atlas_surfaces()</a></code> lists them.</li>
+</ul></div>
     <div class="section level2">
 <h2 class="pkg-version" data-toc-text="0.0.4.9049" id="ggsegformats-0049049">ggseg.formats 0.0.4.9049<a class="anchor" aria-label="anchor" href="#ggsegformats-0049049"></a></h2>
 <ul><li>

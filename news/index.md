@@ -1,5 +1,26 @@
 # Changelog
 
+## ggseg.formats 0.0.4.9050
+
+- An atlas keeps the space it was built in when a verb rebuilds it.
+  [`atlas_space()`](https://ggsegverse.github.io/ggseg.formats/reference/atlas_space.md)
+  was added in 0.0.4.9047 but only the constructor carried it, so
+  [`atlas_region_remove()`](https://ggsegverse.github.io/ggseg.formats/reference/region_manipulation.md),
+  [`atlas_core_add()`](https://ggsegverse.github.io/ggseg.formats/reference/atlas_core_add.md),
+  [`atlas_relabel()`](https://ggsegverse.github.io/ggseg.formats/reference/atlas_relabel.md)
+  and every other verb returned an atlas with the space dropped, and
+  `ggseg3d::add_atlas()` then refused to combine anatomy that had never
+  moved.
+- [`atlas_surface()`](https://ggsegverse.github.io/ggseg.formats/reference/atlas_surface.md)
+  reports the surface a vertex-based atlas is drawn on: `fsaverage5` for
+  cortical atlases, `suit` for cerebellar ones, and `NULL` for
+  subcortical and tract atlases, which carry their own meshes and
+  centerlines and have a space rather than a surface. There is one
+  flatmap per structure, so the surface follows from the type rather
+  than being recorded per atlas.
+  [`atlas_surfaces()`](https://ggsegverse.github.io/ggseg.formats/reference/atlas_surfaces.md)
+  lists them.
+
 ## ggseg.formats 0.0.4.9049
 
 - [`warn_unmatched_atlas_data()`](https://ggsegverse.github.io/ggseg.formats/reference/warn_unmatched_atlas_data.md)

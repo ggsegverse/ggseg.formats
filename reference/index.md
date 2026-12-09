@@ -203,6 +203,9 @@ Query atlas contents without reaching into slots directly.
 - [`atlas_space()`](https://ggsegverse.github.io/ggseg.formats/reference/atlas_space.md)
   : The coordinate space an atlas's geometry is in
 
+- [`atlas_surface()`](https://ggsegverse.github.io/ggseg.formats/reference/atlas_surface.md)
+  : The reference surface an atlas's vertex indices point into
+
 - [`atlas_type()`](https://ggsegverse.github.io/ggseg.formats/reference/atlas_type.md)
   : Detect atlas type
 
@@ -296,6 +299,8 @@ space, hemisphere and mapping to MNI305 rather than inferring them.
 
 - [`mesh_space()`](https://ggsegverse.github.io/ggseg.formats/reference/mesh_space.md)
   : Record what a mesh's coordinates mean
+- [`atlas_surfaces()`](https://ggsegverse.github.io/ggseg.formats/reference/atlas_surfaces.md)
+  : Reference surfaces this package draws vertex-based atlases on
 - [`brain_mesh()`](https://ggsegverse.github.io/ggseg.formats/reference/brain_mesh.md)
   : Build a mesh that describes itself
 
