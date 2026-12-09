@@ -52,24 +52,46 @@ dk_raw <- create_cortical_from_annotation(
 )
 
 cli::cli_h2("Post-processing atlas data")
-dk_raw <- dk_raw |>
-  atlas_region_contextual("unknown", "label")
 
 # `create_cortical_from_annotation()` no longer simplifies sf geometry, so trim
-# the vertex count here. The `cortex_` outline is excluded to keep the brain
-# silhouette crisp (matching the pattern in make_aseg_atlas.R).
+# the vertex count here. Simplify before smoothing: the other order replaces
+# rounded curves with straight chords and puts the voxel staircase back.
+#
+# `keep` is 0.25 because that is a floor rather than a midpoint -- below it
+# rmapshaper cannot drop vertices without breaking topology, and the smoothing
+# that follows adds back more than the simplification saved (0.15 measured
+# larger than 0.25). The previous 0.2 sat under that floor, and sat on
+# `atlas_smooth()`, which has not taken `keep` since it moved to
+# `atlas_polish()`; this step had been erroring rather than running.
+#
+# Nothing is excluded: a cortical atlas built from annotations carries no
+# `cortex` silhouette to protect, and the previous `exclude = "cortex_"`
+# matched no label here.
 cli::cli_alert_info("Smoothing contours")
 dk_raw <- dk_raw |>
-  atlas_smooth(keep = 0.2, exclude = "cortex_")
+  atlas_polish(keep = 0.25, smoothness = 0.4)
 
 cli::cli_h2("Merging metadata")
 
+# The pipeline fills `display` with the label -- "bankssts" -- so the curated
+# long form from the metadata replaces it rather than joining beside it,
+# which would collide into display.x/display.y.
 core_with_meta <- atlas_core(dk_raw) |>
-  left_join(
-    select(dk_metadata, region, names, lobe),
-    by = "region"
-  ) |>
-  select(hemi, region, label, names, lobe)
+  select(-display) |>
+  left_join(select(dk_metadata, region, display, lobe), by = "region") |>
+  select(hemi, region, label, display, lobe)
+
+# The join is the only source of `display` now, so a region the metadata does
+# not name would ship an NA display name, which the class accepts in silence.
+if (anyNA(core_with_meta$display) || anyNA(core_with_meta$lobe)) {
+  missing <- core_with_meta$region[
+    is.na(core_with_meta$display) | is.na(core_with_meta$lobe)
+  ]
+  cli::cli_abort(c(
+    "{.file dk_metadata.R} does not name every region in the atlas.",
+    i = "Unmatched: {.val {unique(missing)}}."
+  ))
+}
 
 n_with_lobe <- sum(!is.na(core_with_meta$lobe))
 n_total <- nrow(core_with_meta)

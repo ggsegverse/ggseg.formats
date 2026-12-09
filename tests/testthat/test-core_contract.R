@@ -282,11 +282,30 @@ describe("the published dispatch surface", {
 })
 
 describe("atlas_views_empty", {
-  # The user's own edits leave a view drawing nothing.
+  # The user's own edits leave a view drawing nothing. Keeping a region that
+  # every view draws would leave none empty and pass these tests vacuously,
+  # so the region is chosen for being absent from at least one view.
   stripped <- function(atlas) {
-    keep <- atlas_regions(atlas)[1]
+    drawn <- polygons_unnest(atlas_polygons(atlas))
+    core <- atlas_core(atlas)
+    # `atlas_regions()` returns one entry per core row, so the names would
+    # repeat per hemisphere without this.
+    views_drawing <- vapply(
+      unique(atlas_regions(atlas)),
+      function(region) {
+        labels <- core$label[core$region == region]
+        length(unique(drawn$view[drawn$label %in% labels]))
+      },
+      integer(1)
+    )
+    partial <- names(views_drawing)[views_drawing < length(atlas_views(atlas))]
+    expect_gt(length(partial), 0L)
     suppressMessages(
-      atlas_region_keep(atlas, paste0("^", keep, "$"), match_on = "region")
+      atlas_region_keep(
+        atlas,
+        paste0("^", partial[1], "$"),
+        match_on = "region"
+      )
     )
   }
 

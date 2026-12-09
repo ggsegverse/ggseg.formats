@@ -98,7 +98,7 @@ cli::cli_alert_info(
    {length(unique(paste(tract_lut$R, tract_lut$G, tract_lut$B)))} colours"
 )
 
-# ── Projection slabs at fixed anatomical positions ───────────────────────
+# ── Projection views at fixed anatomical positions ───────────────────────
 # Slice positions are given in RAS millimetres so they are anatomically
 # meaningful and independent of the template's voxel grid, and each slab spans
 # +/- slab_halfwidth slices around its midpoint.
@@ -164,14 +164,14 @@ slice_mm$mid <- mapply(
   slice_mm$mm
 )
 
-tract_slabs <- data.frame(
+tract_views <- data.frame(
   name = slice_mm$name,
   type = slice_mm$type,
   start = slice_mm$mid - slab_halfwidth,
   end = slice_mm$mid + slab_halfwidth,
   stringsAsFactors = FALSE
 )
-print(tract_slabs)
+print(tract_views)
 
 # ── Fit a centerline per tract and build the tract atlas ─────────────────
 cli::cli_h1("Fitting tract centerlines")
@@ -193,7 +193,7 @@ tracula_raw <- create_tract_from_tractography(
   atlas_name = "tracula",
   anatomical_space = "mni152",
   output_dir = "data-raw",
-  slabs = tract_slabs,
+  views = tract_views,
   tube_opts = list(tube_radius = 3, tube_segments = 6, n_points = 100),
   cleanup = FALSE,
   skip_existing = !rebuild,

@@ -28,10 +28,20 @@ describe("atlas_space()", {
     expect_null(atlas_space(atlas))
   })
 
-  it("is NULL for an atlas serialised before the property existed", {
-    # The bundled atlases predate it, and S7::prop() errors on a missing
-    # property rather than returning NULL. Unknown must not become an error.
+  it("reports the space the bundled tract atlas was built in", {
+    # tracula is the only bundled atlas that records one, and the value is
+    # what makes it combinable in 3D. `make_tracula_atlas.R` declares the
+    # input as mni152; `resolve_anatomical_space()` records where the
+    # geometry ends up, which is mni305.
+    expect_identical(atlas_space(tracula()), "mni305")
+  })
+
+  it("is NULL for a cortical atlas, which has no coordinates to place", {
+    # dk carries vertex indices into fsaverage5, so it has a surface and no
+    # space. Reading the unset property must stay NULL rather than erroring:
+    # S7::prop() errors on a property a serialised atlas never declared.
     expect_null(atlas_space(dk()))
+    expect_identical(atlas_surface(dk()), "fsaverage5")
     expect_true(is_ggseg_atlas(dk()))
   })
 })
@@ -80,11 +90,15 @@ describe("the space vocabulary is enforced", {
 
   it("cannot be set on an atlas serialised before the property existed", {
     # Which is why populating the field needs the atlas rebuilt, not patched:
-    # S7 refuses a property the serialised object does not carry.
-    expect_error(
-      S7::set_props(aseg(), space = "mni305"),
-      "Property not found"
-    )
+    # the class vector is frozen into the serialised object, so S7 refuses a
+    # property that version of the class never declared.
+    #
+    # `suit` is the example because it is imported from ggsegSUIT rather than
+    # built by a pipeline here, so it still carries the old class. dk, aseg
+    # and tracula were rebuilt and now accept the property. When ggsegSUIT is
+    # rebuilt this has no legacy atlas left to use and should be deleted --
+    # the constraint will then only exist for third-party atlases.
+    expect_error(S7::set_props(suit(), space = "mni305"), "Property not found")
   })
 })
 
