@@ -59,7 +59,8 @@ atlas_relabel <- function(atlas, mapping) {
     palette = palette,
     core = core,
     data = data,
-    provenance = atlas_slot(atlas, "provenance")
+    provenance = atlas_slot(atlas, "provenance"),
+    space = attr(atlas, "space", exact = TRUE)
   )
 }
 

@@ -589,7 +589,8 @@ rebuild_atlas_core <- function(atlas, core) {
     core = core,
     data = atlas_slot(atlas, "data"),
     palette = atlas_slot(atlas, "palette"),
-    provenance = atlas_slot(atlas, "provenance")
+    provenance = atlas_slot(atlas, "provenance"),
+    space = attr(atlas, "space", exact = TRUE)
   )
 }
 

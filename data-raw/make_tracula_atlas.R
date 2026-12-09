@@ -10,6 +10,13 @@
 # same trctrain directory and so already share a space; no registration step is
 # needed, unlike the volumetric tract atlases.
 #
+# That shared space is FSL/SPM MNI152, not MNI305: aparc+aseg.nii.gz is
+# 182 x 218 x 182 at 1 mm with an sform origin of (90, -126, -72), which is the
+# MNI152 1 mm template grid. anatomical_space = "mni152" declares it, and the
+# pipeline converts the finished centerlines to MNI305 so the atlas can be
+# drawn beside one built on fsaverage. Without it the space goes unrecorded
+# and ggseg3d::add_atlas() refuses to combine this atlas with any other.
+#
 # Source: FreeSurfer trctrain data, distributed with FreeSurfer in
 #   $FREESURFER_HOME/trctrain/
 #   (https://surfer.nmr.mgh.harvard.edu/fswiki/Tracula).
@@ -184,6 +191,7 @@ tracula_raw <- create_tract_from_tractography(
   input_aseg = aseg_file,
   input_lut = tract_lut,
   atlas_name = "tracula",
+  anatomical_space = "mni152",
   output_dir = "data-raw",
   slabs = tract_slabs,
   tube_opts = list(tube_radius = 3, tube_segments = 6, n_points = 100),

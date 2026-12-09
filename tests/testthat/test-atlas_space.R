@@ -87,3 +87,120 @@ describe("the space vocabulary is enforced", {
     )
   })
 })
+
+
+describe("a rebuilt atlas keeps the space it was built in", {
+  # Every verb rebuilds rather than edits, and a rebuild that forgets the
+  # space un-declares anatomy that never moved: the regions or views changed,
+  # the coordinates did not. ggseg3d::add_atlas() then refuses to combine an
+  # atlas that really is in a known space.
+  #
+  # Table-driven on purpose: a verb added later that reconstructs without
+  # carrying `space` fails here rather than in somebody's atlas build.
+  in_space <- function() {
+    ggseg_atlas(
+      atlas = "spaced",
+      type = "subcortical",
+      palette = atlas_palette(aseg()),
+      core = atlas_core(aseg()),
+      data = atlas_data(aseg()),
+      space = "mni305"
+    )
+  }
+
+  verbs <- list(
+    atlas_region_remove = function(x) {
+      # On a label, not a region: `match_on` defaults to "label", so a region
+      # name matches nothing and the verb returns its input untouched -- which
+      # let this row pass while testing nothing.
+      atlas_region_remove(x, atlas_labels(x)[1])
+    },
+    atlas_region_keep = function(x) {
+      atlas_region_keep(x, atlas_labels(x)[1])
+    },
+    atlas_region_rename = function(x) {
+      atlas_region_rename(
+        x,
+        atlas_regions(x)[1],
+        "renamed",
+        match_on = "region"
+      )
+    },
+    atlas_core_add = function(x) {
+      atlas_core_add(
+        x,
+        data.frame(label = atlas_labels(x), extra = 1),
+        by = "label"
+      )
+    },
+    atlas_relabel = function(x) {
+      atlas_relabel(x, stats::setNames("renamed_label", atlas_labels(x)[1]))
+    },
+    atlas_structure_reorder = function(x) {
+      atlas_structure_reorder(x, rev(atlas_labels(x)))
+    },
+    set_atlas_type = function(x) {
+      set_atlas_type(x, "subcortical")
+    },
+    migrate_atlas_display = function(x) {
+      core <- atlas_core(x)
+      core$display <- NULL
+      migrate_atlas_display(set_atlas_core(x, core))
+    }
+  )
+
+  for (nm in names(verbs)) {
+    local({
+      verb_name <- nm
+      verb <- verbs[[nm]]
+      it(paste(verb_name, "carries the space through"), {
+        before <- in_space()
+        out <- suppressMessages(suppressWarnings(verb(before)))
+
+        # A verb that silently no-ops would carry the space trivially.
+        # set_atlas_type to the same type is deliberately one, so it is
+        # exempt; every other row must actually change the atlas.
+        if (!verb_name %in% c("set_atlas_type", "migrate_atlas_display")) {
+          expect_false(identical(rlang::hash(out), rlang::hash(before)))
+        }
+        expect_identical(atlas_space(out), "mni305")
+      })
+    })
+  }
+
+  it("leaves an atlas with no space without one", {
+    plain <- suppressMessages(
+      atlas_region_remove(aseg(), atlas_labels(aseg())[1])
+    )
+    expect_null(atlas_space(plain))
+  })
+})
+
+
+describe("the surface a vertex atlas is drawn on", {
+  # One flatmap per structure, so the type names the surface rather than the
+  # atlas recording it. A new unfolded anatomy arrives as its own type.
+  it("follows from the atlas type", {
+    expect_identical(atlas_surface(dk()), "fsaverage5")
+    expect_identical(atlas_surface(suit()), "suit")
+  })
+
+  it("is absent for atlases that carry their own geometry", {
+    expect_null(atlas_surface(aseg()))
+    expect_null(atlas_surface(tracula()))
+  })
+
+  it("names only surfaces this package draws on", {
+    expect_true(all(
+      c(atlas_surface(dk()), atlas_surface(suit())) %in% atlas_surfaces()
+    ))
+  })
+
+  it("survives a rebuild, because it is derived rather than stored", {
+    out <- suppressMessages(atlas_region_remove(
+      suit(),
+      atlas_labels(suit())[1]
+    ))
+    expect_identical(atlas_surface(out), "suit")
+  })
+})

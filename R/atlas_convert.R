@@ -484,7 +484,8 @@ assemble_legacy_atlas <- function(setup, result, original_palette) {
     type = atlas_slot(setup, "type"),
     palette = palette,
     core = core,
-    data = data
+    data = data,
+    space = attr(setup, "space", exact = TRUE)
   )
 }
 

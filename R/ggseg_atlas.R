@@ -359,7 +359,8 @@ atlas_structure_defect <- function(x) {
         core = atlas_slot(x, "core"),
         data = atlas_slot(x, "data"),
         palette = atlas_slot(x, "palette"),
-        provenance = atlas_slot(x, "provenance")
+        provenance = atlas_slot(x, "provenance"),
+        space = attr(x, "space", exact = TRUE)
       )
       NULL
     })),
