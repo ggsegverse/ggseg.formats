@@ -10,14 +10,15 @@ atlas_spaces()
 A character vector of the accepted spaces.
 }
 \description{
-The closed vocabulary for \code{\link[=atlas_space]{atlas_space()}}. \code{"mni305"} is the space the
-creation pipelines put anatomical geometry in, so a freshly built atlas
-reports that; the other entries name a source space an atlas may still be
-in if it was built before the pipelines converted, or by hand.
+The closed vocabulary for \code{\link[=atlas_space]{atlas_space()}}. The pipelines put anatomical
+geometry in \code{"mni305"}, so a freshly built atlas reports that; \code{"mni152"}
+names a source space an atlas may still be in if it was built by hand.
 }
 \examples{
 atlas_spaces()
 }
 \seealso{
-\code{\link[=atlas_space]{atlas_space()}}, which reads the one an atlas records.
+\code{\link[=atlas_space]{atlas_space()}}, which reads the one an atlas records, and
+\code{\link[=atlas_surfaces]{atlas_surfaces()}}, a separate vocabulary for the surface a vertex-indexed
+atlas is drawn on.
 }

@@ -1,16 +1,17 @@
 #' Coordinate spaces an atlas's geometry can be in
 #'
-#' The closed vocabulary for [atlas_space()]. `"mni305"` is the space the
-#' creation pipelines put anatomical geometry in, so a freshly built atlas
-#' reports that; the other entries name a source space an atlas may still be
-#' in if it was built before the pipelines converted, or by hand.
+#' The closed vocabulary for [atlas_space()]. The pipelines put anatomical
+#' geometry in `"mni305"`, so a freshly built atlas reports that; `"mni152"`
+#' names a source space an atlas may still be in if it was built by hand.
 #' @return A character vector of the accepted spaces.
-#' @seealso [atlas_space()], which reads the one an atlas records.
+#' @seealso [atlas_space()], which reads the one an atlas records, and
+#'   [atlas_surfaces()], a separate vocabulary for the surface a vertex-indexed
+#'   atlas is drawn on.
 #' @export
 #' @examples
 #' atlas_spaces()
 atlas_spaces <- function() {
-  c("mni305", "mni152", "suit")
+  c("mni305", "mni152")
 }
 
 
@@ -22,19 +23,14 @@ atlas_spaces <- function() {
 #' recorded -- not a licence to assume it matches.
 #'
 #' @details
-#' This describes coordinate payloads only: the meshes of a subcortical atlas,
-#' the deep-nuclei meshes a volume-built cerebellar atlas carries, and the
-#' centerlines of a tract atlas.
+#' Coordinate payloads only, which means subcortical meshes and tract
+#' centerlines. Cortical and cerebellar atlases store vertex *indices* into a
+#' shared surface, so they report [atlas_surface()] instead and leave this
+#' `NULL`; the frame their mesh sits in is recorded on the mesh, by
+#' [get_mesh_space()].
 #'
-#' It says nothing about a cortical or flatmap atlas, which stores vertex
-#' *indices* into a shared surface rather than coordinates. Those atlases
-#' leave it `NULL`, and a flatmap has no anatomical position to record in the
-#' first place: its surface is unfolded, so it shares no frame with an
-#' anatomical mesh and cannot be brought into one.
-#'
-#' 2D geometry is likewise out of scope. Those coordinates are display units
-#' arranged for layout; see `?ggseg.formats` for where each kind of geometry
-#' sits.
+#' 2D geometry is out of scope — those coordinates are display units arranged
+#' for layout. See `?ggseg.formats` for where each kind of geometry sits.
 #'
 #' @param atlas A `ggseg_atlas`.
 #' @return One of [atlas_spaces()], or `NULL` when the space is not recorded.

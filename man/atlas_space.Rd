@@ -19,22 +19,17 @@ is not known, which is the honest answer for an atlas built before this was
 recorded -- not a licence to assume it matches.
 }
 \details{
-This describes coordinate payloads only: the meshes of a subcortical atlas,
-the deep-nuclei meshes a volume-built cerebellar atlas carries, and the
-centerlines of a tract atlas.
+Coordinate payloads only, which means subcortical meshes and tract
+centerlines. Cortical and cerebellar atlases store vertex \emph{indices} into a
+shared surface, so they report \code{\link[=atlas_surface]{atlas_surface()}} instead and leave this
+\code{NULL}; the frame their mesh sits in is recorded on the mesh, by
+\code{\link[=get_mesh_space]{get_mesh_space()}}.
 
-It says nothing about a cortical or flatmap atlas, which stores vertex
-\emph{indices} into a shared surface rather than coordinates. Those atlases
-leave it \code{NULL}, and a flatmap has no anatomical position to record in the
-first place: its surface is unfolded, so it shares no frame with an
-anatomical mesh and cannot be brought into one.
-
-2D geometry is likewise out of scope. Those coordinates are display units
-arranged for layout; see \code{?ggseg.formats} for where each kind of geometry
-sits.
+2D geometry is out of scope — those coordinates are display units arranged
+for layout. See \code{?ggseg.formats} for where each kind of geometry sits.
 }
 \examples{
-# Not recorded for the bundled atlases built before the field existed.
+# NULL for a cortical atlas: it holds vertex indices, not coordinates.
 atlas_space(dk())
 }
 \seealso{
