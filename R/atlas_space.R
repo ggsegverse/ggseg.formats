@@ -42,7 +42,7 @@ atlas_spaces <- function() {
 #' @seealso [atlas_spaces()] for the vocabulary.
 #' @export
 #' @examples
-#' # Not recorded for the bundled atlases built before the field existed.
+#' # NULL for a cortical atlas: it holds vertex indices, not coordinates.
 #' atlas_space(dk())
 atlas_space <- function(atlas) {
   atlas <- as_ggseg_atlas(atlas)

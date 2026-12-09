@@ -1,3 +1,24 @@
+# ggseg.formats 0.0.4.9051
+
+- The three bundled atlases were rebuilt against the published ggseg.extra
+  pipeline, so they no longer carry geometry from the hand-run scripts that
+  predate it. Every region, label, palette entry and view name is unchanged;
+  only the outlines moved. `dk()` draws `lh_cuneus` in the superior view and
+  `tracula()` draws the acoustic radiations in the coronal view, neither of
+  which the previous build reached. Outlines are denser throughout, from
+  `keep = 0.25`; the previous `keep = 0.2` was passed to `atlas_smooth()`,
+  which has not accepted it since the argument moved to `atlas_polish()`, so
+  that step had been failing rather than simplifying.
+- `make_aseg_atlas.R` prunes the cerebellum from the coronal view again. It
+  asked for the view by the name `coronal`, but the pipeline numbers its
+  slabs, so the prune matched nothing and the rebuilt atlas drew cerebellar
+  cortex across the panel the other structures share. The view is now matched
+  by prefix and the match asserted.
+- `tracula()` records its space as `mni305`. Its centerlines move about
+  15.5 mm in y and 10.5 mm in z into the surface frame, so a saved 3D figure
+  combining it with a cortical atlas will shift; the combination was already
+  permitted, and is now correctly aligned.
+
 # ggseg.formats 0.0.4.9050
 
 - An atlas keeps the space it was built in when a verb rebuilds it.

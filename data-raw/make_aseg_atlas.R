@@ -89,12 +89,28 @@ aseg_raw_simple <- Reduce(
   },
   drop_patterns,
   init = aseg_raw
-) |>
-  atlas_prune_region(
-    pattern = "cerebellum",
-    match_on = "label",
-    views = "coronal"
-  )
+)
+
+# The cerebellum fills the coronal slabs and crowds out the structures those
+# panels exist to show, so it is pruned from them. The view is matched by
+# prefix and the match is asserted, because the pipeline numbers its slabs
+# (`coronal_1`, `coronal_2`, ...) and the bare name `coronal` it was asked for
+# here matched nothing -- `atlas_prune_region()` warned and pruned nothing,
+# which is the silent no-op the next comment warns about.
+coronal_views <- grep("^coronal", atlas_views(aseg_raw_simple), value = TRUE)
+if (!length(coronal_views)) {
+  cli::cli_abort(c(
+    "No coronal view to prune the cerebellum from.",
+    i = "Views present: {.val {atlas_views(aseg_raw_simple)}}.",
+    i = "The pipeline's view naming changed; update this prefix."
+  ))
+}
+aseg_raw_simple <- atlas_prune_region(
+  aseg_raw_simple,
+  pattern = "cerebellum",
+  match_on = "label",
+  views = coronal_views
+)
 
 # Tiling the label bounding box puts slabs where the structures are not: the
 # most superior axial and the most anterior coronal come back carrying a
