@@ -360,36 +360,36 @@ is its sf-free counterpart and returns the same geometry in the
 
 sf_data <- atlas_sf(dk())
 sf_data
-#> ── <ggseg_sf> data: 185 × 8 ────────────────────────────────────────────────────
+#> ── <ggseg_sf> data: 186 × 8 ────────────────────────────────────────────────────
 #> Views: inferior, lateral, medial, superior
-#> Simple feature collection with 185 features and 7 fields
+#> Simple feature collection with 186 features and 7 fields
 #> Geometry type: MULTIPOLYGON
 #> Dimension:     XY
-#> Bounding box:  xmin: 0.899055 ymin: 0.0853615 xmax: 1938.834 ymax: 146.1192
+#> Bounding box:  xmin: 0.1983624 ymin: 0.2967482 xmax: 1938.991 ymax: 145.8975
 #> CRS:           NA
 #> First 10 features:
 #>             label     view hemi     region    display    lobe
-#> 180    lh_unknown inferior <NA>       <NA>       <NA>    <NA>
-#> 181    lh_unknown  lateral <NA>       <NA>       <NA>    <NA>
-#> 182    lh_unknown   medial <NA>       <NA>       <NA>    <NA>
-#> 183    rh_unknown inferior <NA>       <NA>       <NA>    <NA>
-#> 184    rh_unknown  lateral <NA>       <NA>       <NA>    <NA>
-#> 185    rh_unknown   medial <NA>       <NA>       <NA>    <NA>
+#> 181    lh_unknown inferior <NA>       <NA>       <NA>    <NA>
+#> 182    lh_unknown  lateral <NA>       <NA>       <NA>    <NA>
+#> 183    lh_unknown   medial <NA>       <NA>       <NA>    <NA>
+#> 184    rh_unknown inferior <NA>       <NA>       <NA>    <NA>
+#> 185    rh_unknown  lateral <NA>       <NA>       <NA>    <NA>
+#> 186    rh_unknown   medial <NA>       <NA>       <NA>    <NA>
 #> 1   lh_precentral inferior left precentral precentral frontal
 #> 2   lh_precentral  lateral left precentral precentral frontal
 #> 3   lh_precentral   medial left precentral precentral frontal
 #> 4   lh_precentral superior left precentral precentral frontal
 #>                           geometry  colour
-#> 180 MULTIPOLYGON (((59.87309 38...    <NA>
-#> 181 MULTIPOLYGON (((309.1881 20...    <NA>
-#> 182 MULTIPOLYGON (((561.9354 46...    <NA>
-#> 183 MULTIPOLYGON (((1056.938 47...    <NA>
-#> 184 MULTIPOLYGON (((1376.635 14...    <NA>
-#> 185 MULTIPOLYGON (((1539.551 20...    <NA>
-#> 1   MULTIPOLYGON (((66.45332 10... #3C14DC
-#> 2   MULTIPOLYGON (((310.8458 85... #3C14DC
-#> 3   MULTIPOLYGON (((578.4216 14... #3C14DC
-#> 4   MULTIPOLYGON (((804.4479 56... #3C14DC
+#> 181 MULTIPOLYGON (((60.04165 58...    <NA>
+#> 182 MULTIPOLYGON (((306.684 22....    <NA>
+#> 183 MULTIPOLYGON (((561.4976 69...    <NA>
+#> 184 MULTIPOLYGON (((1130.029 65...    <NA>
+#> 185 MULTIPOLYGON (((1376.877 14...    <NA>
+#> 186 MULTIPOLYGON (((1539.089 20...    <NA>
+#> 1   MULTIPOLYGON (((88.76161 11... #3C14DC
+#> 2   MULTIPOLYGON (((325.3362 12... #3C14DC
+#> 3   MULTIPOLYGON (((578.8369 14... #3C14DC
+#> 4   MULTIPOLYGON (((871.3183 12... #3C14DC
 ```
 
 [`atlas_vertices()`](https://ggsegverse.github.io/ggseg.formats/reference/atlas_vertices.md)

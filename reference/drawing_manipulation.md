@@ -244,7 +244,7 @@ Other atlas manipulations:
 
 ``` r
 dk() |> atlas_prune_small(min_area = 10)
-#> ℹ Removed 10 geometries below area 10
+#> ℹ Removed 14 geometries below area 10
 #> 
 #> ── dk ggseg atlas ──────────────────────────────────────────────────────────────
 #> Type: cortical
