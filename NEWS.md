@@ -1,3 +1,8 @@
+# ggseg.formats 0.0.4.9055
+
+- New `vignette("reading-freesurfer")` documents what the three FreeSurfer
+  readers expect and return. The ggseg vignette keeps the plotting guide and
+  points here.
 # ggseg.formats 0.0.4.9057
 
 - `read_atlas_files()` resolves the hemisphere per file rather than per match
