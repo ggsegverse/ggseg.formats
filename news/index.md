@@ -1,5 +1,17 @@
 # Changelog
 
+## ggseg.formats 0.0.4.9054
+
+- [`suit()`](https://ggsegverse.github.io/ggseg.formats/reference/suit.md)
+  is built here from its source volume instead of being imported from
+  ggsegSUIT, which was deprecated into this package and archived,
+  leaving the one bundled atlas nobody could rebuild. Its regions,
+  labels, palette and views are unchanged, and its deep nuclei occupy
+  the same space to within 0.03 mm; the flatmap outlines are rebuilt and
+  polished, which removes the voxel staircase the archived build had
+  simplified away by other means. suit also stops being the only atlas
+  carrying an S7 class frozen before `space` existed.
+
 ## ggseg.formats 0.0.4.9053
 
 - [`aseg()`](https://ggsegverse.github.io/ggseg.formats/reference/aseg.md)
