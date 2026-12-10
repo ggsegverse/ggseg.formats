@@ -104,7 +104,7 @@ convert_atlas.brain_atlas <- function(x) {
   lifecycle::deprecate_warn(
     "0.1.0",
     I("Converting legacy `brain_atlas` objects"),
-    I("`ggseg_atlas()` (use `convert_atlas()`)"),
+    I("`as_ggseg_atlas()`"),
     always = TRUE
   )
 
@@ -143,7 +143,7 @@ convert_atlas.ggseg3d_atlas <- function(x) {
   lifecycle::deprecate_warn(
     "0.1.0",
     I("Converting legacy `ggseg3d_atlas` objects"),
-    I("`ggseg_atlas()` (use `convert_atlas()`)"),
+    I("`as_ggseg_atlas()`"),
     always = TRUE
   )
   convert_legacy_brain_atlas(atlas_3d = x)
@@ -179,7 +179,7 @@ as_brain_atlas <- function(x) {
   lifecycle::deprecate_warn(
     "0.1.0",
     "as_brain_atlas()",
-    "convert_atlas()"
+    "as_ggseg_atlas()"
   )
   convert_atlas(x)
 }

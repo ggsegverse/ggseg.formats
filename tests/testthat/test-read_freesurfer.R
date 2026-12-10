@@ -309,3 +309,35 @@ describe("read_freesurfer_table() header handling", {
     )
   })
 })
+
+
+describe("read_atlas_files() and a mixed match set", {
+  # The hemisphere was resolved for the whole match set rather than per file,
+  # so one aseg.stats alongside the lh./rh. files meant none of them got a
+  # prefix and every cortical region appeared twice, indistinguishably.
+  it("prefixes the lateral files even when the set is mixed", {
+    mixed <- read_atlas_files(test_path("data"), atlas = "stats")
+
+    expect_gt(sum(grepl("^lh_", mixed$label)), 0L)
+    expect_gt(sum(grepl("^rh_", mixed$label)), 0L)
+    expect_identical(
+      sum(duplicated(mixed[c("subject", "label")])),
+      0L
+    )
+  })
+
+  it("leaves a file with no hemisphere unprefixed", {
+    mixed <- read_atlas_files(test_path("data"), atlas = "stats")
+    expect_gt(sum(!grepl("^[lr]h_", mixed$label)), 0L)
+  })
+
+  it("is unchanged when every file is lateral", {
+    lateral <- read_atlas_files(test_path("data"), atlas = "aparc")
+
+    expect_true(all(grepl("^[lr]h_", lateral$label)))
+    expect_identical(
+      sum(duplicated(lateral[c("subject", "label")])),
+      0L
+    )
+  })
+})
