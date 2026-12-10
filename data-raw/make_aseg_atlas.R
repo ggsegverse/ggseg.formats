@@ -71,10 +71,14 @@ drop_patterns <- c(
 
 # Create atlas using ggseg.extra with projection-based views: three coronal,
 # three axial and one sagittal slab over the subcortical range.
+#
+# The input is fsaverage5's own aseg, so the meshes are already in MNI305 and
+# declaring it records the space without moving a coordinate.
 aseg_raw <- create_subcortical_from_volume(
   input_volume = aseg_volume,
   input_lut = aseg_lut,
   atlas_name = "aseg",
+  anatomical_space = "mni305",
   output_dir = "data-raw/",
   skip_existing = FALSE,
   cleanup = FALSE

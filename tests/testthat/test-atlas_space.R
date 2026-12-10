@@ -34,6 +34,12 @@ describe("atlas_space()", {
     expect_null(atlas_space(atlas))
   })
 
+  it("reports mni305 for the bundled subcortical atlas", {
+    # aseg is built from fsaverage5's own aseg, so its meshes are already
+    # MNI305 and the declaration records that without moving them.
+    expect_identical(atlas_space(aseg()), "mni305")
+  })
+
   it("reports the space the bundled tract atlas was built in", {
     # tracula is the only bundled atlas that records one, and the value is
     # what makes it combinable in 3D. `make_tracula_atlas.R` declares the
@@ -189,8 +195,17 @@ describe("a rebuilt atlas keeps the space it was built in", {
   }
 
   it("leaves an atlas with no space without one", {
+    # Constructed rather than taken from the bundled set: every subcortical
+    # atlas built here now declares one, and a cortical atlas is NULL for a
+    # different reason, so a verb could special-case it and still pass.
+    unrecorded <- ggseg_atlas(
+      atlas = "test",
+      type = "subcortical",
+      core = atlas_core(aseg()),
+      data = atlas_data(aseg())
+    )
     plain <- suppressMessages(
-      atlas_region_remove(aseg(), atlas_labels(aseg())[1])
+      atlas_region_remove(unrecorded, atlas_labels(unrecorded)[1])
     )
     expect_null(atlas_space(plain))
   })
