@@ -9,7 +9,7 @@
 
     <a class="navbar-brand me-2" href="../index.html">ggseg.formats</a>
 
-    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">0.0.4.9051</small>
+    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">0.0.4.9052</small>
 
 
     <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbar" aria-controls="navbar" aria-expanded="false" aria-label="Toggle navigation">
@@ -44,6 +44,11 @@
       <small>Source: <a href="https://github.com/ggsegverse/ggseg.formats/blob/main/NEWS.md" class="external-link"><code>NEWS.md</code></a></small>
     </div>
 
+    <div class="section level2">
+<h2 class="pkg-version" data-toc-text="0.0.4.9052" id="ggsegformats-0049052">ggseg.formats 0.0.4.9052<a class="anchor" aria-label="anchor" href="#ggsegformats-0049052"></a></h2>
+<ul><li>
+<code><a href="../reference/atlas_spaces.html">atlas_spaces()</a></code> no longer offers <code>"suit"</code>. It was never set or read as a space: a cerebellar atlas stores vertex indices into the SUIT flatmap, so it reports <code><a href="../reference/atlas_surface.html">atlas_surface()</a></code> instead, and the frame its mesh sits in is recorded on the mesh by <code><a href="../reference/set_mesh_space.html">get_mesh_space()</a></code>. The token appeared in both vocabularies at once, which is what kept the rule ambiguous.</li>
+</ul></div>
     <div class="section level2">
 <h2 class="pkg-version" data-toc-text="0.0.4.9051" id="ggsegformats-0049051">ggseg.formats 0.0.4.9051<a class="anchor" aria-label="anchor" href="#ggsegformats-0049051"></a></h2>
 <ul><li>The three bundled atlases were rebuilt against the published ggseg.extra pipeline, so they no longer carry geometry from the hand-run scripts that predate it. Every region, label, palette entry and view name is unchanged; only the outlines moved. <code><a href="../reference/dk.html">dk()</a></code> draws <code>lh_cuneus</code> in the superior view and <code><a href="../reference/tracula.html">tracula()</a></code> draws the acoustic radiations in the coronal view, neither of which the previous build reached. Outlines are denser throughout, from <code>keep = 0.25</code>; the previous <code>keep = 0.2</code> was passed to <code>atlas_smooth()</code>, which has not accepted it since the argument moved to <code>atlas_polish()</code>, so that step had been failing rather than simplifying.</li>

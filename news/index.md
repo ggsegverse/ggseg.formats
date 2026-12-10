@@ -1,5 +1,17 @@
 # Changelog
 
+## ggseg.formats 0.0.4.9052
+
+- [`atlas_spaces()`](https://ggsegverse.github.io/ggseg.formats/reference/atlas_spaces.md)
+  no longer offers `"suit"`. It was never set or read as a space: a
+  cerebellar atlas stores vertex indices into the SUIT flatmap, so it
+  reports
+  [`atlas_surface()`](https://ggsegverse.github.io/ggseg.formats/reference/atlas_surface.md)
+  instead, and the frame its mesh sits in is recorded on the mesh by
+  [`get_mesh_space()`](https://ggsegverse.github.io/ggseg.formats/reference/set_mesh_space.md).
+  The token appeared in both vocabularies at once, which is what kept
+  the rule ambiguous.
+
 ## ggseg.formats 0.0.4.9051
 
 - The three bundled atlases were rebuilt against the published

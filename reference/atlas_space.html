@@ -15,7 +15,7 @@ recorded – not a licence to assume it matches."><meta property="og:image" cont
 
     <a class="navbar-brand me-2" href="../index.html">ggseg.formats</a>
 
-    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">0.0.4.9051</small>
+    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">0.0.4.9052</small>
 
 
     <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbar" aria-controls="navbar" aria-expanded="false" aria-label="Toggle navigation">
@@ -77,17 +77,13 @@ recorded – not a licence to assume it matches.</p>
     </div>
     <div class="section level2">
     <h2 id="details">Details<a class="anchor" aria-label="anchor" href="#details"></a></h2>
-    <p>This describes coordinate payloads only: the meshes of a subcortical atlas,
-the deep-nuclei meshes a volume-built cerebellar atlas carries, and the
-centerlines of a tract atlas.</p>
-<p>It says nothing about a cortical or flatmap atlas, which stores vertex
-<em>indices</em> into a shared surface rather than coordinates. Those atlases
-leave it <code>NULL</code>, and a flatmap has no anatomical position to record in the
-first place: its surface is unfolded, so it shares no frame with an
-anatomical mesh and cannot be brought into one.</p>
-<p>2D geometry is likewise out of scope. Those coordinates are display units
-arranged for layout; see <code><a href="ggseg.formats-package.html">?ggseg.formats</a></code> for where each kind of geometry
-sits.</p>
+    <p>Coordinate payloads only, which means subcortical meshes and tract
+centerlines. Cortical and cerebellar atlases store vertex <em>indices</em> into a
+shared surface, so they report <code><a href="atlas_surface.html">atlas_surface()</a></code> instead and leave this
+<code>NULL</code>; the frame their mesh sits in is recorded on the mesh, by
+<code><a href="set_mesh_space.html">get_mesh_space()</a></code>.</p>
+<p>2D geometry is out of scope — those coordinates are display units arranged
+for layout. See <code><a href="ggseg.formats-package.html">?ggseg.formats</a></code> for where each kind of geometry sits.</p>
     </div>
     <div class="section level2">
     <h2 id="see-also">See also<a class="anchor" aria-label="anchor" href="#see-also"></a></h2>
@@ -124,7 +120,7 @@ sits.</p>
 
     <div class="section level2">
     <h2 id="ref-examples">Examples<a class="anchor" aria-label="anchor" href="#ref-examples"></a></h2>
-    <div class="sourceCode"><pre class="sourceCode r"><code><span class="r-in"><span><span class="co"># Not recorded for the bundled atlases built before the field existed.</span></span></span>
+    <div class="sourceCode"><pre class="sourceCode r"><code><span class="r-in"><span><span class="co"># NULL for a cortical atlas: it holds vertex indices, not coordinates.</span></span></span>
 <span class="r-in"><span><span class="fu">atlas_space</span><span class="op">(</span><span class="fu"><a href="dk.html">dk</a></span><span class="op">(</span><span class="op">)</span><span class="op">)</span></span></span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> NULL</span>
 </code></pre></div>

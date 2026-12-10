@@ -25,18 +25,16 @@ or `NULL` when the space is not recorded.
 
 ## Details
 
-This describes coordinate payloads only: the meshes of a subcortical
-atlas, the deep-nuclei meshes a volume-built cerebellar atlas carries,
-and the centerlines of a tract atlas.
+Coordinate payloads only, which means subcortical meshes and tract
+centerlines. Cortical and cerebellar atlases store vertex *indices* into
+a shared surface, so they report
+[`atlas_surface()`](https://ggsegverse.github.io/ggseg.formats/reference/atlas_surface.md)
+instead and leave this `NULL`; the frame their mesh sits in is recorded
+on the mesh, by
+[`get_mesh_space()`](https://ggsegverse.github.io/ggseg.formats/reference/set_mesh_space.md).
 
-It says nothing about a cortical or flatmap atlas, which stores vertex
-*indices* into a shared surface rather than coordinates. Those atlases
-leave it `NULL`, and a flatmap has no anatomical position to record in
-the first place: its surface is unfolded, so it shares no frame with an
-anatomical mesh and cannot be brought into one.
-
-2D geometry is likewise out of scope. Those coordinates are display
-units arranged for layout; see
+2D geometry is out of scope — those coordinates are display units
+arranged for layout. See
 [`?ggseg.formats`](https://ggsegverse.github.io/ggseg.formats/reference/ggseg.formats-package.md)
 for where each kind of geometry sits.
 
@@ -77,7 +75,7 @@ Other atlas accessors:
 ## Examples
 
 ``` r
-# Not recorded for the bundled atlases built before the field existed.
+# NULL for a cortical atlas: it holds vertex indices, not coordinates.
 atlas_space(dk())
 #> NULL
 ```

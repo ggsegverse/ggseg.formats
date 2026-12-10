@@ -9,7 +9,7 @@
 
     <a class="navbar-brand me-2" href="index.html">ggseg.formats</a>
 
-    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">0.0.4.9051</small>
+    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">0.0.4.9052</small>
 
 
     <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbar" aria-controls="navbar" aria-expanded="false" aria-label="Toggle navigation">
@@ -77,6 +77,35 @@
 <li>Performance opinions without a measured cost on a realistic atlas. Atlas objects are tens of thousands of rows, so a measured claim is welcome and an unmeasured one is not</li>
 <li>Pre-existing issues outside the diff, unless the diff makes them materially worse — tag those <code>Pre-existing</code> and keep them to one line each</li>
 </ul></div>
+<div class="section level2">
+<h2 id="coordinate-vocabularies--three-questions-not-one">Coordinate vocabularies — three questions, not one<a class="anchor" aria-label="anchor" href="#coordinate-vocabularies--three-questions-not-one"></a></h2>
+<p>Reopened eleven times across four packages in five weeks, so the rule is written here rather than only in roxygen:</p>
+<p><strong>Vertex-indexed payloads have a SURFACE. Payloads carrying their own coordinates have a SPACE. The meshes themselves have a MESH SPACE.</strong></p>
+<table class="table"><colgroup><col width="33%"><col width="33%"><col width="33%"></colgroup><thead><tr><th>Question</th>
+<th>Accessor</th>
+<th>Vocabulary</th>
+</tr></thead><tbody><tr><td>Which surface do these vertex indices point into?</td>
+<td><code><a href="reference/atlas_surface.html">atlas_surface()</a></code></td>
+<td>
+<code><a href="reference/atlas_surfaces.html">atlas_surfaces()</a></code> — closed</td>
+</tr><tr><td>What frame are the atlas’s own coordinates in?</td>
+<td><code><a href="reference/atlas_space.html">atlas_space()</a></code></td>
+<td>
+<code><a href="reference/atlas_spaces.html">atlas_spaces()</a></code> — closed</td>
+</tr><tr><td>What frame is a mesh in, is it anatomical, how does it reach MNI305?</td>
+<td><code><a href="reference/set_mesh_space.html">get_mesh_space()</a></code></td>
+<td>
+<code>vertex_space</code>, open string</td>
+</tr></tbody></table><p>cortical → surface <code>fsaverage5</code>, space <code>NULL</code>. cerebellar → surface <code>suit</code>, space <code>NULL</code>. subcortical and tract → space <code>mni305</code>, no surface.</p>
+<p><strong>ggseg.extra records</strong> the space, <strong>ggseg3d enforces it at render</strong>, and <strong>every verb here preserves</strong> it. A verb that drops the property is an Important finding: <code>rebuild_atlas()</code> and 15 other sites did exactly that once already.</p>
+<p>Report these as <strong>Important</strong>:</p>
+<ul><li>A verb that returns an atlas having lost <code>space</code>
+</li>
+<li>A new value in <code><a href="reference/atlas_spaces.html">atlas_spaces()</a></code> or <code><a href="reference/atlas_surfaces.html">atlas_surfaces()</a></code> that the other vocabulary also holds. One token meaning two things is what made this ambiguous; <code>"suit"</code> was in both until 0.0.4.9052</li>
+<li>Surface or space compatibility enforced in the <strong>validator</strong>. It must be buildable and fail at render: a validator check refused ggsegAAL’s Colin27 atlases at construction and was reverted. Build warns, 3D render errors</li>
+<li>A space recorded for a cortical or cerebellar atlas. Those store indices, not coordinates</li>
+</ul><p>Note <code>atlas_cortical.R</code> in ggseg.extra has a <code>space = "fsaverage"</code> argument that means the SURFACE. Different concept, colliding name.</p>
+</div>
 <div class="section level2">
 <h2 id="evidence-standard">Evidence standard<a class="anchor" aria-label="anchor" href="#evidence-standard"></a></h2>
 <p>Every finding cites <code>file:line</code> and a concrete failure scenario: a named atlas or specific input → the wrong output. A claim you cannot anchor to a line is not a finding.</p>

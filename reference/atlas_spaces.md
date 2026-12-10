@@ -2,10 +2,9 @@
 
 The closed vocabulary for
 [`atlas_space()`](https://ggsegverse.github.io/ggseg.formats/reference/atlas_space.md).
-`"mni305"` is the space the creation pipelines put anatomical geometry
-in, so a freshly built atlas reports that; the other entries name a
-source space an atlas may still be in if it was built before the
-pipelines converted, or by hand.
+The pipelines put anatomical geometry in `"mni305"`, so a freshly built
+atlas reports that; `"mni152"` names a source space an atlas may still
+be in if it was built by hand.
 
 ## Usage
 
@@ -20,11 +19,14 @@ A character vector of the accepted spaces.
 ## See also
 
 [`atlas_space()`](https://ggsegverse.github.io/ggseg.formats/reference/atlas_space.md),
-which reads the one an atlas records.
+which reads the one an atlas records, and
+[`atlas_surfaces()`](https://ggsegverse.github.io/ggseg.formats/reference/atlas_surfaces.md),
+a separate vocabulary for the surface a vertex-indexed atlas is drawn
+on.
 
 ## Examples
 
 ``` r
 atlas_spaces()
-#> [1] "mni305" "mni152" "suit"  
+#> [1] "mni305" "mni152"
 ```
