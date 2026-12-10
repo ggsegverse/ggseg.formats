@@ -9,7 +9,7 @@
 
     <a class="navbar-brand me-2" href="../index.html">ggseg.formats</a>
 
-    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">0.0.4.9052</small>
+    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">0.0.4.9053</small>
 
 
     <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbar" aria-controls="navbar" aria-expanded="false" aria-label="Toggle navigation">
@@ -44,6 +44,11 @@
       <small>Source: <a href="https://github.com/ggsegverse/ggseg.formats/blob/main/NEWS.md" class="external-link"><code>NEWS.md</code></a></small>
     </div>
 
+    <div class="section level2">
+<h2 class="pkg-version" data-toc-text="0.0.4.9053" id="ggsegformats-0049053">ggseg.formats 0.0.4.9053<a class="anchor" aria-label="anchor" href="#ggsegformats-0049053"></a></h2>
+<ul><li>
+<code><a href="../reference/aseg.html">aseg()</a></code> reports its space as <code>mni305</code>. It is built from fsaverage5’s own aseg, so the meshes were always in that space and the declaration records it without moving a coordinate: the rebuilt atlas’s meshes, 2D geometry, core, palette and views are byte-identical to the previous build. It can now be combined with <code><a href="../reference/tracula.html">tracula()</a></code> in 3D, which <code>ggseg3d::add_atlas()</code> previously refused for want of a recorded space. Needs ggseg.extra &gt;= 1.9.9.9173.</li>
+</ul></div>
     <div class="section level2">
 <h2 class="pkg-version" data-toc-text="0.0.4.9052" id="ggsegformats-0049052">ggseg.formats 0.0.4.9052<a class="anchor" aria-label="anchor" href="#ggsegformats-0049052"></a></h2>
 <ul><li>

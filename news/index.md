@@ -1,5 +1,17 @@
 # Changelog
 
+## ggseg.formats 0.0.4.9053
+
+- [`aseg()`](https://ggsegverse.github.io/ggseg.formats/reference/aseg.md)
+  reports its space as `mni305`. It is built from fsaverage5’s own aseg,
+  so the meshes were always in that space and the declaration records it
+  without moving a coordinate: the rebuilt atlas’s meshes, 2D geometry,
+  core, palette and views are byte-identical to the previous build. It
+  can now be combined with
+  [`tracula()`](https://ggsegverse.github.io/ggseg.formats/reference/tracula.md)
+  in 3D, which `ggseg3d::add_atlas()` previously refused for want of a
+  recorded space. Needs ggseg.extra \>= 1.9.9.9173.
+
 ## ggseg.formats 0.0.4.9052
 
 - [`atlas_spaces()`](https://ggsegverse.github.io/ggseg.formats/reference/atlas_spaces.md)
