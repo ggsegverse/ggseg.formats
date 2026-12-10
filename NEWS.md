@@ -1,3 +1,10 @@
+# ggseg.formats 0.0.4.9057
+
+- `read_atlas_files()` resolves the hemisphere per file rather than per match
+  set. One `aseg.stats` alongside the `lh.`/`rh.` files sent every file down
+  the unprefixed branch, so each cortical region came back twice under one
+  name: on the bundled fixtures that is 34 duplicated `subject`/`label` pairs,
+  which a join against an atlas would silently average across hemispheres.
 # ggseg.formats 0.0.4.9056
 
 - Deprecation warnings name `as_ggseg_atlas()` rather than `convert_atlas()`.
