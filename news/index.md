@@ -2,6 +2,38 @@
 
 ## ggseg.formats 0.0.4.9055
 
+- `atlas_region_remove(match_on = "region")` no longer deletes geometry
+  its pattern never matched. It resolved core and palette through the
+  column asked for, then dropped geometry by matching the raw pattern
+  against labels, so
+  `atlas_region_remove(dk(), "^lh_", match_on = "region")` left all 70
+  core rows and removed 36 of 72 geometries, leaving 35 regions undrawn
+  on an atlas that still validated.
+
+- [`atlas_prune_small()`](https://ggsegverse.github.io/ggseg.formats/reference/drawing_manipulation.md)
+  honours `labels` and `exclude` at the default `scope = "region"`. Both
+  were resolved and then forwarded only under `scope = "piece"`, so
+  scoping a prune to one hemisphere pruned the other anyway. The scoping
+  rule now has one definition shared by every scope.
+
+- [`convert_legacy_brain_atlas()`](https://ggsegverse.github.io/ggseg.formats/reference/convert_legacy_brain_atlas.md)
+  keeps a tract atlas’s centerlines, and keeps `space` and `provenance`.
+  It collected only vertices and meshes, so a converted tract atlas
+  validated with every label intact and drew nothing in 3D.
+
+- `validate_tract_metadata()`’s second sentence reaches the user. It was
+  passed positionally to
+  [`cli::cli_warn()`](https://cli.r-lib.org/reference/cli_abort.html),
+  which forwards to
+  [`rlang::warn()`](https://rlang.r-lib.org/reference/abort.html) where
+  that position is the condition class.
+
+- [`atlas_region_semantics()`](https://ggsegverse.github.io/ggseg.formats/reference/atlas_region_semantics.md)
+  no longer answers `"shared"` for a per-hemisphere atlas that has one
+  region with no side. `hemi == side` is `NA` for such a row, so both
+  sides matched it and [`intersect()`](https://rdrr.io/r/base/sets.html)
+  found it in common.
+
 - New
   [`vignette("reading-freesurfer")`](https://ggsegverse.github.io/ggseg.formats/articles/reading-freesurfer.md)
   documents what the three FreeSurfer readers expect and return. The
