@@ -1,6 +1,12 @@
 describe("atlas_spaces()", {
   it("is a closed vocabulary", {
-    expect_identical(atlas_spaces(), c("mni305", "mni152", "suit"))
+    expect_identical(atlas_spaces(), c("mni305", "mni152"))
+  })
+
+  it("does not overlap atlas_surfaces(), which is a different question", {
+    # "suit" was in both until 2026-12-09. One token meaning two things is
+    # what made the space rule keep being reopened; see atlas_surface().
+    expect_length(intersect(atlas_spaces(), atlas_surfaces()), 0L)
   })
 })
 

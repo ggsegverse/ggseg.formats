@@ -54,6 +54,41 @@ Do not report:
 - Pre-existing issues outside the diff, unless the diff makes them materially worse — tag those
   `Pre-existing` and keep them to one line each
 
+## Coordinate vocabularies — three questions, not one
+
+Reopened eleven times across four packages in five weeks, so the rule is written here
+rather than only in roxygen:
+
+**Vertex-indexed payloads have a SURFACE. Payloads carrying their own coordinates have a
+SPACE. The meshes themselves have a MESH SPACE.**
+
+| Question | Accessor | Vocabulary |
+| --- | --- | --- |
+| Which surface do these vertex indices point into? | `atlas_surface()` | `atlas_surfaces()` — closed |
+| What frame are the atlas's own coordinates in? | `atlas_space()` | `atlas_spaces()` — closed |
+| What frame is a mesh in, is it anatomical, how does it reach MNI305? | `get_mesh_space()` | `vertex_space`, open string |
+
+cortical → surface `fsaverage5`, space `NULL`. cerebellar → surface `suit`, space `NULL`.
+subcortical and tract → space `mni305`, no surface.
+
+**ggseg.extra records** the space, **ggseg3d enforces it at render**, and **every verb here
+preserves** it. A verb that drops the property is an Important finding: `rebuild_atlas()`
+and 15 other sites did exactly that once already.
+
+Report these as **Important**:
+
+- A verb that returns an atlas having lost `space`
+- A new value in `atlas_spaces()` or `atlas_surfaces()` that the other vocabulary also
+  holds. One token meaning two things is what made this ambiguous; `"suit"` was in both
+  until 0.0.4.9052
+- Surface or space compatibility enforced in the **validator**. It must be buildable and
+  fail at render: a validator check refused ggsegAAL's Colin27 atlases at construction and
+  was reverted. Build warns, 3D render errors
+- A space recorded for a cortical or cerebellar atlas. Those store indices, not coordinates
+
+Note `atlas_cortical.R` in ggseg.extra has a `space = "fsaverage"` argument that means the
+SURFACE. Different concept, colliding name.
+
 ## Evidence standard
 
 Every finding cites `file:line` and a concrete failure scenario: a named atlas or specific input
