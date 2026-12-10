@@ -275,12 +275,14 @@ extract_2d_data <- function(atlas_2d) {
       c("i" = "Created atlas from 2D only; 3D rendering needs vertex data.")
     )
   }
-  # A cerebellar atlas keeps deep nuclei as per-region meshes.
+  # A cerebellar atlas keeps deep nuclei as per-region meshes; a tract atlas
+  # keeps its centerlines, which are the only thing it can be drawn from in 3D.
   list(
     core = NULL,
     palette = NULL,
     vertices = vertices,
-    meshes = atlas_slot(atlas_2d, "data")$meshes
+    meshes = atlas_slot(atlas_2d, "data")$meshes,
+    centerlines = atlas_slot(atlas_2d, "data")$centerlines
   )
 }
 
@@ -455,7 +457,11 @@ legacy_atlas_setup <- function(
     type = type,
     sf_data = extract_2d_sf(has_2d, atlas_2d),
     core = if (has_2d) atlas_slot(atlas_2d, "core") else NULL,
-    palette = if (has_2d) atlas_slot(atlas_2d, "palette") else NULL
+    palette = if (has_2d) atlas_slot(atlas_2d, "palette") else NULL,
+    # Read off the source here: the assembled list is a plain list, so an
+    # `attr(setup, "space")` there finds nothing and the space is lost.
+    space = if (has_2d) atlas_slot(atlas_2d, "space") else NULL,
+    provenance = if (has_2d) atlas_slot(atlas_2d, "provenance") else NULL
   )
 }
 
@@ -477,7 +483,8 @@ assemble_legacy_atlas <- function(setup, result, original_palette) {
     setup$sf_data,
     atlas_slot(setup, "type"),
     vertices = atlas_slot(result, "vertices"),
-    meshes = atlas_slot(result, "meshes")
+    meshes = atlas_slot(result, "meshes"),
+    centerlines = atlas_slot(result, "centerlines")
   )
   ggseg_atlas(
     atlas = setup$atlas_name,
@@ -485,7 +492,8 @@ assemble_legacy_atlas <- function(setup, result, original_palette) {
     palette = palette,
     core = core,
     data = data,
-    space = attr(setup, "space", exact = TRUE)
+    provenance = setup$provenance,
+    space = setup$space
   )
 }
 

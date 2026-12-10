@@ -82,7 +82,10 @@ atlas_region_semantics <- function(atlas) {
     return("unilateral")
   }
   region <- as.character(core$region)
-  shared <- intersect(region[hemi == sides[1]], region[hemi == sides[2]])
+  # Guard the NA: `hemi == side` is NA for a region with no side, so without
+  # this both sides pick up NA_character_ and intersect() calls them shared.
+  on_side <- function(side) region[!is.na(hemi) & hemi == side]
+  shared <- intersect(on_side(sides[1]), on_side(sides[2]))
   if (length(shared) > 0L) "shared" else "per-hemisphere"
 }
 

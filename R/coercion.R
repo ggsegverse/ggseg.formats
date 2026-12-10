@@ -308,10 +308,16 @@ restamp_class <- function(x) {
 #' This is the single type-to-constructor map every upgrade path uses, so a new
 #' member of `atlas_types()` cannot be reachable from one path and not another.
 #' @noRd
-as_atlas_data <- function(data, type, vertices = NULL, meshes = NULL) {
+as_atlas_data <- function(
+  data,
+  type,
+  vertices = NULL,
+  meshes = NULL,
+  centerlines = NULL
+) {
   # A legacy object on disk can carry the pre-0.1.0 `wm`.
   type <- migrate_atlas_type(type)
-  if (is.null(vertices) && is.null(meshes)) {
+  if (is.null(vertices) && is.null(meshes) && is.null(centerlines)) {
     if (
       is.null(data) || inherits(data, c("ggseg_atlas_data", "brain_atlas_data"))
     ) {
@@ -324,7 +330,11 @@ as_atlas_data <- function(data, type, vertices = NULL, meshes = NULL) {
   switch(
     type,
     subcortical = ggseg_data_subcortical(geom = data, meshes = meshes),
-    tract = ggseg_data_tract(geom = data, meshes = meshes),
+    tract = ggseg_data_tract(
+      geom = data,
+      meshes = meshes,
+      centerlines = centerlines
+    ),
     cerebellar = ggseg_data_cerebellar(
       geom = data,
       vertices = vertices,

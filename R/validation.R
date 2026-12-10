@@ -186,10 +186,10 @@ validate_tract_metadata <- function(metadata, label) {
   missing <- setdiff(recommended, names(metadata))
 
   if (length(missing) > 0 && length(missing) < length(recommended)) {
-    cli::cli_warn(
-      "Mesh metadata for {.val {label}} missing: {.field {missing}}. ",
-      "Orientation colouring may not work."
-    )
+    cli::cli_warn(c(
+      "Mesh metadata for {.val {label}} missing: {.field {missing}}.",
+      i = "Orientation colouring may not work."
+    ))
   }
 }
 
