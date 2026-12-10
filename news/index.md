@@ -1,6 +1,20 @@
 # Changelog
 
-## ggseg.formats 0.0.4.9056
+## ggseg.formats 0.0.4.9055
+
+- New
+  [`vignette("reading-freesurfer")`](https://ggsegverse.github.io/ggseg.formats/articles/reading-freesurfer.md)
+  documents what the three FreeSurfer readers expect and return. The
+  ggseg vignette keeps the plotting guide and points here. \#
+  ggseg.formats 0.0.4.9057
+
+- [`read_atlas_files()`](https://ggsegverse.github.io/ggseg.formats/reference/read_atlas_files.md)
+  resolves the hemisphere per file rather than per match set. One
+  `aseg.stats` alongside the `lh.`/`rh.` files sent every file down the
+  unprefixed branch, so each cortical region came back twice under one
+  name: on the bundled fixtures that is 34 duplicated `subject`/`label`
+  pairs, which a join against an atlas would silently average across
+  hemispheres. \# ggseg.formats 0.0.4.9056
 
 - Deprecation warnings name
   [`as_ggseg_atlas()`](https://ggsegverse.github.io/ggseg.formats/reference/as_ggseg_atlas.md)

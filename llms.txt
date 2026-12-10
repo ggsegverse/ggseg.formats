@@ -494,3 +494,5 @@ Read FreeSurfer statistics files into R.
   object](https://ggsegverse.github.io/ggseg.formats/articles/ggseg.formats.md):
 - [Migrating atlases and
   code](https://ggsegverse.github.io/ggseg.formats/articles/migrating-atlases.md):
+- [Reading FreeSurfer
+  output](https://ggsegverse.github.io/ggseg.formats/articles/reading-freesurfer.md):
