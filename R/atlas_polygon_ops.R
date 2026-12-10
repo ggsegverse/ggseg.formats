@@ -49,12 +49,41 @@ polygons_renest <- function(flat) {
 }
 
 
+#' Narrow a drop mask to the labels a prune was scoped to
+#'
+#' `labels` prunes only what it matches; `exclude` prunes everything it does
+#' not. One rule, used by every scope, so a prune cannot honour the scoping
+#' arguments under one `scope` and ignore them under another.
+#' @noRd
+#' @keywords internal
+scope_drop_to_labels <- function(drop, label, labels = NULL, exclude = NULL) {
+  if (is.null(labels) && is.null(exclude)) {
+    return(drop)
+  }
+  in_scope <- if (!is.null(labels)) {
+    grepl(labels, label, ignore.case = TRUE)
+  } else {
+    !grepl(exclude, label, ignore.case = TRUE)
+  }
+  drop & in_scope
+}
+
+
 #' Keep only the given labels
 #' @noRd
 #' @keywords internal
 polygons_keep_labels <- function(polygons, keep) {
   flat <- polygons_unnest(polygons)
   polygons_renest(flat[flat$label %in% keep, , drop = FALSE])
+}
+
+
+#' Drop a resolved set of labels
+#' @noRd
+#' @keywords internal
+polygons_drop_labels <- function(polygons, drop) {
+  flat <- polygons_unnest(polygons)
+  polygons_renest(flat[!flat$label %in% drop, , drop = FALSE])
 }
 
 
@@ -122,6 +151,23 @@ geom_matches_pattern <- function(
 #'
 #' Class-dispatching wrapper: `brain_polygons` go through
 #' `polygons_drop_pattern()` (sf-free), sf geometry is row-filtered on `label`.
+#' @noRd
+#' @keywords internal
+#' Drop a resolved set of geometry labels
+#' @noRd
+#' @keywords internal
+geom_drop_labels <- function(geom, drop) {
+  if (is.null(geom)) {
+    return(NULL)
+  }
+  if (inherits(geom, "brain_polygons")) {
+    return(polygons_drop_labels(geom, drop))
+  }
+  geom[!geom$label %in% drop, , drop = FALSE]
+}
+
+
+#' Drop geometry whose label matches a regex pattern
 #' @noRd
 #' @keywords internal
 geom_drop_pattern <- function(
@@ -194,7 +240,14 @@ polygon_geometry_areas <- function(flat) {
 #' Returns a list of the new polygons and the count of geometries removed.
 #' @noRd
 #' @keywords internal
-polygons_remove_small <- function(polygons, min_area, core, views = NULL) {
+polygons_remove_small <- function(
+  polygons,
+  min_area,
+  core,
+  views = NULL,
+  labels = NULL,
+  exclude = NULL
+) {
   flat <- polygons_unnest(polygons)
   areas <- polygon_geometry_areas(flat)
 
@@ -202,6 +255,7 @@ polygons_remove_small <- function(polygons, min_area, core, views = NULL) {
   if (!is.null(views)) {
     is_small <- is_small & areas$view %in% views
   }
+  is_small <- scope_drop_to_labels(is_small, areas$label, labels, exclude)
   small <- areas[is_small, c("label", "view"), drop = FALSE]
 
   kept <- flat[
@@ -274,14 +328,7 @@ polygons_remove_small_pieces <- function(
     drop <- drop & pieces$view %in% views
   }
 
-  if (!is.null(labels) || !is.null(exclude)) {
-    in_scope <- if (!is.null(labels)) {
-      grepl(labels, pieces$label, ignore.case = TRUE)
-    } else {
-      !grepl(exclude, pieces$label, ignore.case = TRUE)
-    }
-    drop <- drop & in_scope
-  }
+  drop <- scope_drop_to_labels(drop, pieces$label, labels, exclude)
 
   keep_keys <- pieces_key[!drop]
   list(

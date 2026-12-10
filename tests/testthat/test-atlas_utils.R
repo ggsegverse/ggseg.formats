@@ -3903,3 +3903,73 @@ describe("view patterns are validated like region patterns", {
     )
   })
 })
+
+
+describe("a verb removes only what its pattern resolved to", {
+  it("leaves geometry alone when match_on = 'region' matches nothing", {
+    # The pattern was read against geometry labels as well as against the
+    # column asked for, so "^lh_" deleted every left-hemisphere geometry
+    # while core kept all 70 rows and the atlas still validated.
+    before <- dk()
+    after <- suppressMessages(suppressWarnings(
+      atlas_region_remove(before, "^lh_", match_on = "region")
+    ))
+
+    expect_identical(nrow(atlas_core(after)), nrow(atlas_core(before)))
+    expect_identical(nrow(atlas_geom(after)), nrow(atlas_geom(before)))
+    expect_length(atlas_undrawn(after), 0L)
+  })
+
+  it("removes both sides of a shared region, and nothing else", {
+    after <- suppressMessages(suppressWarnings(
+      atlas_region_remove(dk(), "^bankssts$", match_on = "region")
+    ))
+
+    expect_false(any(grepl("bankssts", atlas_labels(after))))
+    expect_identical(nrow(atlas_core(after)), nrow(atlas_core(dk())) - 2L)
+    expect_length(atlas_undrawn(after), 0L)
+  })
+})
+
+
+describe("atlas_prune_small scoping", {
+  # `labels` and `exclude` were resolved and then forwarded only under
+  # `scope = "piece"`, so at the default scope they changed nothing and the
+  # geometry the user scoped out was pruned anyway.
+  it("honours exclude at the default scope", {
+    full <- suppressMessages(atlas_prune_small(dk(), min_area = 1000))
+    kept <- suppressMessages(
+      atlas_prune_small(dk(), min_area = 1000, exclude = "^lh_")
+    )
+
+    expect_false(identical(atlas_geom(full), atlas_geom(kept)))
+    left <- function(a) {
+      sum(grepl("^lh_", unique(polygons_unnest(atlas_polygons(a))$label)))
+    }
+    expect_identical(left(kept), left(dk()))
+  })
+
+  it("honours labels at the default scope", {
+    scoped <- suppressMessages(
+      atlas_prune_small(dk(), min_area = 1000, labels = "^lh_")
+    )
+    right <- function(a) {
+      sum(grepl("^rh_", unique(polygons_unnest(atlas_polygons(a))$label)))
+    }
+    expect_identical(right(scoped), right(dk()))
+  })
+})
+
+
+describe("atlas_region_semantics() and a region with no side", {
+  it("does not call a per-hemisphere atlas shared because one row is NA", {
+    # `hemi == side` is NA for a sideless region, so both sides picked up
+    # NA_character_ and intersect() reported them as a shared region.
+    core <- atlas_core(dk())
+    core$region <- core$label
+    core$hemi[1] <- NA_character_
+    atlas <- suppressMessages(set_atlas_core(dk(), core))
+
+    expect_identical(atlas_region_semantics(atlas), "per-hemisphere")
+  })
+})

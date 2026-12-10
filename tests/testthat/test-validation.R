@@ -543,3 +543,20 @@ describe("validate_provenance()", {
     )
   })
 })
+
+
+describe("validate_tract_metadata()", {
+  it("puts its second sentence in the message, not in the class", {
+    # The second string reached rlang::warn() positionally, where it is the
+    # condition class -- so the sentence never showed and a tryCatch() on
+    # class received it instead.
+    w <- tryCatch(
+      validate_tract_metadata(list(centerline = 1), "tr"),
+      warning = function(w) w
+    )
+
+    expect_s3_class(w, "rlang_warning")
+    expect_match(conditionMessage(w), "Orientation colouring")
+    expect_false(any(grepl("Orientation", class(w))))
+  })
+})

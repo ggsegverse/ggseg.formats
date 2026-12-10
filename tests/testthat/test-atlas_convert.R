@@ -1050,3 +1050,30 @@ describe("convert_legacy_brain_atlas across every atlas type", {
     )
   })
 })
+
+
+describe("legacy conversion keeps what the atlas carried", {
+  # It collected only vertices and meshes, so a tract atlas came back with no
+  # centerlines -- validating, fully labelled, and undrawable in 3D. `space`
+  # was read with attr() off a plain list that never carried it.
+  it("keeps a tract atlas's centerlines", {
+    before <- tracula()
+    after <- suppressMessages(suppressWarnings(
+      convert_legacy_brain_atlas(atlas_2d = before)
+    ))
+
+    expect_identical(
+      nrow(atlas_data(after)$centerlines),
+      nrow(atlas_data(before)$centerlines)
+    )
+  })
+
+  it("keeps the space the atlas recorded", {
+    for (atlas in list(tracula(), aseg())) {
+      after <- suppressMessages(suppressWarnings(
+        convert_legacy_brain_atlas(atlas_2d = atlas)
+      ))
+      expect_identical(atlas_space(after), atlas_space(atlas))
+    }
+  })
+})

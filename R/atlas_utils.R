@@ -279,7 +279,15 @@ atlas_region_remove <- function(
     !names(atlas_slot(atlas, "palette")) %in% labels_to_remove
   ]
 
-  new_geom <- geom_drop_pattern(geom, pattern, ignore.case)
+  # Drop geometry by the labels the pattern resolved to, not by the pattern
+  # itself: under `match_on = "region"` the pattern was never meant to be read
+  # against a label, and grepping it there deleted geometry whose region had
+  # not matched at all -- leaving core intact and the atlas silently undrawn.
+  new_geom <- if (identical(match_on, "region")) {
+    geom_drop_labels(geom, labels_to_remove)
+  } else {
+    geom_drop_pattern(geom, pattern, ignore.case)
+  }
   new_data <- rebuild_data_with_geom(
     atlas_slot(atlas, "data"),
     new_geom,
@@ -941,7 +949,9 @@ atlas_prune_small <- function(
       data_poly(atlas_slot(atlas, "data")),
       min_area,
       core = atlas_slot(atlas, "core"),
-      views = views
+      views = views,
+      labels = labels,
+      exclude = exclude
     )
     if (res$n_removed > 0) {
       cli::cli_alert_info(
@@ -961,6 +971,12 @@ atlas_prune_small <- function(
   if (!is.null(views)) {
     is_small <- is_small & data_sf(atlas_slot(atlas, "data"))$view %in% views
   }
+  is_small <- scope_drop_to_labels(
+    is_small,
+    data_sf(atlas_slot(atlas, "data"))$label,
+    labels,
+    exclude
+  )
 
   n_removed <- sum(is_small)
   if (n_removed > 0) {
