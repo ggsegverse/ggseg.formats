@@ -103,14 +103,14 @@ describe("the space vocabulary is enforced", {
   it("cannot be set on an atlas serialised before the property existed", {
     # Which is why populating the field needs the atlas rebuilt, not patched:
     # the class vector is frozen into the serialised object, so S7 refuses a
-    # property that version of the class never declared.
-    #
-    # `suit` is the example because it is imported from ggsegSUIT rather than
-    # built by a pipeline here, so it still carries the old class. dk, aseg
-    # and tracula were rebuilt and now accept the property. When ggsegSUIT is
-    # rebuilt this has no legacy atlas left to use and should be deleted --
-    # the constraint will then only exist for third-party atlases.
-    expect_error(S7::set_props(suit(), space = "mni305"), "Property not found")
+    # property that version of the class never declared. Every bundled atlas
+    # now carries the live class, so the constraint is shown on a constructed
+    # fixture and holds for the third-party atlases it really governs.
+    expect_error(
+      S7::set_props(pre_space_atlas(), space = "mni305"),
+      "Property not found"
+    )
+    expect_no_error(S7::set_props(dk(), space = "mni305"))
   })
 })
 

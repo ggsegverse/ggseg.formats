@@ -5,13 +5,12 @@
 # Every object already in R/sysdata.rda is carried over, and only the atlases
 # with a freshly built data/<name>.rda are replaced. That means one atlas can
 # be rebuilt without redoing the others, and objects this script does not know
-# about -- .suit_atlas, which data-raw/make_suit_atlas.R imports from
-# ggsegSUIT rather than building here -- survive the round trip instead of
-# being silently dropped.
+# about -- the meshes -- survive the round trip instead of being silently
+# dropped.
 #
 # Prerequisites:
-#   - at least one of data/dk.rda, data/aseg.rda, data/tracula.rda, built by
-#     the matching make_*_atlas.R script
+#   - at least one of data/dk.rda, data/aseg.rda, data/tracula.rda,
+#     data/suit.rda, built by the matching make_*_atlas.R script
 #   - data-raw/make_brain_mesh_inflated.R must have been run
 #   - data-raw/make_cerebellar_mesh.R must have been run
 #
@@ -22,7 +21,12 @@ devtools::load_all()
 sysdata <- new.env()
 load("R/sysdata.rda", envir = sysdata)
 
-atlases <- c(dk = ".dk_atlas", aseg = ".aseg_atlas", tracula = ".tracula_atlas")
+atlases <- c(
+  dk = ".dk_atlas",
+  aseg = ".aseg_atlas",
+  tracula = ".tracula_atlas",
+  suit = ".suit_atlas"
+)
 
 rebuilt <- character()
 for (nm in names(atlases)) {
