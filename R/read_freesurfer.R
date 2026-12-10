@@ -83,24 +83,25 @@ read_atlas_files <- function(subjects_dir, atlas) {
   subject <- vapply(rel, find_subject_fromdir, character(1))
   hemi <- vapply(stats_files, find_hemi_fromfile, character(1))
 
-  if (all(hemi %in% c("rh", "lh"))) {
-    names(stats) <- paste(subject, hemi, sep = "___")
-    stats <- df_bind_rows(stats, .id = "id")
-    parts <- strsplit(stats$id, "___", fixed = TRUE)
-    stats$subject <- vapply(parts, `[`, character(1), 1L)
-    stats$label <- paste(
-      vapply(parts, `[`, character(1), 2L),
-      stats$label,
-      sep = "_"
-    )
-    stats$id <- NULL
-    stats <- as_tbl(stats[c("subject", setdiff(names(stats), "subject"))])
-  } else {
-    names(stats) <- subject
-    stats <- df_bind_rows(stats, .id = "subject")
-  }
+  # Prefixed per file, not per match set. The test used to be
+  # `all(hemi %in% c("rh", "lh"))`, so one `aseg.stats` alongside the
+  # hemisphere files sent every file down the unprefixed branch and
+  # `lh.aparc`'s bankssts came back indistinguishable from `rh.aparc`'s.
+  names(stats) <- paste(subject, hemi, sep = "___")
+  stats <- df_bind_rows(stats, .id = "id")
+  parts <- strsplit(stats$id, "___", fixed = TRUE)
+  stats$subject <- vapply(parts, `[`, character(1), 1L)
 
-  stats
+  row_hemi <- vapply(parts, `[`, character(1), 2L)
+  lateral <- row_hemi %in% c("lh", "rh")
+  stats$label[lateral] <- paste(
+    row_hemi[lateral],
+    stats$label[lateral],
+    sep = "_"
+  )
+  stats$id <- NULL
+
+  as_tbl(stats[c("subject", setdiff(names(stats), "subject"))])
 }
 
 

@@ -3,6 +3,21 @@
 - New `vignette("reading-freesurfer")` documents what the three FreeSurfer
   readers expect and return. The ggseg vignette keeps the plotting guide and
   points here.
+# ggseg.formats 0.0.4.9057
+
+- `read_atlas_files()` resolves the hemisphere per file rather than per match
+  set. One `aseg.stats` alongside the `lh.`/`rh.` files sent every file down
+  the unprefixed branch, so each cortical region came back twice under one
+  name: on the bundled fixtures that is 34 duplicated `subject`/`label` pairs,
+  which a join against an atlas would silently average across hemispheres.
+# ggseg.formats 0.0.4.9056
+
+- Deprecation warnings name `as_ggseg_atlas()` rather than `convert_atlas()`.
+  `convert_atlas()` is deliberately internal -- its own documentation says the
+  public door is `as_ggseg_atlas()` -- so a user following
+  `as_brain_atlas()`'s advice got `object 'convert_atlas' not found`. The two
+  legacy-conversion warnings also read "use `ggseg_atlas()` (use
+  `convert_atlas()`)", naming two functions and meaning a third.
 
 # ggseg.formats 0.0.4.9054
 
