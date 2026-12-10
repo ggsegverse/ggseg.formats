@@ -675,3 +675,32 @@ describe("legacy upgrade paths cover every atlas_types() member", {
     expect_s3_class(atlas_data(result), "ggseg_data_white_matter")
   })
 })
+
+
+describe("deprecation messages name a function the user can call", {
+  # They pointed at `convert_atlas()`, which is deliberately internal -- its
+  # own roxygen says the public door is `as_ggseg_atlas()` -- so a user
+  # following the advice got "object 'convert_atlas' not found".
+  it("sends as_brain_atlas() to the public door", {
+    withr::local_options(lifecycle_verbosity = "warning")
+    w <- tryCatch(as_brain_atlas(dk()), warning = function(w) w)
+
+    expect_match(conditionMessage(w), "as_ggseg_atlas", fixed = TRUE)
+    expect_false(grepl("convert_atlas", conditionMessage(w), fixed = TRUE))
+  })
+
+  it("names only exported functions in every deprecation it raises", {
+    legacy <- structure(as.list(dk()), class = c("brain_atlas", "list"))
+    w <- tryCatch(
+      suppressMessages(convert_atlas(legacy)),
+      warning = function(w) w
+    )
+
+    named <- unlist(regmatches(
+      conditionMessage(w),
+      gregexpr("`[a-zA-Z_.][a-zA-Z0-9_.]*\\(\\)`", conditionMessage(w))
+    ))
+    named <- gsub("[`()]", "", named)
+    expect_true(all(named %in% getNamespaceExports("ggseg.formats")))
+  })
+})
