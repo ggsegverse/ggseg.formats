@@ -1,5 +1,19 @@
 # Changelog
 
+## ggseg.formats 0.0.4.9056
+
+- Deprecation warnings name
+  [`as_ggseg_atlas()`](https://ggsegverse.github.io/ggseg.formats/reference/as_ggseg_atlas.md)
+  rather than `convert_atlas()`. `convert_atlas()` is deliberately
+  internal – its own documentation says the public door is
+  [`as_ggseg_atlas()`](https://ggsegverse.github.io/ggseg.formats/reference/as_ggseg_atlas.md)
+  – so a user following
+  [`as_brain_atlas()`](https://ggsegverse.github.io/ggseg.formats/reference/as_ggseg_atlas.md)’s
+  advice got `object 'convert_atlas' not found`. The two
+  legacy-conversion warnings also read “use
+  [`ggseg_atlas()`](https://ggsegverse.github.io/ggseg.formats/reference/ggseg_atlas.md)
+  (use `convert_atlas()`)”, naming two functions and meaning a third.
+
 ## ggseg.formats 0.0.4.9054
 
 - [`suit()`](https://ggsegverse.github.io/ggseg.formats/reference/suit.md)
