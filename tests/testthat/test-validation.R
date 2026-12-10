@@ -557,6 +557,6 @@ describe("validate_tract_metadata()", {
 
     expect_s3_class(w, "rlang_warning")
     expect_match(conditionMessage(w), "Orientation colouring")
-    expect_false(any(grepl("Orientation", class(w))))
+    expect_false(any(grepl("Orientation", class(w), fixed = TRUE)))
   })
 })

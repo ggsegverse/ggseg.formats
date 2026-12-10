@@ -3925,7 +3925,7 @@ describe("a verb removes only what its pattern resolved to", {
       atlas_region_remove(dk(), "^bankssts$", match_on = "region")
     ))
 
-    expect_false(any(grepl("bankssts", atlas_labels(after))))
+    expect_false(any(grepl("bankssts", atlas_labels(after), fixed = TRUE)))
     expect_identical(nrow(atlas_core(after)), nrow(atlas_core(dk())) - 2L)
     expect_length(atlas_undrawn(after), 0L)
   })
