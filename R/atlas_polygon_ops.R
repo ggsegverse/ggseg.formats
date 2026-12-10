@@ -147,13 +147,10 @@ geom_matches_pattern <- function(
 }
 
 
-#' Drop labels matching a pattern from either geometry representation
+#' Drop a resolved set of labels from either geometry representation
 #'
-#' Class-dispatching wrapper: `brain_polygons` go through
-#' `polygons_drop_pattern()` (sf-free), sf geometry is row-filtered on `label`.
-#' @noRd
-#' @keywords internal
-#' Drop a resolved set of geometry labels
+#' The label-keyed counterpart to [geom_drop_pattern()], for the callers that
+#' have already resolved a pattern to the labels it selected.
 #' @noRd
 #' @keywords internal
 geom_drop_labels <- function(geom, drop) {
@@ -167,7 +164,10 @@ geom_drop_labels <- function(geom, drop) {
 }
 
 
-#' Drop geometry whose label matches a regex pattern
+#' Drop labels matching a pattern from either geometry representation
+#'
+#' Class-dispatching wrapper: `brain_polygons` go through
+#' `polygons_drop_pattern()` (sf-free), sf geometry is row-filtered on `label`.
 #' @noRd
 #' @keywords internal
 geom_drop_pattern <- function(
