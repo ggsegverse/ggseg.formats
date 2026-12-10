@@ -1,3 +1,12 @@
+# ggseg.formats 0.0.4.9056
+
+- Deprecation warnings name `as_ggseg_atlas()` rather than `convert_atlas()`.
+  `convert_atlas()` is deliberately internal -- its own documentation says the
+  public door is `as_ggseg_atlas()` -- so a user following
+  `as_brain_atlas()`'s advice got `object 'convert_atlas' not found`. The two
+  legacy-conversion warnings also read "use `ggseg_atlas()` (use
+  `convert_atlas()`)", naming two functions and meaning a third.
+
 # ggseg.formats 0.0.4.9054
 
 - `suit()` is built here from its source volume instead of being imported from
