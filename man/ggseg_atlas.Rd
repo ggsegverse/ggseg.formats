@@ -20,7 +20,8 @@ brain_atlas(atlas, type, core, data, palette = NULL)
 \arguments{
 \item{atlas}{atlas short name, length one}
 
-\item{type}{atlas type: "cortical", "subcortical", "tract", or "cerebellar"}
+\item{type}{atlas type: one of \code{"cortical"}, \code{"subcortical"}, \code{"tract"},
+\code{"cerebellar"} or \code{"white_matter"}; see \code{\link[=atlas_types]{atlas_types()}}}
 
 \item{core}{data.frame with required columns hemi, region, label. \code{label} is
 the key the palette and every geometry slot are joined on, so it must be

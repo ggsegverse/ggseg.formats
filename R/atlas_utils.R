@@ -169,8 +169,7 @@ brain_labels <- function(x) {
 
 #' Detect atlas type
 #' @param x brain atlas object
-#' @return Character string: one of "cortical", "subcortical", "tract" or
-#'   "cerebellar".
+#' @return Character string: one of the values [atlas_types()] returns.
 #' @seealso [set_atlas_type()] to set the type.
 #' @examples
 #' atlas_type(dk())

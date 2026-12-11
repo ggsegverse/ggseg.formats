@@ -10,7 +10,7 @@ ggseg_data_white_matter(geom = NULL, meshes = NULL, ...)
 ggseg_data_wm(geom = NULL, meshes = NULL, ...)
 }
 \arguments{
-\item{geom}{An sf data frame of polygons, or \code{NULL}.}
+\item{geom}{A \code{brain_polygons} or sf data frame of polygons, or \code{NULL}.}
 
 \item{meshes}{A data frame of per-structure meshes, or \code{NULL}.}
 
@@ -21,7 +21,7 @@ A \code{ggseg_data_white_matter} object.
 }
 \description{
 Creates a data object for white-matter brain atlases. A white-matter
-atlas stores what a subcortical one stores -- sf polygons for the 2D
+atlas stores what a subcortical one stores -- 2D outlines for the
 slab views and a mesh per structure for 3D -- so this is the subcortical
 shape under a name of its own, and the object inherits
 \code{ggseg_data_subcortical} so the methods written for it apply unchanged.

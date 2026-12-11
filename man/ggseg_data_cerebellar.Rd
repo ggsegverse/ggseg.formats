@@ -31,7 +31,7 @@ An object of class c("ggseg_data_cerebellar", "ggseg_atlas_data")
 }
 \description{
 Creates a data object for cerebellar brain atlases. Cerebellar atlases
-use sf polygons from a SUIT flatmap for 2D rendering and vertex indices
+use polygons from a SUIT flatmap for 2D rendering and vertex indices
 into the shared SUIT cerebellar surface mesh for 3D rendering.
 }
 \details{
@@ -44,7 +44,7 @@ in cortical atlases.
 Deep cerebellar structures (e.g. dentate, interposed, fastigial nuclei)
 that are not on the cortical surface are stored as individual per-region
 meshes in \code{meshes}, following the same format as subcortical atlases.
-Their 2D sf geometries use views other than "flatmap" (e.g. "nuclei").
+Their 2D geometries use views other than "flatmap" (e.g. "nuclei").
 }
 \examples{
 data <- ggseg_data_cerebellar(

@@ -9,8 +9,8 @@ set_atlas_type(atlas, value)
 \arguments{
 \item{atlas}{a \code{ggseg_atlas} object}
 
-\item{value}{Atlas type; one of \code{"cortical"}, \code{"subcortical"}, \code{"tract"} or
-\code{"cerebellar"}.}
+\item{value}{Atlas type; one of \code{"cortical"}, \code{"subcortical"}, \code{"tract"},
+\code{"cerebellar"} or \code{"white_matter"}; see \code{\link[=atlas_types]{atlas_types()}}.}
 }
 \value{
 The \code{ggseg_atlas} with its type, subclass and payload class in
