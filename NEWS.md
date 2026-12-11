@@ -1,3 +1,15 @@
+# ggseg.formats 0.0.4.9058
+
+- The class is described as S7 rather than S3 in DESCRIPTION, README and the
+  introductory vignette. It has been S7 since the rewrite, and the vignette
+  said both, fifteen lines apart.
+- That vignette no longer says the bundled atlases hold sf polygons. They ship
+  `brain_polygons`; `atlas_sf()` converts, and the same document already said
+  so further down.
+- It also listed a type `"wm"` that `atlas_types()` does not return, said three
+  atlases are bundled when there are four, and covered three types when four
+  are illustrated. The type list is now read from `atlas_types()`.
+
 # ggseg.formats 0.0.4.9055
 
 - `atlas_region_remove(match_on = "region")` no longer deletes geometry its

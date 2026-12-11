@@ -29,7 +29,7 @@ knitr::opts_chunk$set(
 [![Lifecycle: experimental](https://img.shields.io/badge/lifecycle-experimental-orange.svg)](https://lifecycle.r-lib.org/articles/stages.html#experimental)
 <!-- badges: end -->
 
-ggseg.formats provides the `ggseg_atlas` S3 class that powers the
+ggseg.formats provides the `ggseg_atlas` S7 class that powers the
 [ggsegverse](https://ggsegverse.github.io/ggseg/) ecosystem for 2D and 3D brain
 visualisation. It ships four bundled atlases, a set of accessor functions for
 querying atlas contents, and a pipe-friendly manipulation API for subsetting,
