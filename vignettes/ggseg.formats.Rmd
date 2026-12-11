@@ -62,9 +62,7 @@ atlas_type(dk())
 ```
 
 `atlas_name()` is the short name an atlas is published and looked up under, and
-`atlas_type()` is one of the values `atlas_types()` returns. They are read
-from the function rather than spelled out, because a list written by hand is
-how this vignette came to name a type that does not exist:
+`atlas_type()` is one of the values `atlas_types()` returns:
 
 ```{r}
 #| label: atlas-types
@@ -103,9 +101,8 @@ class(atlas_data(dk()))
 
 ## Atlas types
 
-ggseg.formats ships four atlases, one for each of four of the five types:
-`dk` cortical, `aseg` subcortical, `tracula` tract and `suit` cerebellar.
-No white-matter atlas is bundled.
+ggseg.formats ships four atlases: `dk` cortical, `aseg` subcortical,
+`tracula` tract and `suit` cerebellar. There is no bundled white-matter atlas.
 
 **Cortical** atlases like `dk` parcellate the cortical surface. Their data object
 is a `ggseg_data_cortical` holding 2D outlines and the vertex indices that drive

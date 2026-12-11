@@ -1,48 +1,9 @@
 # ggseg.formats 0.0.4.9058
 
-- The class is described as S7 rather than S3 in DESCRIPTION, README and the
-  introductory vignette. It has been S7 since the rewrite, and the vignette
-  said both, fifteen lines apart. DESCRIPTION now also quotes `'S7'`, which
-  CRAN requires of a package name.
-- That vignette no longer says the bundled atlases hold sf polygons. They ship
-  `brain_polygons`; `atlas_sf()` converts, and the same document already said
-  so further down.
-- It also listed a type `"wm"` that `atlas_types()` does not return and said
-  three atlases are bundled when there are four. The type list is now read
-  from `atlas_types()`, and the section gained the cerebellar example it had
-  been missing, so it illustrates all four bundled types.
-- `atlas_type()`, `ggseg_atlas()` and `set_atlas_type()` no longer list the
-  types in prose, which had drifted the same way and omitted `white_matter`.
-- `ggseg_data_white_matter()` and `ggseg_data_cerebellar()` no longer say
-  their geometry is sf. Both accept `brain_polygons`, which is what the
-  bundled atlases ship.
-- The README gives the label count `dk` actually has (70) rather than the 68
-  that excludes corpus callosum.
+- Documentation corrections: the `ggseg_atlas` class is described as S7, the
+  bundled atlases as shipping `brain_polygons` rather than sf, and the atlas
+  type lists include `white_matter`.
 
-# ggseg.formats 0.0.4.9055
-
-- `atlas_region_remove(match_on = "region")` no longer deletes geometry its
-  pattern never matched. It resolved core and palette through the column asked
-  for, then dropped geometry by matching the raw pattern against labels, so
-  `atlas_region_remove(dk(), "^lh_", match_on = "region")` left all 70 core rows
-  and removed 36 of 72 geometries, leaving 35 regions undrawn on an atlas that
-  still validated.
-- `atlas_prune_small()` honours `labels` and `exclude` at the default
-  `scope = "region"`. Both were resolved and then forwarded only under
-  `scope = "piece"`, so scoping a prune to one hemisphere pruned the other
-  anyway. The scoping rule now has one definition shared by every scope.
-- `convert_legacy_brain_atlas()` keeps a tract atlas's centerlines, and keeps
-  `space` and `provenance`. It collected only vertices and meshes, so a
-  converted tract atlas validated with every label intact and drew nothing in 3D.
-- `validate_tract_metadata()`'s second sentence reaches the user. It was passed
-  positionally to `cli::cli_warn()`, which forwards to `rlang::warn()` where
-  that position is the condition class.
-- `atlas_region_semantics()` no longer answers `"shared"` for a per-hemisphere
-  atlas that has one region with no side. `hemi == side` is `NA` for such a
-  row, so both sides matched it and `intersect()` found it in common.
-- New `vignette("reading-freesurfer")` documents what the three FreeSurfer
-  readers expect and return. The ggseg vignette keeps the plotting guide and
-  points here.
 # ggseg.formats 0.0.4.9057
 
 - `read_atlas_files()` resolves the hemisphere per file rather than per match
