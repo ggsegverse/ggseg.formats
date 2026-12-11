@@ -1,7 +1,7 @@
 # Create white-matter atlas data
 
 Creates a data object for white-matter brain atlases. A white-matter
-atlas stores what a subcortical one stores – sf polygons for the 2D slab
+atlas stores what a subcortical one stores – 2D outlines for the slab
 views and a mesh per structure for 3D – so this is the subcortical shape
 under a name of its own, and the object inherits
 `ggseg_data_subcortical` so the methods written for it apply unchanged.
@@ -18,7 +18,7 @@ ggseg_data_wm(geom = NULL, meshes = NULL, ...)
 
 - geom:
 
-  An sf data frame of polygons, or `NULL`.
+  A `brain_polygons` or sf data frame of polygons, or `NULL`.
 
 - meshes:
 

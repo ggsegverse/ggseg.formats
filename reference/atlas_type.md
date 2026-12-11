@@ -16,8 +16,9 @@ atlas_type(x)
 
 ## Value
 
-Character string: one of "cortical", "subcortical", "tract" or
-"cerebellar".
+Character string: one of the values
+[`atlas_types()`](https://ggsegverse.github.io/ggseg.formats/reference/atlas_types.md)
+returns.
 
 ## See also
 

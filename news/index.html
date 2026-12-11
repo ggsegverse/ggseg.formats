@@ -9,7 +9,7 @@
 
     <a class="navbar-brand me-2" href="../index.html">ggseg.formats</a>
 
-    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">0.0.4.9057</small>
+    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">0.0.4.9058</small>
 
 
     <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbar" aria-controls="navbar" aria-expanded="false" aria-label="Toggle navigation">
@@ -46,14 +46,12 @@
     </div>
 
     <div class="section level2">
-<h2 class="pkg-version" data-toc-text="0.0.4.9055" id="ggsegformats-0049055">ggseg.formats 0.0.4.9055<a class="anchor" aria-label="anchor" href="#ggsegformats-0049055"></a></h2>
-<ul><li><p><code>atlas_region_remove(match_on = "region")</code> no longer deletes geometry its pattern never matched. It resolved core and palette through the column asked for, then dropped geometry by matching the raw pattern against labels, so <code>atlas_region_remove(dk(), "^lh_", match_on = "region")</code> left all 70 core rows and removed 36 of 72 geometries, leaving 35 regions undrawn on an atlas that still validated.</p></li>
-<li><p><code><a href="../reference/drawing_manipulation.html">atlas_prune_small()</a></code> honours <code>labels</code> and <code>exclude</code> at the default <code>scope = "region"</code>. Both were resolved and then forwarded only under <code>scope = "piece"</code>, so scoping a prune to one hemisphere pruned the other anyway. The scoping rule now has one definition shared by every scope.</p></li>
-<li><p><code><a href="../reference/convert_legacy_brain_atlas.html">convert_legacy_brain_atlas()</a></code> keeps a tract atlas’s centerlines, and keeps <code>space</code> and <code>provenance</code>. It collected only vertices and meshes, so a converted tract atlas validated with every label intact and drew nothing in 3D.</p></li>
-<li><p><code>validate_tract_metadata()</code>’s second sentence reaches the user. It was passed positionally to <code><a href="https://cli.r-lib.org/reference/cli_abort.html" class="external-link">cli::cli_warn()</a></code>, which forwards to <code><a href="https://rlang.r-lib.org/reference/abort.html" class="external-link">rlang::warn()</a></code> where that position is the condition class.</p></li>
-<li><p><code><a href="../reference/atlas_region_semantics.html">atlas_region_semantics()</a></code> no longer answers <code>"shared"</code> for a per-hemisphere atlas that has one region with no side. <code>hemi == side</code> is <code>NA</code> for such a row, so both sides matched it and <code><a href="https://rdrr.io/r/base/sets.html" class="external-link">intersect()</a></code> found it in common.</p></li>
-<li><p>New <code><a href="../articles/reading-freesurfer.html">vignette("reading-freesurfer")</a></code> documents what the three FreeSurfer readers expect and return. The ggseg vignette keeps the plotting guide and points here. # ggseg.formats 0.0.4.9057</p></li>
-<li><p><code><a href="../reference/read_atlas_files.html">read_atlas_files()</a></code> resolves the hemisphere per file rather than per match set. One <code>aseg.stats</code> alongside the <code>lh.</code>/<code>rh.</code> files sent every file down the unprefixed branch, so each cortical region came back twice under one name: on the bundled fixtures that is 34 duplicated <code>subject</code>/<code>label</code> pairs, which a join against an atlas would silently average across hemispheres. # ggseg.formats 0.0.4.9056</p></li>
+<h2 class="pkg-version" data-toc-text="0.0.4.9058" id="ggsegformats-0049058">ggseg.formats 0.0.4.9058<a class="anchor" aria-label="anchor" href="#ggsegformats-0049058"></a></h2>
+<ul><li>Documentation corrections: the <code>ggseg_atlas</code> class is described as S7, the bundled atlases as shipping <code>brain_polygons</code> rather than sf, and the atlas type lists include <code>white_matter</code>.</li>
+</ul></div>
+    <div class="section level2">
+<h2 class="pkg-version" data-toc-text="0.0.4.9057" id="ggsegformats-0049057">ggseg.formats 0.0.4.9057<a class="anchor" aria-label="anchor" href="#ggsegformats-0049057"></a></h2>
+<ul><li><p><code><a href="../reference/read_atlas_files.html">read_atlas_files()</a></code> resolves the hemisphere per file rather than per match set. One <code>aseg.stats</code> alongside the <code>lh.</code>/<code>rh.</code> files sent every file down the unprefixed branch, so each cortical region came back twice under one name: on the bundled fixtures that is 34 duplicated <code>subject</code>/<code>label</code> pairs, which a join against an atlas would silently average across hemispheres. # ggseg.formats 0.0.4.9056</p></li>
 <li><p>Deprecation warnings name <code><a href="../reference/as_ggseg_atlas.html">as_ggseg_atlas()</a></code> rather than <code>convert_atlas()</code>. <code>convert_atlas()</code> is deliberately internal – its own documentation says the public door is <code><a href="../reference/as_ggseg_atlas.html">as_ggseg_atlas()</a></code> – so a user following <code><a href="../reference/as_ggseg_atlas.html">as_brain_atlas()</a></code>’s advice got <code>object 'convert_atlas' not found</code>. The two legacy-conversion warnings also read “use <code><a href="../reference/ggseg_atlas.html">ggseg_atlas()</a></code> (use <code>convert_atlas()</code>)”, naming two functions and meaning a third.</p></li>
 </ul></div>
     <div class="section level2">

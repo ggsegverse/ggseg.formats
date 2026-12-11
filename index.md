@@ -1,6 +1,6 @@
 # ggseg.formats
 
-ggseg.formats provides the `ggseg_atlas` S3 class that powers the
+ggseg.formats provides the `ggseg_atlas` S7 class that powers the
 [ggsegverse](https://ggsegverse.github.io/ggseg/) ecosystem for 2D and
 3D brain visualisation. It ships four bundled atlases, a set of accessor
 functions for querying atlas contents, and a pipe-friendly manipulation
@@ -10,7 +10,8 @@ API for subsetting, renaming, and enriching atlas objects.
 
 The package includes four atlases covering the main atlas types:
 
-- **dk** — Desikan-Killiany cortical parcellation (68 regions)
+- **dk** — Desikan-Killiany cortical parcellation (34 parcels per
+  hemisphere plus corpus callosum, so 70 labels)
 - **aseg** — FreeSurfer automatic subcortical segmentation
 - **tracula** — TRACULA white matter tract atlas
 - **suit** — SUIT cerebellar lobular atlas

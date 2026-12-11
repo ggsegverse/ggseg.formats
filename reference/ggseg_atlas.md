@@ -27,7 +27,9 @@ brain_atlas(atlas, type, core, data, palette = NULL)
 
 - type:
 
-  atlas type: "cortical", "subcortical", "tract", or "cerebellar"
+  atlas type: one of `"cortical"`, `"subcortical"`, `"tract"`,
+  `"cerebellar"` or `"white_matter"`; see
+  [`atlas_types()`](https://ggsegverse.github.io/ggseg.formats/reference/atlas_types.md)
 
 - core:
 

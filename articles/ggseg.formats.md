@@ -18,7 +18,7 @@ working with.
 
 ## What is a ggseg_atlas?
 
-A `ggseg_atlas` is an S3 object that bundles five pieces of information
+A `ggseg_atlas` is an S7 object that bundles five pieces of information
 into one handle. Let’s print the bundled Desikan-Killiany atlas to see
 what that looks like:
 
@@ -88,9 +88,16 @@ is the short name an atlas is published and looked up under, and
 [`atlas_type()`](https://ggsegverse.github.io/ggseg.formats/reference/atlas_type.md)
 is one of the values
 [`atlas_types()`](https://ggsegverse.github.io/ggseg.formats/reference/atlas_types.md)
-returns: `"cortical"`, `"subcortical"`, `"tract"`, `"cerebellar"` or
-`"wm"`. The type is not stored separately from the class — it is read
-off it, so the two cannot disagree.
+returns:
+
+``` r
+
+atlas_types()
+#> [1] "cortical"     "subcortical"  "tract"        "cerebellar"   "white_matter"
+```
+
+The type is not stored separately from the class — it is read off it, so
+the two cannot disagree.
 
 [`atlas_palette()`](https://ggsegverse.github.io/ggseg.formats/reference/atlas_palette.md)
 is a named character vector mapping labels to hex colours:
@@ -146,13 +153,15 @@ class(atlas_data(dk()))
 #> [1] "ggseg_data_cortical" "ggseg_atlas_data"
 ```
 
-## Three atlas types
+## Atlas types
 
-ggseg.formats ships three atlases that illustrate the three types.
+ggseg.formats ships four atlases: `dk` cortical, `aseg` subcortical,
+`tracula` tract and `suit` cerebellar. There is no bundled white-matter
+atlas.
 
 **Cortical** atlases like `dk` parcellate the cortical surface. Their
-data object is a `ggseg_data_cortical` containing sf polygons for 2D
-rendering and vertex indices for 3D:
+data object is a `ggseg_data_cortical` holding 2D outlines and the
+vertex indices that drive 3D:
 
 ``` r
 
@@ -163,7 +172,7 @@ names(atlas_data(dk()))
 ```
 
 **Subcortical** atlases like `aseg` represent deep brain structures.
-Their data is a `ggseg_data_subcortical` with sf polygons and individual
+Their data is a `ggseg_data_subcortical` with 2D outlines and individual
 3D meshes:
 
 ``` r
@@ -175,7 +184,7 @@ names(atlas_data(aseg()))
 ```
 
 **Tract** atlases like `tracula` represent white matter bundles. Their
-data is a `ggseg_data_tract` with sf polygons and centerlines that
+data is a `ggseg_data_tract` with 2D outlines and centerlines that
 generate tube meshes for 3D:
 
 ``` r
@@ -186,8 +195,32 @@ names(atlas_data(tracula()))
 #> [1] "geom"        "centerlines"
 ```
 
-In every case the sf component drives 2D plotting and the type-specific
-component (vertices, meshes, or centerlines) drives 3D.
+**Cerebellar** atlases like `suit` parcellate the cerebellum. Their data
+is a `ggseg_data_cerebellar`, which carries both the vertex indices of
+the shared SUIT surface and per-region meshes for the deep nuclei:
+
+``` r
+
+atlas_type(suit())
+#> [1] "cerebellar"
+names(atlas_data(suit()))
+#> [1] "geom"     "vertices" "meshes"
+```
+
+In every case the `geom` component drives 2D plotting and the
+type-specific component (vertices, meshes, or centerlines) drives 3D.
+The bundled atlases ship that geometry as `brain_polygons`, not as sf:
+
+``` r
+
+is_atlas_sf(dk())
+#> [1] FALSE
+class(atlas_geom(dk()))
+#> [1] "brain_polygons" "tbl_df"         "tbl"            "data.frame"
+```
+
+[`atlas_sf()`](https://ggsegverse.github.io/ggseg.formats/reference/atlas_sf.md)
+converts it for anyone who wants sf; see below.
 
 ## Core: the region table
 

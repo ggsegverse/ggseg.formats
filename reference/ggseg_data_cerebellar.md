@@ -1,7 +1,7 @@
 # Create cerebellar atlas data
 
 Creates a data object for cerebellar brain atlases. Cerebellar atlases
-use sf polygons from a SUIT flatmap for 2D rendering and vertex indices
+use polygons from a SUIT flatmap for 2D rendering and vertex indices
 into the shared SUIT cerebellar surface mesh for 3D rendering.
 
 ## Usage
@@ -60,7 +60,7 @@ to the medial wall in cortical atlases.
 Deep cerebellar structures (e.g. dentate, interposed, fastigial nuclei)
 that are not on the cortical surface are stored as individual per-region
 meshes in `meshes`, following the same format as subcortical atlases.
-Their 2D sf geometries use views other than "flatmap" (e.g. "nuclei").
+Their 2D geometries use views other than "flatmap" (e.g. "nuclei").
 
 ## Examples
 

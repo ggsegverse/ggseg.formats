@@ -9,7 +9,7 @@ before touching `R/`, `data-raw/`, or the atlas objects.
 
 `ggseg.formats` is the foundational data-structure package of the
 [`ggsegverse`](https://ggsegverse.github.io/ggseg/). It owns the
-`ggseg_atlas` S3 class and the accessor API that `ggseg` (2D), `ggseg3d`
+`ggseg_atlas` S7 class and the accessor API that `ggseg` (2D), `ggseg3d`
 (3D), and `ggseg.extra` build on. It ships bundled atlases and
 FreeSurfer stat readers — it does **not** itself do the high-level
 plotting beyond a base-R

@@ -9,7 +9,7 @@
 
     <a class="navbar-brand me-2" href="index.html">ggseg.formats</a>
 
-    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">0.0.4.9057</small>
+    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">0.0.4.9058</small>
 
 
     <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbar" aria-controls="navbar" aria-expanded="false" aria-label="Toggle navigation">
@@ -50,7 +50,7 @@
 <p>Contributor guide for AI agents working in this repository. The goal is to extend or fix the package <strong>without breaking its intended structure or its contract with the rest of the <code>ggsegverse</code> ecosystem</strong>. Read this before touching <code>R/</code>, <code>data-raw/</code>, or the atlas objects.</p>
 <div class="section level2">
 <h2 id="what-this-package-is">What this package is<a class="anchor" aria-label="anchor" href="#what-this-package-is"></a></h2>
-<p><code>ggseg.formats</code> is the foundational data-structure package of the <a href="https://ggsegverse.github.io/ggseg/" class="external-link"><code>ggsegverse</code></a>. It owns the <code>ggseg_atlas</code> S3 class and the accessor API that <code>ggseg</code> (2D), <code>ggseg3d</code> (3D), and <code>ggseg.extra</code> build on. It ships bundled atlases and FreeSurfer stat readers — it does <strong>not</strong> itself do the high-level plotting beyond a base-R <code><a href="https://rdrr.io/r/graphics/plot.default.html" class="external-link">plot()</a></code> overview.</p>
+<p><code>ggseg.formats</code> is the foundational data-structure package of the <a href="https://ggsegverse.github.io/ggseg/" class="external-link"><code>ggsegverse</code></a>. It owns the <code>ggseg_atlas</code> S7 class and the accessor API that <code>ggseg</code> (2D), <code>ggseg3d</code> (3D), and <code>ggseg.extra</code> build on. It ships bundled atlases and FreeSurfer stat readers — it does <strong>not</strong> itself do the high-level plotting beyond a base-R <code><a href="https://rdrr.io/r/graphics/plot.default.html" class="external-link">plot()</a></code> overview.</p>
 <p>Because it sits at the bottom of the dependency tree, <strong>any change to the class shape, accessor signatures, or atlas object contents is a breaking change for downstream packages</strong>. Treat the public API as a contract. When in doubt, add behaviour behind a new accessor rather than mutating an existing structure.</p>
 <p>Dependencies are deliberately lean: <code>Imports</code> is only <code>cli</code>, <code>lifecycle</code>, <code>rlang</code>, <code>sfheaders</code>. <code>sf</code> is in <strong>Suggests</strong> (see sf-optional below). Do not add Imports without a strong reason — the ecosystem values a light base.</p>
 <div class="section level3">

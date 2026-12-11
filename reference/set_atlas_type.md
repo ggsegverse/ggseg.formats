@@ -25,8 +25,9 @@ set_atlas_type(atlas, value)
 
 - value:
 
-  Atlas type; one of `"cortical"`, `"subcortical"`, `"tract"` or
-  `"cerebellar"`.
+  Atlas type; one of `"cortical"`, `"subcortical"`, `"tract"`,
+  `"cerebellar"` or `"white_matter"`; see
+  [`atlas_types()`](https://ggsegverse.github.io/ggseg.formats/reference/atlas_types.md).
 
 ## Value
 

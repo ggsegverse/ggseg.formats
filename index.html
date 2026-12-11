@@ -18,8 +18,8 @@
 <link href="deps/font-awesome-6.5.2/css/all.min.css" rel="stylesheet">
 <link href="deps/font-awesome-6.5.2/css/v4-shims.min.css" rel="stylesheet">
 <script src="deps/headroom-0.11.0/headroom.min.js"></script><script src="deps/headroom-0.11.0/jQuery.headroom.min.js"></script><script src="deps/bootstrap-toc-1.0.1/bootstrap-toc.min.js"></script><script src="deps/clipboard.js-2.0.11/clipboard.min.js"></script><script src="deps/search-1.0.0/autocomplete.jquery.min.js"></script><script src="deps/search-1.0.0/fuse.min.js"></script><script src="deps/search-1.0.0/mark.min.js"></script><!-- pkgdown --><script src="pkgdown.js"></script><meta property="og:title" content="Brain Atlas Data Structures for the ggsegverse Ecosystem">
-<meta name="description" content="Provides the ggseg_atlas S3 class used across the ggsegverse ecosystem for 2D and 3D brain visualisation. Ships four bundled atlases (Desikan-Killiany, FreeSurfer aseg, TRACULA, SUIT) and functions for querying, subsetting, renaming, and enriching atlas objects. Also includes readers for FreeSurfer statistics files.">
-<meta property="og:description" content="Provides the ggseg_atlas S3 class used across the ggsegverse ecosystem for 2D and 3D brain visualisation. Ships four bundled atlases (Desikan-Killiany, FreeSurfer aseg, TRACULA, SUIT) and functions for querying, subsetting, renaming, and enriching atlas objects. Also includes readers for FreeSurfer statistics files.">
+<meta name="description" content="Provides the ggseg_atlas class, built on S7, used across the ggsegverse ecosystem for 2D and 3D brain visualisation. Ships four bundled atlases (Desikan-Killiany, FreeSurfer aseg, TRACULA, SUIT) and functions for querying, subsetting, renaming, and enriching atlas objects. Also includes readers for FreeSurfer statistics files.">
+<meta property="og:description" content="Provides the ggseg_atlas class, built on S7, used across the ggsegverse ecosystem for 2D and 3D brain visualisation. Ships four bundled atlases (Desikan-Killiany, FreeSurfer aseg, TRACULA, SUIT) and functions for querying, subsetting, renaming, and enriching atlas objects. Also includes readers for FreeSurfer statistics files.">
 <meta property="og:image" content="https://ggsegverse.github.io/ggseg.formats/logo.png">
 </head>
 <body>
@@ -32,7 +32,7 @@
 
     <a class="navbar-brand me-2" href="index.html">ggseg.formats</a>
 
-    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">0.0.4.9057</small>
+    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">0.0.4.9058</small>
 
 
     <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbar" aria-controls="navbar" aria-expanded="false" aria-label="Toggle navigation">
@@ -79,14 +79,14 @@
 </div>
 <!-- badges: start -->
 
-<p>ggseg.formats provides the <code>ggseg_atlas</code> S3 class that powers the <a href="https://ggsegverse.github.io/ggseg/" class="external-link">ggsegverse</a> ecosystem for 2D and 3D brain visualisation. It ships four bundled atlases, a set of accessor functions for querying atlas contents, and a pipe-friendly manipulation API for subsetting, renaming, and enriching atlas objects.</p>
+<p>ggseg.formats provides the <code>ggseg_atlas</code> S7 class that powers the <a href="https://ggsegverse.github.io/ggseg/" class="external-link">ggsegverse</a> ecosystem for 2D and 3D brain visualisation. It ships four bundled atlases, a set of accessor functions for querying atlas contents, and a pipe-friendly manipulation API for subsetting, renaming, and enriching atlas objects.</p>
 <div class="section level2">
 <h2 id="bundled-atlases">Bundled atlases<a class="anchor" aria-label="anchor" href="#bundled-atlases"></a>
 </h2>
 <p>The package includes four atlases covering the main atlas types:</p>
 <ul>
 <li>
-<strong>dk</strong> — Desikan-Killiany cortical parcellation (68 regions)</li>
+<strong>dk</strong> — Desikan-Killiany cortical parcellation (34 parcels per hemisphere plus corpus callosum, so 70 labels)</li>
 <li>
 <strong>aseg</strong> — FreeSurfer automatic subcortical segmentation</li>
 <li>
