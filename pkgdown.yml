@@ -6,7 +6,7 @@ articles:
   ggseg.formats: ggseg.formats.html
   migrating-atlases: migrating-atlases.html
   reading-freesurfer: reading-freesurfer.html
-last_built: 2026-12-11T17:16Z
+last_built: 2026-12-11T17:18Z
 urls:
   reference: https://ggsegverse.github.io/ggseg.formats/reference
   article: https://ggsegverse.github.io/ggseg.formats/articles
