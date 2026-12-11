@@ -7,11 +7,11 @@ Authors@R:
              comment = c(ORCID = "0000-0002-5756-0223")),
       person("Center for Lifespan Changes in Brain and Cognition (LCBC), University of Oslo",
              role = "cph"))
-Description: Provides the 'ggseg_atlas' S7 class used across the 'ggsegverse'
-    ecosystem for 2D and 3D brain visualisation. Ships four bundled atlases
-    ('Desikan-Killiany', 'FreeSurfer' 'aseg', 'TRACULA', 'SUIT') and functions
-    for querying, subsetting, renaming, and enriching atlas objects. Also
-    includes readers for 'FreeSurfer' statistics files.
+Description: Provides the 'ggseg_atlas' class, built on 'S7', used across
+    the 'ggsegverse' ecosystem for 2D and 3D brain visualisation. Ships four
+    bundled atlases ('Desikan-Killiany', 'FreeSurfer' 'aseg', 'TRACULA',
+    'SUIT') and functions for querying, subsetting, renaming, and enriching
+    atlas objects. Also includes readers for 'FreeSurfer' statistics files.
 License: MIT + file LICENSE
 Depends: 
     R (>= 4.2.0)

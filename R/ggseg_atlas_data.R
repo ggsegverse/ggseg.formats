@@ -93,7 +93,7 @@ ggseg_data_subcortical <- function(geom = NULL, meshes = NULL, ...) {
 #' Create white-matter atlas data
 #'
 #' Creates a data object for white-matter brain atlases. A white-matter
-#' atlas stores what a subcortical one stores -- sf polygons for the 2D
+#' atlas stores what a subcortical one stores -- 2D outlines for the
 #' slab views and a mesh per structure for 3D -- so this is the subcortical
 #' shape under a name of its own, and the object inherits
 #' `ggseg_data_subcortical` so the methods written for it apply unchanged.
@@ -101,7 +101,7 @@ ggseg_data_subcortical <- function(geom = NULL, meshes = NULL, ...) {
 #' White-matter *tracts* are a different thing: [ggseg_data_tract()] also
 #' carries centerlines, which a white-matter label map has none of.
 #'
-#' @param geom An sf data frame of polygons, or `NULL`.
+#' @param geom A `brain_polygons` or sf data frame of polygons, or `NULL`.
 #' @param meshes A data frame of per-structure meshes, or `NULL`.
 #' @param ... Passed to the shared geometry resolver.
 #'
@@ -158,7 +158,7 @@ ggseg_data_wm <- function(geom = NULL, meshes = NULL, ...) {
 #' Create cerebellar atlas data
 #'
 #' Creates a data object for cerebellar brain atlases. Cerebellar atlases
-#' use sf polygons from a SUIT flatmap for 2D rendering and vertex indices
+#' use polygons from a SUIT flatmap for 2D rendering and vertex indices
 #' into the shared SUIT cerebellar surface mesh for 3D rendering.
 #'
 #' The shared mesh (see [get_cerebellar_mesh()]) includes a cap over the
@@ -170,7 +170,7 @@ ggseg_data_wm <- function(geom = NULL, meshes = NULL, ...) {
 #' Deep cerebellar structures (e.g. dentate, interposed, fastigial nuclei)
 #' that are not on the cortical surface are stored as individual per-region
 #' meshes in `meshes`, following the same format as subcortical atlases.
-#' Their 2D sf geometries use views other than "flatmap" (e.g. "nuclei").
+#' Their 2D geometries use views other than "flatmap" (e.g. "nuclei").
 #'
 #' @template geom
 #' @param vertices data.frame with columns label and vertices (list-column of

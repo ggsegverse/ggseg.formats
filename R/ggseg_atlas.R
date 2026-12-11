@@ -4,7 +4,7 @@
 #' using ggseg (2D) and ggseg3d (3D).
 #'
 #' @param atlas atlas short name, length one
-#' @param type atlas type: "cortical", "subcortical", "tract", or "cerebellar"
+#' @param type atlas type: one of the values [atlas_types()] returns
 #' @param palette named character vector of colours keyed by label
 #' @param provenance optional named list recording how the atlas was built.
 #'   Must carry `pipeline` and `created` when supplied; see

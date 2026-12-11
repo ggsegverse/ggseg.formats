@@ -101,7 +101,7 @@ rather than the payload itself.
 class(atlas_data(dk()))
 ```
 
-## Three atlas types
+## Atlas types
 
 ggseg.formats ships four atlases, one for each of four of the five types:
 `dk` cortical, `aseg` subcortical, `tracula` tract and `suit` cerebellar.
@@ -135,9 +135,26 @@ atlas_type(tracula())
 names(atlas_data(tracula()))
 ```
 
+**Cerebellar** atlases like `suit` parcellate the cerebellum. Their data is a
+`ggseg_data_cerebellar`, which carries both the vertex indices of the shared
+SUIT surface and per-region meshes for the deep nuclei:
+
+```{r}
+#| label: cerebellar-type
+atlas_type(suit())
+names(atlas_data(suit()))
+```
+
 In every case the `geom` component drives 2D plotting and the type-specific
 component (vertices, meshes, or centerlines) drives 3D. The bundled atlases ship
-that geometry as `brain_polygons`, not as sf -- `is_atlas_sf(dk())` is `FALSE`.
+that geometry as `brain_polygons`, not as sf:
+
+```{r}
+#| label: not-sf
+is_atlas_sf(dk())
+class(atlas_geom(dk()))
+```
+
 `atlas_sf()` converts it for anyone who wants sf; see below.
 
 ## Core: the region table

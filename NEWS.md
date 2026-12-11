@@ -2,13 +2,22 @@
 
 - The class is described as S7 rather than S3 in DESCRIPTION, README and the
   introductory vignette. It has been S7 since the rewrite, and the vignette
-  said both, fifteen lines apart.
+  said both, fifteen lines apart. DESCRIPTION now also quotes `'S7'`, which
+  CRAN requires of a package name.
 - That vignette no longer says the bundled atlases hold sf polygons. They ship
   `brain_polygons`; `atlas_sf()` converts, and the same document already said
   so further down.
-- It also listed a type `"wm"` that `atlas_types()` does not return, said three
-  atlases are bundled when there are four, and covered three types when four
-  are illustrated. The type list is now read from `atlas_types()`.
+- It also listed a type `"wm"` that `atlas_types()` does not return and said
+  three atlases are bundled when there are four. The type list is now read
+  from `atlas_types()`, and the section gained the cerebellar example it had
+  been missing, so it illustrates all four bundled types.
+- `atlas_type()`, `ggseg_atlas()` and `set_atlas_type()` no longer list the
+  types in prose, which had drifted the same way and omitted `white_matter`.
+- `ggseg_data_white_matter()` and `ggseg_data_cerebellar()` no longer say
+  their geometry is sf. Both accept `brain_polygons`, which is what the
+  bundled atlases ship.
+- The README gives the label count `dk` actually has (70) rather than the 68
+  that excludes corpus callosum.
 
 # ggseg.formats 0.0.4.9055
 

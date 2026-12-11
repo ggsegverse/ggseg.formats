@@ -39,7 +39,8 @@ renaming, and enriching atlas objects.
 
 The package includes four atlases covering the main atlas types:
 
-- **dk** — Desikan-Killiany cortical parcellation (68 regions)
+- **dk** — Desikan-Killiany cortical parcellation (34 parcels per hemisphere
+  plus corpus callosum, so 70 labels)
 - **aseg** — FreeSurfer automatic subcortical segmentation
 - **tracula** — TRACULA white matter tract atlas
 - **suit** — SUIT cerebellar lobular atlas

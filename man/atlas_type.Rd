@@ -10,8 +10,7 @@ atlas_type(x)
 \item{x}{brain atlas object}
 }
 \value{
-Character string: one of "cortical", "subcortical", "tract" or
-"cerebellar".
+Character string: one of the values \code{\link[=atlas_types]{atlas_types()}} returns.
 }
 \description{
 Detect atlas type
