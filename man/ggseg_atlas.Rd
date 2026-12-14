@@ -30,8 +30,8 @@ for grouping or metadata (e.g., lobe, network, Brodmann area).}
 
 \item{data}{a ggseg_atlas_data object created by
 \code{\link[=ggseg_data_cortical]{ggseg_data_cortical()}}, \code{\link[=ggseg_data_subcortical]{ggseg_data_subcortical()}},
-\code{\link[=ggseg_data_tract]{ggseg_data_tract()}}, or \code{\link[=ggseg_data_cerebellar]{ggseg_data_cerebellar()}}.
-Must match the specified type.}
+\code{\link[=ggseg_data_tract]{ggseg_data_tract()}}, \code{\link[=ggseg_data_cerebellar]{ggseg_data_cerebellar()}} or
+\code{\link[=ggseg_data_white_matter]{ggseg_data_white_matter()}}. Must match the specified type.}
 
 \item{palette}{named character vector of colours keyed by label}
 
@@ -55,10 +55,11 @@ using ggseg (2D) and ggseg3d (3D).
 \section{The type vocabulary is closed}{
 
 
-\code{type} accepts exactly four values, and the constructor rejects any other.
-This is deliberate rather than a limitation waiting to be lifted. Between
-them, cortical, subcortical, tract and cerebellar cover the major ways a
-brain is drawn on a 2D surface, and 3D is covered by meshes.
+\code{type} accepts the values \code{\link[=atlas_types]{atlas_types()}} returns, plus the deprecated
+\code{"wm"} alias for \code{"white_matter"}; anything else is rejected. This is
+deliberate rather than a limitation waiting to be lifted. Between them
+those types cover the major ways a brain is drawn on a 2D surface, and 3D
+is covered by meshes.
 
 A type is not merely a label: it implies a geometry form, a view vocabulary
 and a rendering contract that both \code{ggseg} and \code{ggseg3d} must implement. An

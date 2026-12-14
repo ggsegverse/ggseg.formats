@@ -924,3 +924,66 @@ describe("atlas_types()", {
     ))
   })
 })
+
+
+describe("ggseg_atlas() documentation keeps up with the vocabulary", {
+  # The vocabulary itself is pinned above, which is why this drifted: the
+  # vector was tested and the prose was not. `type` was documented as
+  # "exactly four values" for weeks after it became five.
+  #
+  # The source tree has man/ and no installed help; R CMD check runs against
+  # an installed package with help/ and no man/. Take whichever is there.
+  atlas_rd <- function() {
+    source_root <- test_path("..", "..")
+    if (dir.exists(file.path(source_root, "man"))) {
+      tools::Rd_db(dir = source_root)[["ggseg_atlas.Rd"]]
+    } else {
+      tools::Rd_db("ggseg.formats")[["ggseg_atlas.Rd"]]
+    }
+  }
+
+  # Rd2txt() hard-wraps, so a phrase can straddle a line break. Collapsing
+  # runs of whitespace keeps a match from depending on where roxygen wrapped.
+  rd_text <- function(rd) {
+    gsub(
+      "\\s+",
+      " ",
+      paste(utils::capture.output(tools::Rd2txt(rd)), collapse = " ")
+    )
+  }
+
+  # Scoped to the `data` argument rather than the whole page: the examples
+  # also name a constructor, which would mask its absence from the argument.
+  rd_argument <- function(rd, name) {
+    tag <- function(x) attr(x, "Rd_tag") %||% ""
+    tags <- vapply(rd, tag, character(1))
+    args <- rd[[which(tags == "\\arguments")[1]]]
+    items <- Filter(function(x) identical(tag(x), "\\item"), args)
+    named <- vapply(
+      items,
+      function(x) paste(unlist(x[[1]]), collapse = ""),
+      character(1)
+    )
+    item <- items[[which(named == name)[1]]]
+    gsub("\\s+", " ", paste(unlist(item[[2]]), collapse = " "))
+  }
+
+  it("names every constructor the type vocabulary implies", {
+    # Derived from atlas_types() rather than from the exports, so a sixth
+    # type fails this the day it is added. Asking the exports instead
+    # misclassified ggseg_data_tract(), which deprecates an argument.
+    rd <- rd_argument(atlas_rd(), "data")
+
+    for (fn in paste0("ggseg_data_", atlas_types())) {
+      expect_match(rd, fn, fixed = TRUE)
+    }
+  })
+
+  it("does not pin the vocabulary size in prose", {
+    # A spelled-out count goes stale in silence; atlas_types() cannot.
+    expect_no_match(
+      rd_text(atlas_rd()),
+      "exactly (two|three|four|five|six) values"
+    )
+  })
+})

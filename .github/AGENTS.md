@@ -96,7 +96,7 @@ and nothing else.
 ggseg_atlas (abstract)
 ├── cortical_atlas
 ├── subcortical_atlas
-│   └── wm_atlas
+│   └── white_matter_atlas
 ├── tract_atlas
 └── cerebellar_atlas
 ```
