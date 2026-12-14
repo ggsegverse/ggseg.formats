@@ -11,7 +11,7 @@ using ggseg (2D) and ggseg3d (3D)."><meta property="og:image" content="https://g
 
     <a class="navbar-brand me-2" href="../index.html">ggseg.formats</a>
 
-    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">0.0.4.9058</small>
+    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">0.0.4.9059</small>
 
 
     <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbar" aria-controls="navbar" aria-expanded="false" aria-label="Toggle navigation">
@@ -91,8 +91,8 @@ for grouping or metadata (e.g., lobe, network, Brodmann area).</p></dd>
 <dt id="arg-data">data<a class="anchor" aria-label="anchor" href="#arg-data"></a></dt>
 <dd><p>a ggseg_atlas_data object created by
 <code><a href="ggseg_data_cortical.html">ggseg_data_cortical()</a></code>, <code><a href="ggseg_data_subcortical.html">ggseg_data_subcortical()</a></code>,
-<code><a href="ggseg_data_tract.html">ggseg_data_tract()</a></code>, or <code><a href="ggseg_data_cerebellar.html">ggseg_data_cerebellar()</a></code>.
-Must match the specified type.</p></dd>
+<code><a href="ggseg_data_tract.html">ggseg_data_tract()</a></code>, <code><a href="ggseg_data_cerebellar.html">ggseg_data_cerebellar()</a></code> or
+<code><a href="ggseg_data_white_matter.html">ggseg_data_white_matter()</a></code>. Must match the specified type.</p></dd>
 
 
 <dt id="arg-palette">palette<a class="anchor" aria-label="anchor" href="#arg-palette"></a></dt>
@@ -122,10 +122,11 @@ is vertex indices rather than coordinates.</p></dd>
 
 
 
-<p><code>type</code> accepts exactly four values, and the constructor rejects any other.
-This is deliberate rather than a limitation waiting to be lifted. Between
-them, cortical, subcortical, tract and cerebellar cover the major ways a
-brain is drawn on a 2D surface, and 3D is covered by meshes.</p>
+<p><code>type</code> accepts the values <code><a href="atlas_types.html">atlas_types()</a></code> returns, plus the deprecated
+<code>"wm"</code> alias for <code>"white_matter"</code>; anything else is rejected. This is
+deliberate rather than a limitation waiting to be lifted. Between them
+those types cover the major ways a brain is drawn on a 2D surface, and 3D
+is covered by meshes.</p>
 <p>A type is not merely a label: it implies a geometry form, a view vocabulary
 and a rendering contract that both <code>ggseg</code> and <code>ggseg3d</code> must implement. An
 atlas carrying a type no renderer knows how to draw is one that cannot be

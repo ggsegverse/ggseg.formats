@@ -44,8 +44,9 @@ brain_atlas(atlas, type, core, data, palette = NULL)
   [`ggseg_data_cortical()`](https://ggsegverse.github.io/ggseg.formats/reference/ggseg_data_cortical.md),
   [`ggseg_data_subcortical()`](https://ggsegverse.github.io/ggseg.formats/reference/ggseg_data_subcortical.md),
   [`ggseg_data_tract()`](https://ggsegverse.github.io/ggseg.formats/reference/ggseg_data_tract.md),
+  [`ggseg_data_cerebellar()`](https://ggsegverse.github.io/ggseg.formats/reference/ggseg_data_cerebellar.md)
   or
-  [`ggseg_data_cerebellar()`](https://ggsegverse.github.io/ggseg.formats/reference/ggseg_data_cerebellar.md).
+  [`ggseg_data_white_matter()`](https://ggsegverse.github.io/ggseg.formats/reference/ggseg_data_white_matter.md).
   Must match the specified type.
 
 - palette:
@@ -75,11 +76,12 @@ an object of class 'ggseg_atlas'
 
 ## The type vocabulary is closed
 
-`type` accepts exactly four values, and the constructor rejects any
-other. This is deliberate rather than a limitation waiting to be lifted.
-Between them, cortical, subcortical, tract and cerebellar cover the
-major ways a brain is drawn on a 2D surface, and 3D is covered by
-meshes.
+`type` accepts the values
+[`atlas_types()`](https://ggsegverse.github.io/ggseg.formats/reference/atlas_types.md)
+returns, plus the deprecated `"wm"` alias for `"white_matter"`; anything
+else is rejected. This is deliberate rather than a limitation waiting to
+be lifted. Between them those types cover the major ways a brain is
+drawn on a 2D surface, and 3D is covered by meshes.
 
 A type is not merely a label: it implies a geometry form, a view
 vocabulary and a rendering contract that both `ggseg` and `ggseg3d` must

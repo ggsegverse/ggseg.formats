@@ -1,5 +1,13 @@
 # Changelog
 
+## ggseg.formats 0.0.4.9059
+
+- [`ggseg_atlas()`](https://ggsegverse.github.io/ggseg.formats/reference/ggseg_atlas.md)’s
+  documentation named four of the five types and constructors; it now
+  defers to
+  [`atlas_types()`](https://ggsegverse.github.io/ggseg.formats/reference/atlas_types.md),
+  and a test holds it there.
+
 ## ggseg.formats 0.0.4.9058
 
 - Documentation corrections: the `ggseg_atlas` class is described as S7,
