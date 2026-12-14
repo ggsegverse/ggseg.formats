@@ -21,17 +21,18 @@
 #'   for grouping or metadata (e.g., lobe, network, Brodmann area).
 #' @param data a ggseg_atlas_data object created by
 #'   [ggseg_data_cortical()], [ggseg_data_subcortical()],
-#'   [ggseg_data_tract()], or [ggseg_data_cerebellar()].
-#'   Must match the specified type.
+#'   [ggseg_data_tract()], [ggseg_data_cerebellar()] or
+#'   [ggseg_data_white_matter()]. Must match the specified type.
 #'
 #' @return an object of class 'ggseg_atlas'
 #'
 #' @section The type vocabulary is closed:
 #'
-#' `type` accepts exactly four values, and the constructor rejects any other.
-#' This is deliberate rather than a limitation waiting to be lifted. Between
-#' them, cortical, subcortical, tract and cerebellar cover the major ways a
-#' brain is drawn on a 2D surface, and 3D is covered by meshes.
+#' `type` accepts the values [atlas_types()] returns, plus the deprecated
+#' `"wm"` alias for `"white_matter"`; anything else is rejected. This is
+#' deliberate rather than a limitation waiting to be lifted. Between them
+#' those types cover the major ways a brain is drawn on a 2D surface, and 3D
+#' is covered by meshes.
 #'
 #' A type is not merely a label: it implies a geometry form, a view vocabulary
 #' and a rendering contract that both `ggseg` and `ggseg3d` must implement. An
