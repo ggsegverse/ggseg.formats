@@ -51,7 +51,7 @@ brain_mesh(
 }
 \seealso{
 Other mesh spaces:
-\code{\link[=atlas_surfaces]{atlas_surfaces()}},
+\code{\link[=atlas_templates]{atlas_templates()}},
 \code{\link[=mesh_space]{mesh_space()}},
 \code{\link[=set_mesh_space]{set_mesh_space()}}
 }

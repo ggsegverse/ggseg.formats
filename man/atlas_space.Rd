@@ -21,7 +21,7 @@ recorded -- not a licence to assume it matches.
 \details{
 Coordinate payloads only, which means subcortical meshes and tract
 centerlines. Cortical and cerebellar atlases store vertex \emph{indices} into a
-shared surface, so they report \code{\link[=atlas_surface]{atlas_surface()}} instead and leave this
+shared template, so they report \code{\link[=atlas_template]{atlas_template()}} instead and leave this
 \code{NULL}; the frame their mesh sits in is recorded on the mesh, by
 \code{\link[=get_mesh_space]{get_mesh_space()}}.
 
@@ -55,7 +55,7 @@ Other atlas accessors:
 \code{\link[=atlas_regions]{atlas_regions()}},
 \code{\link[=atlas_schema_version]{atlas_schema_version()}},
 \code{\link[=atlas_sf]{atlas_sf()}},
-\code{\link[=atlas_surface]{atlas_surface()}},
+\code{\link[=atlas_template]{atlas_template()}},
 \code{\link[=atlas_type]{atlas_type()}},
 \code{\link[=atlas_undrawn]{atlas_undrawn()}},
 \code{\link[=atlas_vertices]{atlas_vertices()}},

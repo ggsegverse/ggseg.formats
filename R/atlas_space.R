@@ -4,9 +4,9 @@
 #' geometry in `"mni305"`, so a freshly built atlas reports that; `"mni152"`
 #' names a source space an atlas may still be in if it was built by hand.
 #' @return A character vector of the accepted spaces.
-#' @seealso [atlas_space()], which reads the one an atlas records, and
-#'   [atlas_surfaces()], a separate vocabulary for the surface a vertex-indexed
-#'   atlas is drawn on.
+#' @seealso [atlas_space()], which reads the one an atlas records.
+#'   [atlas_templates()] is a separate vocabulary: the template a
+#'   vertex-indexed atlas is drawn on.
 #' @export
 #' @examples
 #' atlas_spaces()
@@ -25,7 +25,7 @@ atlas_spaces <- function() {
 #' @details
 #' Coordinate payloads only, which means subcortical meshes and tract
 #' centerlines. Cortical and cerebellar atlases store vertex *indices* into a
-#' shared surface, so they report [atlas_surface()] instead and leave this
+#' shared template, so they report [atlas_template()] instead and leave this
 #' `NULL`; the frame their mesh sits in is recorded on the mesh, by
 #' [get_mesh_space()].
 #'

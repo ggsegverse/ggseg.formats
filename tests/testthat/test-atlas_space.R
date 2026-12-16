@@ -3,10 +3,10 @@ describe("atlas_spaces()", {
     expect_identical(atlas_spaces(), c("mni305", "mni152"))
   })
 
-  it("does not overlap atlas_surfaces(), which is a different question", {
+  it("does not overlap atlas_templates(), which is a different question", {
     # "suit" was in both until 2026-12-09. One token meaning two things is
-    # what made the space rule keep being reopened; see atlas_surface().
-    expect_length(intersect(atlas_spaces(), atlas_surfaces()), 0L)
+    # what made the space rule keep being reopened; see atlas_template().
+    expect_length(intersect(atlas_spaces(), atlas_templates()), 0L)
   })
 })
 
@@ -53,7 +53,7 @@ describe("atlas_space()", {
     # space. Reading the unset property must stay NULL rather than erroring:
     # S7::prop() errors on a property a serialised atlas never declared.
     expect_null(atlas_space(dk()))
-    expect_identical(atlas_surface(dk()), "fsaverage5")
+    expect_identical(atlas_template(dk()), "fsaverage5")
     expect_true(is_ggseg_atlas(dk()))
   })
 })
@@ -216,18 +216,18 @@ describe("the surface a vertex atlas is drawn on", {
   # One flatmap per structure, so the type names the surface rather than the
   # atlas recording it. A new unfolded anatomy arrives as its own type.
   it("follows from the atlas type", {
-    expect_identical(atlas_surface(dk()), "fsaverage5")
-    expect_identical(atlas_surface(suit()), "suit")
+    expect_identical(atlas_template(dk()), "fsaverage5")
+    expect_identical(atlas_template(suit()), "suit")
   })
 
   it("is absent for atlases that carry their own geometry", {
-    expect_null(atlas_surface(aseg()))
-    expect_null(atlas_surface(tracula()))
+    expect_null(atlas_template(aseg()))
+    expect_null(atlas_template(tracula()))
   })
 
   it("names only surfaces this package draws on", {
     expect_true(all(
-      c(atlas_surface(dk()), atlas_surface(suit())) %in% atlas_surfaces()
+      c(atlas_template(dk()), atlas_template(suit())) %in% atlas_templates()
     ))
   })
 
@@ -236,6 +236,32 @@ describe("the surface a vertex atlas is drawn on", {
       suit(),
       atlas_labels(suit())[1]
     ))
-    expect_identical(atlas_surface(out), "suit")
+    expect_identical(atlas_template(out), "suit")
+  })
+})
+
+
+describe("atlas_surface() is the former name", {
+  it("warns and returns what atlas_template() does", {
+    expect_warning(
+      result <- atlas_surface(dk()),
+      class = "lifecycle_warning_deprecated"
+    )
+    expect_identical(result, atlas_template(dk()))
+  })
+
+  it("warns and returns what atlas_templates() does", {
+    expect_warning(
+      result <- atlas_surfaces(),
+      class = "lifecycle_warning_deprecated"
+    )
+    expect_identical(result, atlas_templates())
+  })
+
+  it("names a template, not one of a template's surfaces", {
+    # fsaverage5 is a subject; pial, white and inflated are its surfaces.
+    # Passing a template where a surface belongs was the category error.
+    expect_true(all(atlas_templates() %in% c("fsaverage5", "suit")))
+    expect_false("pial" %in% atlas_templates())
   })
 })
