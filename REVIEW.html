@@ -9,7 +9,7 @@
 
     <a class="navbar-brand me-2" href="index.html">ggseg.formats</a>
 
-    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">0.0.4.9059</small>
+    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">0.0.4.9060</small>
 
 
     <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbar" aria-controls="navbar" aria-expanded="false" aria-label="Toggle navigation">
@@ -86,9 +86,9 @@
 <th>Accessor</th>
 <th>Vocabulary</th>
 </tr></thead><tbody><tr><td>Which surface do these vertex indices point into?</td>
-<td><code><a href="reference/atlas_surface.html">atlas_surface()</a></code></td>
+<td><code><a href="reference/atlas_template.html">atlas_surface()</a></code></td>
 <td>
-<code><a href="reference/atlas_surfaces.html">atlas_surfaces()</a></code> — closed</td>
+<code><a href="reference/atlas_templates.html">atlas_surfaces()</a></code> — closed</td>
 </tr><tr><td>What frame are the atlas’s own coordinates in?</td>
 <td><code><a href="reference/atlas_space.html">atlas_space()</a></code></td>
 <td>
@@ -102,7 +102,7 @@
 <p>Report these as <strong>Important</strong>:</p>
 <ul><li>A verb that returns an atlas having lost <code>space</code>
 </li>
-<li>A new value in <code><a href="reference/atlas_spaces.html">atlas_spaces()</a></code> or <code><a href="reference/atlas_surfaces.html">atlas_surfaces()</a></code> that the other vocabulary also holds. One token meaning two things is what made this ambiguous; <code>"suit"</code> was in both until 0.0.4.9052</li>
+<li>A new value in <code><a href="reference/atlas_spaces.html">atlas_spaces()</a></code> or <code><a href="reference/atlas_templates.html">atlas_surfaces()</a></code> that the other vocabulary also holds. One token meaning two things is what made this ambiguous; <code>"suit"</code> was in both until 0.0.4.9052</li>
 <li>Surface or space compatibility enforced in the <strong>validator</strong>. It must be buildable and fail at render: a validator check refused ggsegAAL’s Colin27 atlases at construction and was reverted. Build warns, 3D render errors</li>
 <li>A space recorded for a cortical or cerebellar atlas. Those store indices, not coordinates</li>
 </ul><p>Note <code>atlas_cortical.R</code> in ggseg.extra has a <code>space = "fsaverage"</code> argument that means the SURFACE. Different concept, colliding name.</p>

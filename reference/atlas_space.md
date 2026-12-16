@@ -27,8 +27,8 @@ or `NULL` when the space is not recorded.
 
 Coordinate payloads only, which means subcortical meshes and tract
 centerlines. Cortical and cerebellar atlases store vertex *indices* into
-a shared surface, so they report
-[`atlas_surface()`](https://ggsegverse.github.io/ggseg.formats/reference/atlas_surface.md)
+a shared template, so they report
+[`atlas_template()`](https://ggsegverse.github.io/ggseg.formats/reference/atlas_template.md)
 instead and leave this `NULL`; the frame their mesh sits in is recorded
 on the mesh, by
 [`get_mesh_space()`](https://ggsegverse.github.io/ggseg.formats/reference/set_mesh_space.md).
@@ -63,7 +63,7 @@ Other atlas accessors:
 [`atlas_regions()`](https://ggsegverse.github.io/ggseg.formats/reference/atlas_regions.md),
 [`atlas_schema_version()`](https://ggsegverse.github.io/ggseg.formats/reference/atlas_schema_version.md),
 [`atlas_sf()`](https://ggsegverse.github.io/ggseg.formats/reference/atlas_sf.md),
-[`atlas_surface()`](https://ggsegverse.github.io/ggseg.formats/reference/atlas_surface.md),
+[`atlas_template()`](https://ggsegverse.github.io/ggseg.formats/reference/atlas_template.md),
 [`atlas_type()`](https://ggsegverse.github.io/ggseg.formats/reference/atlas_type.md),
 [`atlas_undrawn()`](https://ggsegverse.github.io/ggseg.formats/reference/atlas_undrawn.md),
 [`atlas_vertices()`](https://ggsegverse.github.io/ggseg.formats/reference/atlas_vertices.md),

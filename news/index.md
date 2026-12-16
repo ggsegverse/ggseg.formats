@@ -1,5 +1,19 @@
 # Changelog
 
+## ggseg.formats 0.0.4.9060
+
+- [`atlas_surface()`](https://ggsegverse.github.io/ggseg.formats/reference/atlas_template.md)
+  and
+  [`atlas_surfaces()`](https://ggsegverse.github.io/ggseg.formats/reference/atlas_templates.md)
+  are renamed
+  [`atlas_template()`](https://ggsegverse.github.io/ggseg.formats/reference/atlas_template.md)
+  and
+  [`atlas_templates()`](https://ggsegverse.github.io/ggseg.formats/reference/atlas_templates.md),
+  with the old names deprecated. They returned `fsaverage5` or `suit`,
+  which are templates; the surfaces a template has are `pial`, `white`,
+  `inflated` and so on, so passing the result to a `surface` argument
+  was a category error that read like the obvious thing to write.
+
 ## ggseg.formats 0.0.4.9059
 
 - [`ggseg_atlas()`](https://ggsegverse.github.io/ggseg.formats/reference/ggseg_atlas.md)’s
@@ -66,7 +80,7 @@
   no longer offers `"suit"`. It was never set or read as a space: a
   cerebellar atlas stores vertex indices into the SUIT flatmap, so it
   reports
-  [`atlas_surface()`](https://ggsegverse.github.io/ggseg.formats/reference/atlas_surface.md)
+  [`atlas_surface()`](https://ggsegverse.github.io/ggseg.formats/reference/atlas_template.md)
   instead, and the frame its mesh sits in is recorded on the mesh by
   [`get_mesh_space()`](https://ggsegverse.github.io/ggseg.formats/reference/set_mesh_space.md).
   The token appeared in both vocabularies at once, which is what kept
@@ -109,14 +123,14 @@
   and every other verb returned an atlas with the space dropped, and
   `ggseg3d::add_atlas()` then refused to combine anatomy that had never
   moved.
-- [`atlas_surface()`](https://ggsegverse.github.io/ggseg.formats/reference/atlas_surface.md)
+- [`atlas_surface()`](https://ggsegverse.github.io/ggseg.formats/reference/atlas_template.md)
   reports the surface a vertex-based atlas is drawn on: `fsaverage5` for
   cortical atlases, `suit` for cerebellar ones, and `NULL` for
   subcortical and tract atlases, which carry their own meshes and
   centerlines and have a space rather than a surface. There is one
   flatmap per structure, so the surface follows from the type rather
   than being recorded per atlas.
-  [`atlas_surfaces()`](https://ggsegverse.github.io/ggseg.formats/reference/atlas_surfaces.md)
+  [`atlas_surfaces()`](https://ggsegverse.github.io/ggseg.formats/reference/atlas_templates.md)
   lists them.
 
 ## ggseg.formats 0.0.4.9049

@@ -76,7 +76,7 @@ coordinates have a SPACE. The meshes themselves have a MESH SPACE.**
 
 | Question | Accessor | Vocabulary |
 |----|----|----|
-| Which surface do these vertex indices point into? | [`atlas_surface()`](https://ggsegverse.github.io/ggseg.formats/reference/atlas_surface.md) | [`atlas_surfaces()`](https://ggsegverse.github.io/ggseg.formats/reference/atlas_surfaces.md) — closed |
+| Which surface do these vertex indices point into? | [`atlas_surface()`](https://ggsegverse.github.io/ggseg.formats/reference/atlas_template.md) | [`atlas_surfaces()`](https://ggsegverse.github.io/ggseg.formats/reference/atlas_templates.md) — closed |
 | What frame are the atlas’s own coordinates in? | [`atlas_space()`](https://ggsegverse.github.io/ggseg.formats/reference/atlas_space.md) | [`atlas_spaces()`](https://ggsegverse.github.io/ggseg.formats/reference/atlas_spaces.md) — closed |
 | What frame is a mesh in, is it anatomical, how does it reach MNI305? | [`get_mesh_space()`](https://ggsegverse.github.io/ggseg.formats/reference/set_mesh_space.md) | `vertex_space`, open string |
 
@@ -95,7 +95,7 @@ Report these as **Important**:
 - A new value in
   [`atlas_spaces()`](https://ggsegverse.github.io/ggseg.formats/reference/atlas_spaces.md)
   or
-  [`atlas_surfaces()`](https://ggsegverse.github.io/ggseg.formats/reference/atlas_surfaces.md)
+  [`atlas_surfaces()`](https://ggsegverse.github.io/ggseg.formats/reference/atlas_templates.md)
   that the other vocabulary also holds. One token meaning two things is
   what made this ambiguous; `"suit"` was in both until 0.0.4.9052
 - Surface or space compatibility enforced in the **validator**. It must

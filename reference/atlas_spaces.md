@@ -19,9 +19,9 @@ A character vector of the accepted spaces.
 ## See also
 
 [`atlas_space()`](https://ggsegverse.github.io/ggseg.formats/reference/atlas_space.md),
-which reads the one an atlas records, and
-[`atlas_surfaces()`](https://ggsegverse.github.io/ggseg.formats/reference/atlas_surfaces.md),
-a separate vocabulary for the surface a vertex-indexed atlas is drawn
+which reads the one an atlas records.
+[`atlas_templates()`](https://ggsegverse.github.io/ggseg.formats/reference/atlas_templates.md)
+is a separate vocabulary: the template a vertex-indexed atlas is drawn
 on.
 
 ## Examples

@@ -9,7 +9,7 @@
 
     <a class="navbar-brand me-2" href="../index.html">ggseg.formats</a>
 
-    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">0.0.4.9059</small>
+    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">0.0.4.9060</small>
 
 
     <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbar" aria-controls="navbar" aria-expanded="false" aria-label="Toggle navigation">
@@ -46,6 +46,11 @@
     </div>
 
     <div class="section level2">
+<h2 class="pkg-version" data-toc-text="0.0.4.9060" id="ggsegformats-0049060">ggseg.formats 0.0.4.9060<a class="anchor" aria-label="anchor" href="#ggsegformats-0049060"></a></h2>
+<ul><li>
+<code><a href="../reference/atlas_template.html">atlas_surface()</a></code> and <code><a href="../reference/atlas_templates.html">atlas_surfaces()</a></code> are renamed <code><a href="../reference/atlas_template.html">atlas_template()</a></code> and <code><a href="../reference/atlas_templates.html">atlas_templates()</a></code>, with the old names deprecated. They returned <code>fsaverage5</code> or <code>suit</code>, which are templates; the surfaces a template has are <code>pial</code>, <code>white</code>, <code>inflated</code> and so on, so passing the result to a <code>surface</code> argument was a category error that read like the obvious thing to write.</li>
+</ul></div>
+    <div class="section level2">
 <h2 class="pkg-version" data-toc-text="0.0.4.9059" id="ggsegformats-0049059">ggseg.formats 0.0.4.9059<a class="anchor" aria-label="anchor" href="#ggsegformats-0049059"></a></h2>
 <ul><li>
 <code><a href="../reference/ggseg_atlas.html">ggseg_atlas()</a></code>’s documentation named four of the five types and constructors; it now defers to <code><a href="../reference/atlas_types.html">atlas_types()</a></code>, and a test holds it there.</li>
@@ -72,7 +77,7 @@
     <div class="section level2">
 <h2 class="pkg-version" data-toc-text="0.0.4.9052" id="ggsegformats-0049052">ggseg.formats 0.0.4.9052<a class="anchor" aria-label="anchor" href="#ggsegformats-0049052"></a></h2>
 <ul><li>
-<code><a href="../reference/atlas_spaces.html">atlas_spaces()</a></code> no longer offers <code>"suit"</code>. It was never set or read as a space: a cerebellar atlas stores vertex indices into the SUIT flatmap, so it reports <code><a href="../reference/atlas_surface.html">atlas_surface()</a></code> instead, and the frame its mesh sits in is recorded on the mesh by <code><a href="../reference/set_mesh_space.html">get_mesh_space()</a></code>. The token appeared in both vocabularies at once, which is what kept the rule ambiguous.</li>
+<code><a href="../reference/atlas_spaces.html">atlas_spaces()</a></code> no longer offers <code>"suit"</code>. It was never set or read as a space: a cerebellar atlas stores vertex indices into the SUIT flatmap, so it reports <code><a href="../reference/atlas_template.html">atlas_surface()</a></code> instead, and the frame its mesh sits in is recorded on the mesh by <code><a href="../reference/set_mesh_space.html">get_mesh_space()</a></code>. The token appeared in both vocabularies at once, which is what kept the rule ambiguous.</li>
 </ul></div>
     <div class="section level2">
 <h2 class="pkg-version" data-toc-text="0.0.4.9051" id="ggsegformats-0049051">ggseg.formats 0.0.4.9051<a class="anchor" aria-label="anchor" href="#ggsegformats-0049051"></a></h2>
@@ -86,7 +91,7 @@
 <h2 class="pkg-version" data-toc-text="0.0.4.9050" id="ggsegformats-0049050">ggseg.formats 0.0.4.9050<a class="anchor" aria-label="anchor" href="#ggsegformats-0049050"></a></h2>
 <ul><li>An atlas keeps the space it was built in when a verb rebuilds it. <code><a href="../reference/atlas_space.html">atlas_space()</a></code> was added in 0.0.4.9047 but only the constructor carried it, so <code><a href="../reference/region_manipulation.html">atlas_region_remove()</a></code>, <code><a href="../reference/atlas_core_add.html">atlas_core_add()</a></code>, <code><a href="../reference/atlas_relabel.html">atlas_relabel()</a></code> and every other verb returned an atlas with the space dropped, and <code>ggseg3d::add_atlas()</code> then refused to combine anatomy that had never moved.</li>
 <li>
-<code><a href="../reference/atlas_surface.html">atlas_surface()</a></code> reports the surface a vertex-based atlas is drawn on: <code>fsaverage5</code> for cortical atlases, <code>suit</code> for cerebellar ones, and <code>NULL</code> for subcortical and tract atlases, which carry their own meshes and centerlines and have a space rather than a surface. There is one flatmap per structure, so the surface follows from the type rather than being recorded per atlas. <code><a href="../reference/atlas_surfaces.html">atlas_surfaces()</a></code> lists them.</li>
+<code><a href="../reference/atlas_template.html">atlas_surface()</a></code> reports the surface a vertex-based atlas is drawn on: <code>fsaverage5</code> for cortical atlases, <code>suit</code> for cerebellar ones, and <code>NULL</code> for subcortical and tract atlases, which carry their own meshes and centerlines and have a space rather than a surface. There is one flatmap per structure, so the surface follows from the type rather than being recorded per atlas. <code><a href="../reference/atlas_templates.html">atlas_surfaces()</a></code> lists them.</li>
 </ul></div>
     <div class="section level2">
 <h2 class="pkg-version" data-toc-text="0.0.4.9049" id="ggsegformats-0049049">ggseg.formats 0.0.4.9049<a class="anchor" aria-label="anchor" href="#ggsegformats-0049049"></a></h2>
