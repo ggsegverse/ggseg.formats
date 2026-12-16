@@ -18,7 +18,7 @@ names a source space an atlas may still be in if it was built by hand.
 atlas_spaces()
 }
 \seealso{
-\code{\link[=atlas_space]{atlas_space()}}, which reads the one an atlas records, and
-\code{\link[=atlas_surfaces]{atlas_surfaces()}}, a separate vocabulary for the surface a vertex-indexed
-atlas is drawn on.
+\code{\link[=atlas_space]{atlas_space()}}, which reads the one an atlas records.
+\code{\link[=atlas_templates]{atlas_templates()}} is a separate vocabulary: the template a
+vertex-indexed atlas is drawn on.
 }

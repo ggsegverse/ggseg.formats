@@ -1,3 +1,12 @@
+# ggseg.formats 0.0.4.9060
+
+- `atlas_surface()` and `atlas_surfaces()` are renamed `atlas_template()` and
+  `atlas_templates()`, with the old names deprecated. They returned
+  `fsaverage5` or `suit`, which are templates; the surfaces a template has
+  are `pial`, `white`, `inflated` and so on, so passing the result to a
+  `surface` argument was a category error that read like the obvious thing to
+  write.
+
 # ggseg.formats 0.0.4.9059
 
 - `ggseg_atlas()`'s documentation named four of the five types and
