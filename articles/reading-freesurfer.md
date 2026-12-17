@@ -6,7 +6,7 @@ thickness, surface area, volume – into per-subject stats files, and its
 subjects. ggseg.formats has three readers for them. This vignette is a
 reference for what each one expects and what it gives back; for turning
 the result into a figure, see
-`vignette("freesurfer-files", package = "ggseg")`.
+[`vignette("freesurfer-files", package = "ggseg")`](https://ggsegverse.github.io/ggseg/articles/freesurfer-files.html).
 
 The chunks below are not evaluated, because they need a FreeSurfer
 subjects directory.

@@ -13,7 +13,7 @@ so a new one is a deliberate addition here, not something a caller invents."><me
 
     <a class="navbar-brand me-2" href="../index.html">ggseg.formats</a>
 
-    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">0.0.4.9060</small>
+    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">0.0.4.9061</small>
 
 
     <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbar" aria-controls="navbar" aria-expanded="false" aria-label="Toggle navigation">
@@ -58,9 +58,19 @@ so a new one is a deliberate addition here, not something a caller invents.</p>
 
     <div class="section level2">
     <h2 id="ref-usage">Usage<a class="anchor" aria-label="anchor" href="#ref-usage"></a></h2>
-    <div class="sourceCode"><pre class="sourceCode r"><code><span><span class="fu">atlas_types</span><span class="op">(</span><span class="op">)</span></span></code></pre></div>
+    <div class="sourceCode"><pre class="sourceCode r"><code><span><span class="fu">atlas_types</span><span class="op">(</span>from_volume <span class="op">=</span> <span class="cn">NULL</span><span class="op">)</span></span></code></pre></div>
     </div>
 
+    <div class="section level2">
+    <h2 id="arguments">Arguments<a class="anchor" aria-label="anchor" href="#arguments"></a></h2>
+
+
+<dl><dt id="arg-from-volume">from_volume<a class="anchor" aria-label="anchor" href="#arg-from-volume"></a></dt>
+<dd><p>Optionally filter by geometry provenance. <code>TRUE</code> returns
+the types delineated on a labelled volume, <code>FALSE</code> those built from
+streamlines. The default, <code>NULL</code>, returns every type.</p></dd>
+
+</dl></div>
     <div class="section level2">
     <h2 id="value">Value<a class="anchor" aria-label="anchor" href="#value"></a></h2>
     <p>Character vector of the valid atlas types.</p>
@@ -69,6 +79,11 @@ so a new one is a deliberate addition here, not something a caller invents.</p>
     <h2 id="details">Details<a class="anchor" aria-label="anchor" href="#details"></a></h2>
     <p>Read it rather than writing the strings out: a copied list goes stale
 silently, and the omission shows up as a type being rejected for no reason.</p>
+<p><code>from_volume</code> answers where a type's geometry comes from, so a caller that
+only handles one provenance can filter rather than restate the list.
+<code>tract</code> is the lone type built from streamlines; the rest are delineated on
+a labelled volume, which is why a lookup table can describe them and cannot
+describe a tract.</p>
     </div>
     <div class="section level2">
     <h2 id="see-also">See also<a class="anchor" aria-label="anchor" href="#see-also"></a></h2>
@@ -82,6 +97,10 @@ silently, and the omission shows up as a type being rejected for no reason.</p>
 <span class="r-in"><span></span></span>
 <span class="r-in"><span><span class="fu"><a href="atlas_type.html">atlas_type</a></span><span class="op">(</span><span class="fu"><a href="dk.html">dk</a></span><span class="op">(</span><span class="op">)</span><span class="op">)</span> <span class="op"><a href="https://rdrr.io/r/base/match.html" class="external-link">%in%</a></span> <span class="fu">atlas_types</span><span class="op">(</span><span class="op">)</span></span></span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> [1] TRUE</span>
+<span class="r-in"><span></span></span>
+<span class="r-in"><span><span class="co"># the types a lookup table can describe</span></span></span>
+<span class="r-in"><span><span class="fu">atlas_types</span><span class="op">(</span>from_volume <span class="op">=</span> <span class="cn">TRUE</span><span class="op">)</span></span></span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> [1] "cortical"     "subcortical"  "cerebellar"   "white_matter"</span>
 <span class="r-in"><span></span></span>
 </code></pre></div>
     </div>

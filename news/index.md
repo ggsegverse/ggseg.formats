@@ -1,5 +1,13 @@
 # Changelog
 
+## ggseg.formats 0.0.4.9061
+
+- [`atlas_types()`](https://ggsegverse.github.io/ggseg.formats/reference/atlas_types.md)
+  gains `from_volume`, splitting the vocabulary by where a type’s
+  geometry comes from. `tract` is built from streamlines, the rest are
+  delineated on a labelled volume, and consumers were each restating
+  that subset for themselves.
+
 ## ggseg.formats 0.0.4.9060
 
 - [`atlas_surface()`](https://ggsegverse.github.io/ggseg.formats/reference/atlas_template.md)

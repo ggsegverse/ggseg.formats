@@ -8,8 +8,16 @@ caller invents.
 ## Usage
 
 ``` r
-atlas_types()
+atlas_types(from_volume = NULL)
 ```
+
+## Arguments
+
+- from_volume:
+
+  Optionally filter by geometry provenance. `TRUE` returns the types
+  delineated on a labelled volume, `FALSE` those built from streamlines.
+  The default, `NULL`, returns every type.
 
 ## Value
 
@@ -20,6 +28,12 @@ Character vector of the valid atlas types.
 Read it rather than writing the strings out: a copied list goes stale
 silently, and the omission shows up as a type being rejected for no
 reason.
+
+`from_volume` answers where a type's geometry comes from, so a caller
+that only handles one provenance can filter rather than restate the
+list. `tract` is the lone type built from streamlines; the rest are
+delineated on a labelled volume, which is why a lookup table can
+describe them and cannot describe a tract.
 
 ## See also
 
@@ -34,4 +48,8 @@ atlas_types()
 
 atlas_type(dk()) %in% atlas_types()
 #> [1] TRUE
+
+# the types a lookup table can describe
+atlas_types(from_volume = TRUE)
+#> [1] "cortical"     "subcortical"  "cerebellar"   "white_matter"
 ```
