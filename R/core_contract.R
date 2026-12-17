@@ -393,6 +393,16 @@ brain_join_keys <- function() {
 #' Read it rather than writing the strings out: a copied list goes stale
 #' silently, and the omission shows up as a type being rejected for no reason.
 #'
+#' `from_volume` answers where a type's geometry comes from, so a caller that
+#' only handles one provenance can filter rather than restate the list.
+#' `tract` is the lone type built from streamlines; the rest are delineated on
+#' a labelled volume, which is why a lookup table can describe them and cannot
+#' describe a tract.
+#'
+#' @param from_volume Optionally filter by geometry provenance. `TRUE` returns
+#'   the types delineated on a labelled volume, `FALSE` those built from
+#'   streamlines. The default, `NULL`, returns every type.
+#'
 #' @return Character vector of the valid atlas types.
 #'
 #' @examples
@@ -400,10 +410,31 @@ brain_join_keys <- function() {
 #'
 #' atlas_type(dk()) %in% atlas_types()
 #'
+#' # the types a lookup table can describe
+#' atlas_types(from_volume = TRUE)
+#'
 #' @seealso [assert_atlas_core()], [core_contract]
 #' @export
-atlas_types <- function() {
-  c("cortical", "subcortical", "tract", "cerebellar", "white_matter")
+atlas_types <- function(from_volume = NULL) {
+  types <- c(
+    cortical = TRUE,
+    subcortical = TRUE,
+    tract = FALSE,
+    cerebellar = TRUE,
+    white_matter = TRUE
+  )
+  if (is.null(from_volume)) {
+    return(names(types))
+  }
+  if (
+    !is.logical(from_volume) || length(from_volume) != 1L || is.na(from_volume)
+  ) {
+    cli::cli_abort(
+      "{.arg from_volume} must be a single {.code TRUE} or {.code FALSE},
+       or {.code NULL}."
+    )
+  }
+  names(types)[types == from_volume]
 }
 
 

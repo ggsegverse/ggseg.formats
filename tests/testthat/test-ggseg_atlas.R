@@ -923,6 +923,37 @@ describe("atlas_types()", {
       vapply(list(dk(), aseg()), atlas_type, character(1)) %in% atlas_types()
     ))
   })
+
+  it("splits the vocabulary by geometry provenance", {
+    expect_identical(atlas_types(from_volume = FALSE), "tract")
+    expect_false("tract" %in% atlas_types(from_volume = TRUE))
+  })
+
+  it("partitions the vocabulary, losing and inventing nothing", {
+    # The point of the filter is that a sixth type cannot slip through
+    # unclassified, so assert the partition rather than either literal list.
+    expect_setequal(
+      c(atlas_types(from_volume = TRUE), atlas_types(from_volume = FALSE)),
+      atlas_types()
+    )
+    expect_length(
+      intersect(
+        atlas_types(from_volume = TRUE),
+        atlas_types(from_volume = FALSE)
+      ),
+      0L
+    )
+  })
+
+  it("leaves the unfiltered call untouched", {
+    expect_identical(atlas_types(from_volume = NULL), atlas_types())
+  })
+
+  it("rejects a from_volume that is not a single TRUE or FALSE", {
+    expect_error(atlas_types(from_volume = NA), "single")
+    expect_error(atlas_types(from_volume = c(TRUE, FALSE)), "single")
+    expect_error(atlas_types(from_volume = "yes"), "single")
+  })
 })
 
 

@@ -4,7 +4,12 @@
 \alias{atlas_types}
 \title{The atlas types this ecosystem draws}
 \usage{
-atlas_types()
+atlas_types(from_volume = NULL)
+}
+\arguments{
+\item{from_volume}{Optionally filter by geometry provenance. \code{TRUE} returns
+the types delineated on a labelled volume, \code{FALSE} those built from
+streamlines. The default, \code{NULL}, returns every type.}
 }
 \value{
 Character vector of the valid atlas types.
@@ -17,11 +22,20 @@ so a new one is a deliberate addition here, not something a caller invents.
 \details{
 Read it rather than writing the strings out: a copied list goes stale
 silently, and the omission shows up as a type being rejected for no reason.
+
+\code{from_volume} answers where a type's geometry comes from, so a caller that
+only handles one provenance can filter rather than restate the list.
+\code{tract} is the lone type built from streamlines; the rest are delineated on
+a labelled volume, which is why a lookup table can describe them and cannot
+describe a tract.
 }
 \examples{
 atlas_types()
 
 atlas_type(dk()) \%in\% atlas_types()
+
+# the types a lookup table can describe
+atlas_types(from_volume = TRUE)
 
 }
 \seealso{
