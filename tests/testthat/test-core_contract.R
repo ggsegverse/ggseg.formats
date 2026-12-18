@@ -210,6 +210,29 @@ describe("context() and regions()", {
     expect_false(grepl(pattern, "BackgrounddFreeSurfer_Defined_Medial_Wall"))
   })
 
+  it("refuses a pattern the regex engine will not compile", {
+    expect_error(
+      labels_to_pattern(paste0("label_", seq_len(5000))),
+      "more than one pattern can match"
+    )
+  })
+
+  it("reports that refusal without reprinting the pattern", {
+    # The whole point: grepl() reports a bad pattern by printing all of it,
+    # which for this input is over 30,000 characters at the caller.
+    msg <- tryCatch(
+      labels_to_pattern(paste0("label_", seq_len(5000))),
+      error = conditionMessage
+    )
+    expect_lt(nchar(paste(msg, collapse = " ")), 500L)
+  })
+
+  it("still builds a pattern for a label count that does compile", {
+    pattern <- labels_to_pattern(paste0("label_", seq_len(1000)))
+    expect_true(grepl(pattern, "label_1"))
+    expect_false(grepl(pattern, "label_9999"))
+  })
+
   it("is accepted by a geometry verb in place of a pattern", {
     atlas <- aseg()
     expect_no_error(

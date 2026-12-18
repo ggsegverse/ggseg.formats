@@ -353,7 +353,9 @@ labels_to_pattern <- function(labels) {
     return("$x")
   }
   escaped <- gsub("([][^$.|?*+(){}\\])", "\\\\\\1", labels)
-  paste0("^(", paste(escaped, collapse = "|"), ")$")
+  pattern <- paste0("^(", paste(escaped, collapse = "|"), ")$")
+  check_pattern_compiles(pattern, length(labels), rlang::caller_env())
+  pattern
 }
 
 
@@ -689,4 +691,35 @@ is_context_label <- function(labels, core) {
     )
   }
   !labels %in% core$label
+}
+
+
+#' Refuse a pattern the regex engine will not compile
+#'
+#' Both TRE and PCRE give up somewhere past 2500 alternation branches, and the
+#' limit is the branch count rather than the pattern's length. Returning the
+#' pattern anyway moves the failure into the caller's own `grepl()`, which
+#' reports it by printing the whole pattern -- tens of thousands of characters
+#' of it.
+#' @noRd
+check_pattern_compiles <- function(pattern, n, call = rlang::caller_env()) {
+  compiles <- tryCatch(
+    {
+      grepl(pattern, "")
+      TRUE
+    },
+    error = function(e) FALSE,
+    warning = function(w) FALSE
+  )
+  if (compiles) {
+    return(invisible(pattern))
+  }
+  cli::cli_abort(
+    c(
+      "{.arg labels} holds {n} labels, more than one pattern can match.",
+      "i" = "Match in batches, as {.fun atlas_prune_small} does:
+             {.code split(labels, ceiling(seq_along(labels) / 500))}."
+    ),
+    call = call
+  )
 }
