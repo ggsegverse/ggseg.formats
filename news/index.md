@@ -1,5 +1,12 @@
 # Changelog
 
+## ggseg.formats 0.0.4.9062
+
+- The `selectors` example passes `pattern`, not `labels`. ggseg.extra
+  renamed that argument in 1.9.9.9174, so the documented call warned.
+  The return value now names both spellings, since this package’s own
+  verbs still take `labels`.
+
 ## ggseg.formats 0.0.4.9061
 
 - [`atlas_types()`](https://ggsegverse.github.io/ggseg.formats/reference/atlas_types.md)
