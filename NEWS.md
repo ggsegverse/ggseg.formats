@@ -4,6 +4,12 @@
   compile. Past about 2500 labels it built one anyway and the failure landed
   in the caller's own `grepl()`, which reports a bad pattern by printing the
   whole of it -- over 30,000 characters.
+# ggseg.formats 0.0.4.9062
+
+- The `selectors` example passes `pattern`, not `labels`. ggseg.extra renamed
+  that argument in 1.9.9.9174, so the documented call warned. The return
+  value now names both spellings, since this package's own verbs still take
+  `labels`.
 
 # ggseg.formats 0.0.4.9061
 
