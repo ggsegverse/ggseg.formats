@@ -202,7 +202,7 @@ migrate_atlas_hemi <- function(atlas) {
 
 #' Select an atlas's backdrop, or its regions, in a geometry verb
 #'
-#' The geometry verbs take `labels` and `exclude` as patterns, and a
+#' The geometry verbs select by pattern, and a
 #' backdrop has to be addressed separately from the parcels: what makes a
 #' cortical silhouette read as a brain is its sulci, which are fine detail,
 #' so it wants gentler simplification and a smoothing method that does not
@@ -218,14 +218,15 @@ migrate_atlas_hemi <- function(atlas) {
 #' These ask the atlas instead. The lookup table decides what is backdrop
 #' when the atlas is built; this is how that decision is read back.
 #'
-#' @return A function of an atlas returning a pattern, which `labels` and
-#'   `exclude` accept.
+#' @return A function of an atlas returning a pattern, accepted by a
+#'   geometry verb's selecting arguments: `pattern` and `exclude` in
+#'   ggseg.extra, `labels` and `exclude` here.
 #' @name selectors
 #' @examples
 #' # gentler on the backdrop than on the parcels
 #' \dontrun{
 #' atlas |>
-#'   atlas_simplify(keep = 0.5, labels = context()) |>
+#'   atlas_simplify(keep = 0.5, pattern = context()) |>
 #'   atlas_simplify(keep = 0.25, exclude = context())
 #' }
 #' @rdname selectors

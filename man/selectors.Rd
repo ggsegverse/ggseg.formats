@@ -11,11 +11,12 @@ context()
 regions()
 }
 \value{
-A function of an atlas returning a pattern, which \code{labels} and
-\code{exclude} accept.
+A function of an atlas returning a pattern, accepted by a
+geometry verb's selecting arguments: \code{pattern} and \code{exclude} in
+ggseg.extra, \code{labels} and \code{exclude} here.
 }
 \description{
-The geometry verbs take \code{labels} and \code{exclude} as patterns, and a
+The geometry verbs select by pattern, and a
 backdrop has to be addressed separately from the parcels: what makes a
 cortical silhouette read as a brain is its sulci, which are fine detail,
 so it wants gentler simplification and a smoothing method that does not
@@ -36,7 +37,7 @@ when the atlas is built; this is how that decision is read back.
 # gentler on the backdrop than on the parcels
 \dontrun{
 atlas |>
-  atlas_simplify(keep = 0.5, labels = context()) |>
+  atlas_simplify(keep = 0.5, pattern = context()) |>
   atlas_simplify(keep = 0.25, exclude = context())
 }
 }
