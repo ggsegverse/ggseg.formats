@@ -1,722 +1,223 @@
-# ggseg.formats 0.0.4.9063
-
-- `labels_to_pattern()` refuses to return a pattern the regex engine cannot
-  compile. Past about 2500 labels it built one anyway and the failure landed
-  in the caller's own `grepl()`, which reports a bad pattern by printing the
-  whole of it -- over 30,000 characters.
-# ggseg.formats 0.0.4.9062
-
-- The `selectors` example passes `pattern`, not `labels`. ggseg.extra renamed
-  that argument in 1.9.9.9174, so the documented call warned. The return
-  value now names both spellings, since this package's own verbs still take
-  `labels`.
-
-# ggseg.formats 0.0.4.9061
-
-- `atlas_types()` gains `from_volume`, splitting the vocabulary by where a
-  type's geometry comes from. `tract` is built from streamlines, the rest are
-  delineated on a labelled volume, and consumers were each restating that
-  subset for themselves.
-
-# ggseg.formats 0.0.4.9060
-
-- `atlas_surface()` and `atlas_surfaces()` are renamed `atlas_template()` and
-  `atlas_templates()`, with the old names deprecated. They returned
-  `fsaverage5` or `suit`, which are templates; the surfaces a template has
-  are `pial`, `white`, `inflated` and so on, so passing the result to a
-  `surface` argument was a category error that read like the obvious thing to
-  write.
-
-# ggseg.formats 0.0.4.9059
-
-- `ggseg_atlas()`'s documentation named four of the five types and
-  constructors; it now defers to `atlas_types()`, and a test holds it there.
-
-# ggseg.formats 0.0.4.9058
-
-- Documentation corrections: the `ggseg_atlas` class is described as S7, the
-  bundled atlases as shipping `brain_polygons` rather than sf, and the atlas
-  type lists include `white_matter`.
-
-# ggseg.formats 0.0.4.9057
-
-- `read_atlas_files()` resolves the hemisphere per file rather than per match
-  set. One `aseg.stats` alongside the `lh.`/`rh.` files sent every file down
-  the unprefixed branch, so each cortical region came back twice under one
-  name: on the bundled fixtures that is 34 duplicated `subject`/`label` pairs,
-  which a join against an atlas would silently average across hemispheres.
-# ggseg.formats 0.0.4.9056
-
-- Deprecation warnings name `as_ggseg_atlas()` rather than `convert_atlas()`.
-  `convert_atlas()` is deliberately internal -- its own documentation says the
-  public door is `as_ggseg_atlas()` -- so a user following
-  `as_brain_atlas()`'s advice got `object 'convert_atlas' not found`. The two
-  legacy-conversion warnings also read "use `ggseg_atlas()` (use
-  `convert_atlas()`)", naming two functions and meaning a third.
-
-# ggseg.formats 0.0.4.9054
-
-- `suit()` is built here from its source volume instead of being imported from
-  ggsegSUIT, which was deprecated into this package and archived, leaving the
-  one bundled atlas nobody could rebuild. Its regions, labels, palette and
-  views are unchanged, and its deep nuclei occupy the same space to within
-  0.03 mm; the flatmap outlines are rebuilt and polished, which removes the
-  voxel staircase the archived build had simplified away by other means.
-  suit also stops being the only atlas carrying an S7 class frozen before
-  `space` existed.
-
-# ggseg.formats 0.0.4.9053
-
-- `aseg()` reports its space as `mni305`. It is built from fsaverage5's own
-  aseg, so the meshes were always in that space and the declaration records it
-  without moving a coordinate: the rebuilt atlas's meshes, 2D geometry, core,
-  palette and views are byte-identical to the previous build. It can now be
-  combined with `tracula()` in 3D, which `ggseg3d::add_atlas()` previously
-  refused for want of a recorded space. Needs ggseg.extra >= 1.9.9.9173.
-
-# ggseg.formats 0.0.4.9052
-
-- `atlas_spaces()` no longer offers `"suit"`. It was never set or read as a
-  space: a cerebellar atlas stores vertex indices into the SUIT flatmap, so it
-  reports `atlas_surface()` instead, and the frame its mesh sits in is recorded
-  on the mesh by `get_mesh_space()`. The token appeared in both vocabularies at
-  once, which is what kept the rule ambiguous.
-
-# ggseg.formats 0.0.4.9051
-
-- The three bundled atlases were rebuilt against the published ggseg.extra
-  pipeline, so they no longer carry geometry from the hand-run scripts that
-  predate it. Every region, label, palette entry and view name is unchanged;
-  only the outlines moved. `dk()` draws `lh_cuneus` in the superior view and
-  `tracula()` draws the acoustic radiations in the coronal view, neither of
-  which the previous build reached. Outlines are denser throughout, from
-  `keep = 0.25`; the previous `keep = 0.2` was passed to `atlas_smooth()`,
-  which has not accepted it since the argument moved to `atlas_polish()`, so
-  that step had been failing rather than simplifying.
-- `make_aseg_atlas.R` prunes the cerebellum from the coronal view again. It
-  asked for the view by the name `coronal`, but the pipeline numbers its
-  slabs, so the prune matched nothing and the rebuilt atlas drew cerebellar
-  cortex across the panel the other structures share. The view is now matched
-  by prefix and the match asserted.
-- `tracula()` records its space as `mni305`. Its centerlines move about
-  15.5 mm in y and 10.5 mm in z into the surface frame, so a saved 3D figure
-  combining it with a cortical atlas will shift; the combination was already
-  permitted, and is now correctly aligned.
-
-# ggseg.formats 0.0.4.9050
-
-- An atlas keeps the space it was built in when a verb rebuilds it.
-  `atlas_space()` was added in 0.0.4.9047 but only the constructor carried
-  it, so `atlas_region_remove()`, `atlas_core_add()`, `atlas_relabel()` and
-  every other verb returned an atlas with the space dropped, and
-  `ggseg3d::add_atlas()` then refused to combine anatomy that had never
-  moved.
-- `atlas_surface()` reports the surface a vertex-based atlas is drawn on:
-  `fsaverage5` for cortical atlases, `suit` for cerebellar ones, and `NULL`
-  for subcortical and tract atlases, which carry their own meshes and
-  centerlines and have a space rather than a surface. There is one flatmap
-  per structure, so the surface follows from the type rather than being
-  recorded per atlas. `atlas_surfaces()` lists them.
-
-# ggseg.formats 0.0.4.9049
-
-- `warn_unmatched_atlas_data()` no longer reports every row as unmatched
-  when the atlas or the data is an `sf` object. `[` on `sf` keeps the
-  geometry column whatever is asked for, so the comparison key matched
-  nothing. The message also no longer says the rows are not drawn, which
-  was untrue for `brain_join()`, whose caller keeps them.
-
-# ggseg.formats 0.0.4.9048
-
-- `join_atlas_data()` drops a `data` column the atlas already defines and
-  keeps the atlas's, instead of renaming the atlas's to `atlas_<name>`. A
-  caller's `hemi` column used to leave the atlas's unreachable under the
-  name every plotting argument means by it.
-- `warn_unmatched_atlas_data()` is exported, so a package joining atlas
-  geometry its own way reports an unmatched row in the same words and under
-  the same condition class as `join_atlas_data()` does.
-
-# ggseg.formats 0.0.4.9047
-
-- A view pattern that is not a valid regular expression is refused by name,
-  the way a region pattern already was. `atlas_view_keep(atlas, "axial_[",
-  match = "pattern")` surfaced a bare regex-compilation error naming neither
-  `views` nor `match`.
-# ggseg.formats 0.0.4.9046
-
-- `atlas_space()` and `atlas_spaces()` record which coordinate space an
-  atlas's geometry is in, so two atlases can be checked before being drawn in
-  one scene. `NULL` means unrecorded, which is what every atlas built before
-  this says.
-
-# ggseg.formats 0.0.4.9045
-
-- `require_sf()` is exported, with an `alternative` argument for the caller's
-  own sf-free route. ggseg carried its own copy; the rule it enforces -- a
-  function handing back an `sf` object requires sf -- is the same in both.
-
-# ggseg.formats 0.0.4.9044
-
-- `draw_context_first()` is exported: the row reordering that puts contextual
-  geometry behind the parcels, which ggseg carried its own copy of. Renamed
-  from the internal `order_context_behind()`, whose name described the result
-  while its body described the row order.
-
-# ggseg.formats 0.0.4.9043
-
-- Contextual geometry is decided by the atlas, not by the label's name. `core`
-  is the list of parcels, so a label carrying geometry with no `core` row is
-  backdrop; the reserved backdrop names are no longer consulted when colouring
-  or ordering. Nothing an atlas draws changes -- all 120 atlas objects in the
-  published packages produce a byte-identical palette -- but a parcel named
-  like a backdrop can no longer be demoted, and backdrop a third-party atlas
-  named something else is no longer coloured as a parcel.
-
-- Building an atlas whose `core` holds contextual geometry now says so, naming
-  the rows. `core` is the list of parcels, so backdrop inside it is coloured
-  and ordered as one. The message is raised for the atlas author at
-  construction and never reaches the user of a published atlas.
-
-# ggseg.formats 0.0.4.9042
+# ggseg.formats 0.0.4.9064
 
 ## Breaking changes
 
-- `tracula()`'s core column `group` is now `tract_group`. `group` is
-  ggplot2's, and `ggseg` assigns it per polygon feature, so the tract
-  classification could not survive being drawn -- the 2D path already renamed
-  it to `.group` to get it out of the way. Read it as
+- An atlas is an S7 object, not a classed list, and `$` is no longer part of
+  its interface. `atlas$core` is an error; use `atlas_core()`. Every property
+  has an accessor, and the accessors also work on atlases built by 0.0.4.
+- `type` is read-only and computed from the class. Use `set_atlas_type()` to
+  retype an atlas.
+- Assigning to a property validates, so a multi-slot edit must land in one
+  step via `S7::props()`.
+- Every atlas records the schema version it was built against.
+  `atlas_schema()`, `atlas_schema_version()` and `atlas_schema_is_current()`
+  read it and `assert_ggseg_atlas()` refuses a stale atlas,
+  naming `as_ggseg_atlas()`, which upgrades it without recomputing geometry.
+- Requires R >= 4.2 and S7 >= 1.0.0.
+- `region` is a short, hemisphere-free key derived from `label`
+  (`"bankssts"`), not a long-form display name. Translate your own tables with
+  `legacy_region_map()`; see `vignette("migrating-atlases")`.
+- The long-form name lives in a new `core` column `display`, read with
+  `atlas_display()`. `suit()` gains it.
+- `core$hemi` is a closed vocabulary: `"left"`, `"right"`, `"midline"` or
+  `NA`. The legacy spellings `"mid"`, `"middle"`, `"vermis"` and `"subcort"`
+  are still accepted as input and normalised on the way in.
+- Duplicate `core$label` values are an error from `ggseg_atlas()` and
+  `brain_atlas()`, naming the duplicates, where 0.0.4 only warned. Legacy
+  conversion still collapses alias rows with a warning.
+- Every verb taking a pattern matches it against `label` by default, not
+  `region`. Pass `match_on = "region"` for the old behaviour.
+  `atlas_region_rename()` now edits the region text the matched rows already
+  have, so renames can be chained; pass a function to set a region outright.
+- `atlas_regions()`, `atlas_labels()` and `atlas_display()` return their
+  `core` column unchanged -- one value per row, in row order -- instead of a
+  sorted unique set, so the three are row-aligned. `sort(unique(x))` recovers
+  the old value.
+- `atlas_view_remove()`, `atlas_view_keep()`, `atlas_prune_region()` and
+  `atlas_prune_small()` match `views` as whole view names, case-insensitively,
+  rather than as regular expressions. Pass `match = "pattern"` for the old
+  behaviour; `"a|b"` still means `c("a", "b")`.
+- `atlas_prune_small(scope = "piece")` keeps a region's largest piece anywhere
+  in the atlas rather than in each view, so an atlas built with it may draw
+  fewer specks.
+- `white_matter` is a fifth atlas type, for white-matter atlases built from a
+  label map; it stores and draws what a subcortical atlas does. The
+  abbreviated spelling `"wm"` is deprecated and repaired with a warning.
+- `tracula()`'s core column `group` is now `tract_group`; `group` belongs to
+  ggplot2 and could not survive being drawn. Read it as
   `atlas_core(tracula())$tract_group`.
 - `atlas_core_add()` refuses a column named `x`, `y`, `group`, `subgroup`,
-  `PANEL` or `flipped_aes`. Those belong to the plotting packages, and a
-  classification under one of those names is overwritten at draw time rather
-  than drawn.
+  `PANEL` or `flipped_aes`, which the plotting packages overwrite at draw
+  time.
+- Contextual geometry is decided by the atlas, not by the label's name: a
+  label with geometry but no `core` row is backdrop. The reserved backdrop
+  names are no longer consulted when colouring or ordering.
+- `ggseg_atlas()` no longer rejects an atlas whose 2D geometry covers fewer
+  than 80% of `core` labels, so every single-view subset is valid and
+  plottable. Coverage below 90% warns for information only.
+- `as.list()` keeps `provenance`.
 
-## New features
+## Deprecations
 
-- `join_atlas_data()` and `resolve_join_keys()` put the rule for joining a
-  caller's data onto an atlas in one place, so every plotting package agrees.
-  `label` is taken alone when present, since it is unique and the other keys
-  can only remove matches; otherwise `region` and `hemi`. Rows matching no
-  atlas row are reported by an anti-join over every key rather than dropped
-  in silence, and a column the atlas already defines keeps the caller's name
-  while the atlas's moves to `atlas_<name>`.
-
-# ggseg.formats 0.0.4.9041
-
-- The `hemi` vocabulary and its source spellings are each written once
-  internally, so the three validators that enforce them cannot disagree about
-  what `mid` means.
-- Breaking, with a deprecation path: the atlas type `"wm"` is now
-  `"white_matter"`, because the abbreviation reads as jargon next to `tract`
-  and hides exactly the distinction a reader needs. `ggseg_data_wm()` and
-  `is_wm_atlas()` are deprecated in favour of `ggseg_data_white_matter()` and
-  `is_white_matter_atlas()`, and `type = "wm"` is repaired with a deprecation
-  warning on construction and on every legacy conversion path. No published
-  atlas carried the old spelling -- all 109 objects were read to check -- so
-  nothing on r-universe needs rebuilding.
-- `assert_atlas_core()` applies the schema rules `ggseg_atlas()` enforces on
-  `core` without building an atlas, and `atlas_types()` is exported, so a
-  caller can read the type vocabulary rather than copy it.
-- `brain_join_keys()` states the columns user data joins an atlas on, so
-  `ggseg` and `ggseg3d` match data the same way instead of each spelling the
-  vocabulary out.
-- `df_nest()` groups the rows in one pass instead of scanning and subsetting
-  the whole table once per key. `atlas_prune_weak()` on a 1000-label atlas
-  goes 30.0 s -> 10.5 s, and the view verbs 2-4x, because every re-pack went
-  through it.
-- An `NA` key no longer corrupts the nested geometry. `df[[key]] == k` is `NA`
-  for an `NA` key and an `NA` index yields a row of `NA`s, so the `NA` row
-  leaked into its neighbour's group as an all-`NA` row AND the `NA` group came
-  back as every row filled with `NA`.
-- `aggregate_brain_values()` keys on `match()` indices rather than pasted
-  values, so an `NA` key stays distinct from one spelled `"NA"` and two
-  numeric keys that print alike stay distinct. That rule is now written once,
-  as `df_key()`, shared with the polygon ops rather than spelled out twice.
-
-## Bug fixes
-
-- A legacy cerebellar 3D atlas keeps its deep-nucleus meshes. `cerebellar`
-  was missing from the mesh-bearing types, so the meshes were dropped in
-  silence rather than carried across.
-
-- Legacy upgrade paths handle `cerebellar` and `wm` atlases. Three separate
-  type-to-payload maps knew only three of the five `atlas_types()`, so
-  `convert_legacy_brain_atlas(atlas_2d = suit())` blamed the data and a legacy
-  list cerebellar atlas aborted with "Unknown atlas type".
-- `convert_legacy_brain_atlas()` keeps a 2D atlas's per-region `meshes`, which
-  a cerebellar atlas stores its deep nuclei in.
-- Legacy tract atlases convert again: the legacy mesh converter dropped
-  `metadata`, where the centerline lives, so every one aborted with "No valid
-  centerlines could be extracted from meshes".
-- `set_atlas_core()` clears the palette when no label survives the re-key,
-  instead of keeping a zero-length named one. `atlas_sf()` and
-  `as.data.frame()` only test `!is.null()`, so the empty palette wrote
-  `colour = NA` for every region.
-- `read_freesurfer_table()` refuses a repeated column name instead of dropping
-  its values, and says why `check.names` cannot be passed through `...`.
-
-- `read_freesurfer_table()` keeps the dots in a label. It rewrote every dot to
-  a dash to undo `read.table()`'s mangling, which destroyed all 42 `tracula()`
-  labels and left the stats table joining to nothing.
-- `ggseg_data_tract()` names a centerline of fewer than two points, instead of
-  aborting with `subscript out of bounds` from the tangent computation.
-- `atlas_region_rename()` warns when its `pattern` selects no row, for a
-  function `replacement` as well as a string.
-- `migrate_atlas_hemi()` names a `core` carrying no `hemi` column, instead of
-  aborting with a recycling error from the assignment.
-- `atlas_view_keep()` on an sf atlas requires `sf` where it needs it, as
-  `atlas_view_remove()` already did, rather than part-way through the call.
-- `atlas_prune_weak()` prunes a label holding regex metacharacters. The views
-  it ruled out kept `lh_V5-MT+_L` (ggsegBrainnetome) silently, and a label
-  with an unbalanced `(` aborted.
-- `atlas_prune_weak()` no longer re-walks every view once per label: it prunes
-  once per view, in batches, and sums areas by key. `dk()` 3.2 s -> 0.3 s,
-  `ggsegBrainnetome` (246 labels) 59 s -> 1.4 s. Cost still grows with the
-  atlas; it is the per-label repetition that is gone.
-- `atlas_prune_region()` warns when its `pattern` selects no region, instead of
-  returning the atlas untouched. A label is the obvious thing to pass, and
-  `lh_V5-MT+_L` reads its `+` as a quantifier, so the call did nothing in
-  silence. A pattern the regex engine cannot compile now names itself, rather
-  than surfacing a bare engine error.
-- `polygon_geometry_areas()` keeps an `NA` label distinct from one spelled
-  `"NA"`; they shared a key and so shared their summed area, which could carry
-  a region past an `atlas_prune_small()` cut. `polygons_remove_small()` and
-  `polygons_remove_small_pieces()` now key on the same `match()` indices, so
-  all three agree.
-- `tracula()` is no longer mirrored left-to-right in 3D. Its cached build
-  artefact predated the fix that reads `.trk` streamlines into RAS world
-  millimetres, so every tract sat on the opposite side of the midline from the
-  hemisphere it was labelled. 2D was unaffected. Rebuilding also clears the
-  whole cache now, step 1 included, so a stale artefact cannot survive a
-  rebuild again.
-
-## New features
-
-- `atlas_region_remove()`, `atlas_region_keep()`, `atlas_region_rename()` and
-  `atlas_prune_region()` take `ignore.case`, as `atlas_region_contextual()`
-  already did. An exported signature change; the default `TRUE` keeps current
-  behaviour, and `FALSE` matches labels that differ only in case without
-  relying on locale-dependent folding.
-- `labels_to_pattern()` is exported, for matching labels literally where a
-  verb takes a pattern.
-- `aggregate_brain_values()` and `warn_collapsed_rows()` are exported.
-  They move here from ggseg, so ggseg3d can collapse several data rows per
-  region with one shared implementation instead of letting the last row win.
-
-## Breaking changes
-
-- A published 2.x atlas that ships a legacy `hemi` spelling upgrades again.
-  `as_ggseg_atlas()` repaired `core` on one of its two paths only, so six
-  atlas objects in four packages -- three cerebellar atlases in ggsegCraddock,
-  one in ggsegMcalt, `aal3_cerebellum` in ggsegAal, and ggsegDemoatlas --
-  stopped converting at all.
-- `set_atlas_geom()` on a pre-2.0 atlas no longer discards the write. The
-  geometry it wrote was shadowed by the atlas's own top-level `sf`, which won
-  back at the next coercion.
-- A `wm` atlas can no longer be built with a subcortical payload. S7 runs the
-  validator while a two-level subclass still carries its parent's class, so
-  the type it checked against was the parent's.
-- `as.list()` keeps `provenance`, which the documented legacy-copy recipe
-  `structure(as.list(a), class = ...)` was dropping.
-- Requires R >= 4.2, which is S7 1.0.0's own floor.
-- Every atlas records the schema version it was built against.
-  `atlas_schema()` reads it, `atlas_schema_version()` is what the installed
-  package builds, and `as_ggseg_atlas()` upgrades a stale one by rebuilding it
-  through the current constructor -- no source data, no geometry recomputed.
-  This exists because a serialized S7 object carries a frozen copy of its
-  class: add a property and an atlas built earlier does not merely lack it,
-  reading it is an error while `S7::validate()` still passes against the
-  frozen validator. `assert_ggseg_atlas()` now refuses a stale atlas and says
-  how to upgrade it.
-- An atlas is now an S7 object, not a classed list, and `$` is no longer part
-  of its interface. `atlas$core` is an error; use `atlas_core()`. Every
-  property has an accessor, and the accessors work on atlases built by older
-  releases as well as this one.
-- `atlas_core()`, `atlas_data()` and `atlas_name()` are new. There was no
-  supported way to reach the core table before, which is why `$core` was so
-  widely used.
-- `type` is read-only and computed from the class, so it can no longer
-  disagree with the class or the payload. Use `set_atlas_type()` to retype.
-- Assigning to a property validates. `atlas@core <- <table with duplicated
-  labels>` is an error where the list accepted it in silence. A multi-slot
-  edit must land in one step via `S7::props()`, because the validator spans
-  properties.
-- `as_ggseg_atlas()` upgrades a legacy list atlas to the S7 object. No source
-  data is needed and no geometry is recomputed, so a published atlas can be
-  converted without rebuilding it.
-- The closed `hemi` vocabulary is now an invariant of the class, not only a
-  check in the constructor: an atlas cannot be assigned a `hemi` outside
-  `left`/`right`/`midline`/`NA` at any point. The legacy spellings -- `vermis`,
-  `middle`, `lh`, `rh` -- are still accepted as *input* and normalised on the
-  way in, which is what keeps the published atlases that ship them loading.
-- `set_atlas_name()`, `set_atlas_geom()` and `set_atlas_core()` are new, and
-  `has_atlas_geom()`, `has_atlas_vertices()`, `has_atlas_meshes()`,
-  `has_atlas_centerlines()` and `has_atlas_3d()` answer which geometry an
-  atlas carries. Converting the consumer packages found these by what they
-  forced: every one of them was a place a package had to reach past the
-  accessors to write geometry, rename an atlas, or ask whether there was
-  anything to draw in 3D.
-- `set_atlas_core()` takes the palette alongside the core table, because the
-  two are keyed on the same labels and the validator spans properties. It also
-  keeps S7 an implementation detail: an atlas-editing package no longer needs
-  `Imports: S7` to make a paired edit.
-- Requires S7 >= 1.0.0. The 1.0.0 release stores a shared reference to a
-  class rather than copying it into every object, which makes a serialized
-  atlas dramatically smaller -- a toy object that took ~152 KB under 0.2.2
-  takes about 1 KB.
-- `as_ggseg_atlas()` is what a package should call on an atlas it was handed:
-  it answers for every representation an atlas arrives in and returns the
-  current one, so downstream code has a single kind of object to reason about.
-  It now takes `arg` and `call`, names the caller's own argument in an error,
-  and raises `ggseg.formats_not_atlas` or `ggseg.formats_invalid_atlas` so the
-  two failures can be told apart. `assert_ggseg_atlas()` checks and hands back
-  whatever it was given, which is how a legacy list reached `as.data.frame()`
-  in `brain_join()`. The S3 dispatch behind the conversion is now internal:
-  nothing outside this package ever registered a method, and the atlas types
-  are a closed set.
-- `print()`, `plot()`, `as.data.frame()`, `as.list()` and `names()` reach a
-  legacy list atlas again. A package cannot register an S7 method on a base
-  generic *and* an S3 method on the same generic: with the S7 method present,
-  the `S3method()` directive lands in the package's own method table and never
-  reaches base's, where dispatch looks. `plot()` on a published atlas fell
-  through to `plot.default()` and failed; `print()` dumped 520 lines of raw
-  list where it had shown a 22-line summary. Every base-generic method is now
-  registered with `S7::method()` in `R/zzz_methods.R`, against both the S7
-  class and the S3 class, so one set of methods serves the S7 object and the
-  legacy list identically. S3 and S7 registrations must not be mixed on one
-  generic: with an S7 method present, an `S3method()` directive for the same
-  generic lands in the package's own method table and `load_all()` aborts.
-- Every setter works on a legacy list atlas again. They reached their slot
-  with `@`, which on a tagged list makes R try S4 semantics and fail with
-  `"cortical_atlas" is not a defined class`, so five of the six were broken
-  for exactly the atlases every atlas package still ships.
-- `set_atlas_palette(atlas, NULL)` clears the palette. A palette-less atlas is
-  a state the class allows, so the setter can now produce it.
-- `migrate_atlas_hemi()` therefore repairs legacy list atlases only, which is
-  the only kind that can carry a legacy spelling.
-- A structurally invalid atlas can no longer be constructed.
-  `assert_ggseg_atlas()`, `validate_ggseg_atlas()` and `is_ggseg_atlas()`
-  therefore apply to legacy list atlases.
-- `atlas_prune_region()` and `atlas_prune_small()` scope `views` by whole
-  view name, case-insensitively, rather than as a regular expression, and
-  gain `match = "pattern"` for the old behaviour. This is the same change
-  the view verbs got, applied to the argument that scopes a prune.
-- `atlas_view_remove()` and `atlas_view_keep()` match `views` as whole view
-  names, case-insensitively, rather than as a regular expression. A name
-  inside another view's name no longer takes both views with it. Pass
-  `match = "pattern"` for the old behaviour. `"a|b"` still means
-  `c("a", "b")`.
-- The bundled `aseg()` atlas is rebuilt. Its 29 labels and 18 regions are
-  unchanged, but it now carries three views rather than seven: `axial_2`,
-  `coronal_2` and `sagittal_left`, one per plane. `axial_3` through
-  `axial_6`, `coronal_1` and `sagittal` are gone. Every structure still
-  appears -- the dropped views repeated what these three show, one of them
-  being the best view of no structure at all. Code naming an aseg view must
-  be updated; code that does not name views is unaffected.
-- `aseg()` now reports `midline` as well as `left` and `right`. Structures on
-  the midline, such as the brain stem, were previously forced to a side.
-- The rebuild preserves the sulci: the cortex backdrop keeps 67 enclosed
-  rings where it kept 25, because `ggseg.extra` no longer smooths with a
-  morphological close by default, which filled every hole narrower than the
-  smoothing distance, and no longer closes gaps across a label the build
-  excluded from smoothing.
+- `atlas_surface()` and `atlas_surfaces()` are renamed `atlas_template()` and
+  `atlas_templates()`; the old names are deprecated.
+- `relabel_atlas()` is renamed `atlas_relabel()`.
+- `atlas_view_remove_region()` and `atlas_view_remove_small()` are renamed
+  `atlas_prune_region()` and `atlas_prune_small()`, and `atlas_view_select()`
+  is renamed `atlas_prune_weak()`. None of the three removes a view.
+- `ggseg_data_wm()` and `is_wm_atlas()` are deprecated in favour of
+  `ggseg_data_white_matter()` and `is_white_matter_atlas()`.
+- `ggseg_data_tract(meshes = )` signals its deprecation, like the sibling `sf`
+  argument.
 
 ## New features
 
 - `brain_mesh()` assembles vertices, faces and a `mesh_space()` into one
-  object, requiring the face index base to be declared and checking the faces
-  actually count from it. Four build scripts across the ecosystem each decided
-  that base independently, which is why `ggseg.formats` inflated surfaces are
-  0-based and `ggseg.meshes` cortical surfaces are 1-based.
-
-- `mesh_space()` records what a mesh's coordinates mean: its vertex space,
-  hemisphere, whether the coordinates are anatomical, and a 4x4 affine to
-  MNI305. Attached with `set_mesh_space()`, read with `get_mesh_space()`.
-  Consumers previously inferred these from which package a mesh came from,
-  and a mesh inferred wrongly still renders.
-
-- `atlas_views_empty()` reports the views an atlas has that draw no region,
-  mirroring `atlas_undrawn()`. It reports rather than removes;
-  `ggseg.extra::atlas_view_remove_empty()` acts on the answer.
-
-- `"wm"` is a fifth atlas type, for white-matter atlases built from a label
-  map. A white-matter atlas stores what a subcortical one stores -- polygons
-  for the slab views and a mesh per structure -- and is drawn the same way,
-  so it carries `subcortical_atlas` in its class vector and every method
-  written for that applies unchanged. `ggseg_data_wm()` and `is_wm_atlas()`
-  come with it. Tract atlases stay separate: they carry centerlines, which a
-  white-matter label map has none of.
-
-## Minor changes
-
-- `relabel_atlas()` is renamed `atlas_relabel()`. It was the one function
-  acting on an atlas whose name did not begin `atlas_`, so it never appeared
-  when completing `atlas_` and was effectively unfindable. The old name still
-  works and warns.
-- `atlas_context()`, `atlas_provenance()`, `atlas_region_semantics()` and
-  `atlas_plot_palette()` join the `atlas accessors` family, so they are listed
-  with the other read-only accessors in the reference index and in each
-  other's `See also`.
-- `atlas_view_remove_region()` and `atlas_view_remove_small()` are renamed
-  `atlas_prune_region()` and `atlas_prune_small()`, joining
-  `atlas_prune_weak()`. None of the three removes a view, which the old
-  `atlas_view_*` names implied -- the region stays in `core` and only its
-  depiction goes. The old names still work and warn, pointing at the new ones;
-  they will be removed in a future release. `atlas_view_remove()`,
-  `atlas_view_keep()`, `atlas_view_reorder()` and `atlas_view_gather()` are
-  unchanged: those do act on views.
-
-- `atlas_view_select()` is renamed `atlas_prune_weak()`. The old name read as
-  the verb for choosing which views an atlas keeps --- which is
-  `atlas_view_keep()` --- rather than for choosing, per region, which views
-  draw it. `atlas_view_select()` still works and warns, pointing at the new
-  name; it will be removed in a future release.
-
-## Documentation
-
-- The manipulation verbs are documented in four help topics rather than one,
-  split by what each group acts on: `region_manipulation` (which regions the
-  atlas has), `view_manipulation` (which views exist, and where they sit),
-  `drawing_manipulation` (which regions are drawn inside a view) and
-  `atlas_core_add()`. `atlas_prune_region()`, `atlas_prune_small()`
-  and `atlas_prune_weak()` prune depictions and add no views, which the shared
-  page had filed under view manipulation alongside the verbs that do.
-  `?atlas_manipulation` still resolves, now as an overview.
-
-## ggseg.formats (development version)
-
-### New features
-
-- The `core` schema's three name columns have a stated contract, in
-  `?core_contract`. `label` is the canonical key, `display` is the best
-  human-readable name, and `region` is a grouping key derived from
-  `display`.
-
-- `atlas_region_semantics()` answers whether an atlas's `region` aggregates
-  across hemispheres. Two conventions are in use across the library and both
-  are correct for their source: a parcellation that names structures
-  anatomically shares a name between the sides, and one that numbers its
-  parcels does not -- `region_0001` and `region_0002` are two parcels, not
-  one structure seen twice, and no hemisphere-free name exists to recover.
-  Consumers had no way to ask which they had short of testing for it.
-
+  object, requiring the face index base to be declared.
+- `mesh_space()` records what a mesh's coordinates mean -- vertex space,
+  hemisphere, whether they are anatomical, and a 4x4 affine to MNI305 --
+  attached with `set_mesh_space()` and read with `get_mesh_space()`.
+- `atlas_space()` and `atlas_spaces()` record which coordinate space an
+  atlas's geometry is in, so two atlases can be checked before being drawn in
+  one scene. `NULL` means unrecorded. Every verb preserves it.
+- `atlas_template()` and `atlas_templates()` report the template a
+  vertex-based atlas is drawn on: `fsaverage5` for cortical atlases, `suit`
+  for cerebellar ones, `NULL` otherwise.
+- `atlas_types()` is exported and gains `from_volume`, which splits the
+  vocabulary by whether a type's geometry is delineated on a labelled volume.
+- New accessors `atlas_core()`, `atlas_data()`, `atlas_name()`,
+  `atlas_hemi()`, `atlas_display()`, `atlas_centerlines()`, `atlas_context()`,
+  `atlas_provenance()`, `atlas_region_semantics()`, `atlas_schema()` and
+  `atlas_plot_palette()`.
+- New setters `set_atlas_name()`, `set_atlas_core()`, `set_atlas_geom()`,
+  `set_atlas_palette()` and `set_atlas_type()`, which keep the coupled
+  subclasses in agreement. `set_atlas_core()` takes the palette alongside the
+  core table, since the validator spans both.
+- `has_atlas_geom()`, `has_atlas_vertices()`, `has_atlas_meshes()`,
+  `has_atlas_centerlines()` and `has_atlas_3d()` answer which geometry an
+  atlas carries.
+- An atlas can record how it was built: `set_atlas_provenance()` attaches a
+  build record naming the `pipeline` and `created` time, `atlas_provenance()`
+  reads it back, and every verb preserves it.
 - `context()` and `regions()` select an atlas's backdrop, or its parcels,
-  anywhere a geometry verb takes `labels` or `exclude`. Build scripts had
-  been writing `"^cortex"` by hand, which is a guess about what the pipeline
-  named the backdrop: measured across the library, it misses the backdrop in
-  109 of the 121 objects that have one, and a pattern matching nothing is
-  silent. `atlas_prune_small()` and `atlas_region_op()`'s `x` and `y`
-  resolve a function selector now, as the `ggseg.extra` verbs already did.
-
-- `atlas_context()` returns the labels an atlas draws but does not treat as
-  regions -- the anatomical backdrop. Callers had been matching on names,
-  and `"^cortex"` silently matched nothing for as long as a pipeline bug
-  left the backdrop undrawn.
-
-- `migrate_atlas_hemi()` maps the legacy `hemi` spellings onto the
-  vocabulary: `"middle"` and `"vermis"` both mean `"midline"`. An atlas
-  carrying one cannot be constructed, so no verb that validates can reach
-  it; this repairs `core` directly for that reason.
-
-- `migrate_atlas_display()` gives an atlas built before `display` existed
-  its display names, recovering the source's own name from the label. A
-  curated name is never replaced: `dk` publishes
-  "banks of superior temporal sulcus" for `lh_bankssts`, which no stripping
-  would recover. Verified against every atlas in the library that already
-  carries the column -- 1996 rows, no disagreement -- so the 108 objects
-  that lack it do not need rebuilding.
-
-- `attach_sfc()` and `reorder_sfc()` are exported. They are the seam that lets a
-  data frame carry `sf` geometry without `sf` installed: attribute-space work
-  happens with the geometry detached, and these put it back. `merge()`,
-  `cbind()`, `[` and dplyr's joins each drop a different part of the `sf`
-  representation when `sf` is not loaded, and `tibble` rejects an `sfc` column
-  outright, so a consumer doing its own joins needs them.
-
-- An atlas can record how it was built (requires `ggseg.formats >= 0.0.4.9014`). `set_atlas_provenance()` attaches a
-  build record and `atlas_provenance()` reads it back; `ggseg_atlas()` takes
-  it as an argument so every verb that reshapes an atlas preserves it. The
-  record must say what built the atlas (`pipeline`) and when (`created`).
-  Purely additive: an atlas without one is unchanged, so every stored atlas
-  still round-trips through the constructor identically.
-
-- `?ggseg_atlas` now states why the `type` vocabulary is closed. Adding an
-  atlas of an existing type is open; adding a type is a discussion with the
-  maintainers, because a type implies a rendering contract in both renderers.
-
-### Bug fixes
-
-- `atlas_prune_weak()` no longer errors on an atlas with a view that draws
-  only context. Such a view contributes no column to the scoring matrix, which
-  was then indexed by every declared view. It now scores zero and is dropped,
-  as is any view the selection empties of regions.
-
-### Breaking changes
-
-- `atlas_prune_small(scope = "piece")` keeps a region's largest piece
-  anywhere in the atlas, where it kept the largest in each view. A region
-  whose only piece in one view is a speck of a few square units now loses it,
-  because the same region is still drawn properly in another view and the
-  guard exists so no region disappears, not so every view keeps something.
-  An atlas built with this verb may draw fewer specks than it did.
-
-- `core$hemi` is a closed vocabulary: `"left"`, `"right"`, `"midline"`, or
-  `NA` where a side does not apply. Anything else is an error at
-  construction, because `hemi` is what plots filter and facet on, so an
-  unrecognised spelling silently drops rows rather than failing. A finer
-  distinction than side belongs in a column of its own.
-
-  `suit` records the vermis as `"midline"`; its labels keep the upstream
-  `vermis_` spelling, since `label` is the join key. Legacy atlases are
-  normalised on conversion: `"mid"`, `"middle"` and `"vermis"` all become
-  `"midline"`, and the subcortical marker `"subcort"` becomes `NA` -- that
-  format never recorded which side those rows were on.
-
-- New `atlas_hemi()`, completing the core-column accessors.
-
-- The `core` column holding the long-form display name is `display`, read with
-  `atlas_display()`. It was briefly called `names` during development, which
-  collided with `names()`; since that spelling was never released there is no
-  `atlas_names()` and no migration path. The bundled atlases are rebuilt.
-
-- `region` is now a short, hemisphere-free key derived from `label`
-  (`"bankssts"`), not a long-form display name. `label` is unchanged. Translate
-  your own tables with the new `legacy_region_map()`; see
-  `vignette("migrating-atlases")`.
-
-  ```r
-  my_data$region <- unname(legacy_region_map(dk())[my_data$region])
-  ```
-
-- Every verb that takes a pattern matches it against `label` by default.
-  `atlas_region_remove()`, `atlas_region_keep()`, `atlas_region_contextual()`
-  and `atlas_region_rename()` matched `region`; `atlas_region_op()`,
-  `atlas_prune_region()` and `atlas_structure_reorder()` already matched
-  `label`. `label` is the identifier that is unique within an atlas and stable
-  across them. A pattern written for a region spelling that differs from its
-  label, such as `"brain stem"` for `Brain-Stem`, now needs
-  `match_on = "region"`.
-
-  `atlas_region_rename()` picks its rows by the matched column and always
-  edits the region text those rows already have, so renames can be chained
-  (`atlas_region_rename(atlas, "Left-", "") |> atlas_region_rename("-", " ")`).
-  Matching on `label` used to rebuild the region from the label. Pass a
-  function to set a region outright
-  (`atlas_region_rename(atlas, "^Brain-Stem$", \(region) "brainstem")`); a
-  string that matches labels but changes no region now warns.
-
-- `atlas_regions()`, `atlas_labels()` and `atlas_display()` return their `core`
-  column unchanged — one per `core` row, in row order, repeats and `NA`s kept —
-  instead of a sorted set of unique values, so the three are now row-aligned.
-  `sort(unique(x))` recovers the old value. `atlas_views()` is unchanged.
-- **Duplicate `core$label` values are now an error** from `ggseg_atlas()` and
-  `brain_atlas()`, naming the duplicates. `label` is the key the palette and
-  every geometry slot join on. Read paths stay forgiving: legacy conversion
-  collapses alias rows with a warning, and class predicates still return
-  `FALSE` silently.
-- `ggseg_atlas()` no longer rejects an atlas whose 2D geometry covers fewer
-  than 80% of `core` labels. Partial coverage is normal — no single view holds
-  every structure — so every single-view subset of an atlas is now valid and
-  plottable. Coverage below 90% warns, for information only; the
-  construction-time gate lives in ggseg.extra.
-- `display` is part of the `core` schema and `suit()` gains it. A
-  non-character `display` is an error; a missing one only
-  informs the atlas author once per session at construction, so plotting,
-  accessing or class-checking an older atlas package stays silent.
-- `ggseg_atlas()` warns when `core$label` is not unique, since the palette and
-  every geometry slot are joined on it (ggseg3d#55).
-- `aseg()` drops its alias rows (`core` 47 to 29 rows, `"Thalamus Proper"` gone),
-  gains the `diencephalon` and `corpus callosum`/`ventricle` `structure` levels,
-  and leaves no region unclassified.
-- `tracula()` labels carry the `.bbr.prep` suffix again, as FreeSurfer emits it;
-  stripping it in 0.0.4.9001 broke every join and palette. The suffix-free name
-  moved to a new `label_short` column.
-
-### Atlas data
-
-- The bundled atlases were rebuilt with lighter geometry, shrinking
-  `R/sysdata.rda` from 3.4 MB to 2.1 MB, and `tracula()` from anatomical slabs.
-  Figures are visually unchanged.
-
-### New features
-
-- New `legacy_region_map()` gives the pre-0.1.0 `region` to current `region`
-  mapping for a bundled atlas.
-- New accessors `atlas_display()`, `atlas_centerlines()` and
-  `atlas_plot_palette()`, the last substituting a fallback for an unusable
-  palette; renderers should read the palette through it.
-- New setters `set_atlas_palette()` and `set_atlas_type()` keep the coupled
-  subclasses in agreement.
-- New `relabel_atlas()` re-keys `label` across `core`, the palette and every
-  geometry payload at once.
-- New `atlas_structure_reorder()` moves structures with `.before`/`.after`
+  anywhere a geometry verb takes `labels` or `exclude`.
+- `atlas_region_semantics()` answers whether an atlas's `region` aggregates
+  across hemispheres, which differs between anatomically named and numbered
+  parcellations.
+- `atlas_prune_weak()` keeps each region only in the views where it holds at
+  least `threshold` of its best view's area.
+- `atlas_structure_reorder()` moves structures with `.before` / `.after`
   anchors, deciding which is drawn over which.
-- New `atlas_prune_weak()` keeps each region only in the views where it holds at
-  least `threshold` of its best view's area, comparing regions whole.
-- `atlas_region_rename()` gains `match_on`; it still only writes to `region`.
+- `atlas_relabel()` re-keys `label` across `core`, the palette and every
+  geometry payload at once.
+- `atlas_views_empty()` reports the views an atlas has that draw no region,
+  mirroring `atlas_undrawn()`.
+- `join_atlas_data()`, `resolve_join_keys()` and `brain_join_keys()` put the
+  rule for joining a caller's data onto an atlas in one place, so every
+  plotting package agrees. `label` is taken alone when present, otherwise
+  `region` and `hemi`; a column the atlas already defines keeps the atlas's
+  values. Rows matching no atlas row are reported, not dropped in silence, by
+  the exported `warn_unmatched_atlas_data()`.
+- `aggregate_brain_values()` and `warn_collapsed_rows()` are exported, so
+  several data rows per region collapse the same way in every renderer
+  instead of the last row winning.
+- `assert_ggseg_atlas()` and `validate_ggseg_atlas()` abort with the
+  constructor's own diagnostic rather than a bare class message, and
+  `assert_atlas_core()` applies the `core` schema rules without building an
+  atlas. `as_ggseg_atlas()` names the caller's argument and signals
+  `ggseg.formats_not_atlas` or `ggseg.formats_invalid_atlas`.
+- `require_sf()`, `attach_sfc()`, `reorder_sfc()`, `draw_context_first()` and
+  `labels_to_pattern()` are exported, for packages doing their own joins,
+  geometry handling or draw ordering.
+- `migrate_atlas_hemi()` and `migrate_atlas_display()` repair a legacy
+  atlas's `hemi` spellings and recover its `display` names.
+- `legacy_region_map()` gives the 0.0.4 to current `region` mapping for a
+  bundled atlas.
+- `migrate_atlas_files()` gains `force`, so it aborts, naming the columns and
+  the file, rather than silently dropping a column it cannot carry across.
+- The `core` schema's three name columns have a stated contract in
+  `?core_contract`: `label` is the canonical key, `display` the human-readable
+  name, `region` a grouping key derived from `display`.
+- The region verbs `atlas_region_remove()`, `atlas_region_keep()`,
+  `atlas_region_rename()` and `atlas_prune_region()` take `ignore.case`, as
+  `atlas_region_contextual()` already did.
 - `atlas_centerlines()` returns a `ggseg_centerlines` object with a print
   method, matching `atlas_sf()`, `atlas_vertices()` and `atlas_meshes()`.
-- The exported API is organised into three `@family` groups: accessors, setters
-  and manipulations.
-- New `assert_ggseg_atlas()` aborts with the `ggseg_atlas()` constructor's own
-  diagnostic (missing column, duplicated label, mismatched data class) instead
-  of the class message `is_ggseg_atlas()` could only reduce it to.
-  `as_polygon_atlas()` and `as_sf_atlas()` now use it.
+- The exported API is organised into `@family` groups for accessors, setters
+  and manipulations, and `?atlas_manipulation` is split into
+  `region_manipulation`, `view_manipulation` and `drawing_manipulation`.
+- `df_nest()` groups rows in one pass and `atlas_prune_weak()` prunes once per
+  view rather than once per label: `dk()` goes 3.2 s to 0.3 s, and a
+  246-label atlas 59 s to 1.4 s.
 
-### Bug fixes
+## Bug fixes
 
-- `sf_to_polygons()` validates its argument before checking for `sf`, so a
-  malformed input reports its own problem on an install without `sf`.
-- The `atlas_region_*` verbs warn when their pattern matches no region, instead
-  of silently returning the atlas unchanged.
-- `plot()` falls back to distinguishable colours, with a warning, when a palette
-  resolves every region to one colour; contextual geometry stays grey.
-- `atlas_view_reorder()` reorders the geometry rows, not just their coordinates,
-  so the new order shows up in a plot.
-- `plot()` orders panels by view position, and splits a view by hemisphere where
-  that is unambiguous rather than guessing from coordinate gaps. Of the bundled
-  atlases only `suit()` changes (#18).
-- Geometry columns beyond `label`, `view` and `geometry` now survive conversion
-  between the sf and polygon representations, so `migrate_atlas_files()` no
-  longer silently deletes atlas metadata when it rewrites `data/*.rda`.
-- `migrate_atlas_files()` gains `force`: it aborts, naming the columns and the
-  file, when a migration cannot carry every column across.
-- `atlas_labels()` gains the `data.frame` method its `atlas_regions()` and
-  `atlas_display()` siblings already had.
-- `atlas_prune_weak()` warns and returns the atlas unchanged on a
-  geometry-less atlas, like the other view verbs, instead of aborting.
-- The five `brain_atlas`-rename deprecations stamped 0.2.0 now say 0.1.0, the
-  version they ship in.
-- The view verbs warn when a requested view matches nothing, per element, so a
-  half-valid request like `c("coronal_3", "axial_3")` no longer passes silently
-  on the half that matches.
-- `atlas_views()` rejects a non-atlas instead of failing on `$`; the accessors
-  now all gate on the same cheap class check.
-- `read_atlas_files()` aborts naming `subjects_dir` and the pattern when no
-  stats file matches, instead of failing inside `strsplit()`.
+- `tracula()` is no longer mirrored left to right in 3D. Every tract sat on
+  the opposite side of the midline from the hemisphere it was labelled. 2D
+  was unaffected.
+- `read_atlas_files()` resolves the hemisphere per file rather than per match
+  set, so a cortical region no longer comes back twice under one name when an
+  unprefixed stats file sits alongside the `lh.` / `rh.` files.
+- `read_freesurfer_table()` keeps the dots in a label rather than rewriting
+  them to dashes, which had destroyed every `tracula()` label, and refuses a
+  repeated column name instead of dropping its values.
 - `read_freesurfer_stats()` aborts with both counts and the path when a file's
-  `# ColHeaders` line and its table disagree.
-- `ggseg_data_tract(meshes = )` now signals its deprecation, like the sibling
-  `sf` argument.
-- Argument checks in `atlas_sf()`, `atlas_region_op()`, `validate_sf()` and
-  `ggseg_data_*(sf = )` run before the `sf` availability gate, so a bad
-  argument reports itself rather than a missing optional dependency.
+  `# ColHeaders` line and its table disagree, and `read_atlas_files()` names
+  `subjects_dir` and the pattern when no stats file matches.
+- The `atlas_region_*` verbs, the prune verbs and the view verbs warn when a
+  pattern or view name matches nothing, per element, instead of returning the
+  atlas unchanged in silence. A pattern the regex engine cannot compile names
+  itself.
+- `atlas_prune_weak()` handles labels holding regex metacharacters, a view
+  drawing only context, and a geometry-less atlas, rather than keeping or
+  aborting on them.
+- `plot()` orders panels by view position and splits a view by hemisphere
+  where that is unambiguous, rather than guessing from coordinate gaps; of
+  the bundled atlases only `suit()` changes (#18).
+- `plot()` falls back to distinguishable colours, with a warning, when a
+  palette resolves every region to one colour; contextual geometry stays grey.
+- `atlas_view_reorder()` reorders the geometry rows, not just their
+  coordinates, so the new order shows up in a plot.
+- Geometry columns beyond `label`, `view` and `geometry` survive conversion
+  between the sf and polygon representations, so `migrate_atlas_files()` no
+  longer silently deletes atlas metadata.
+- An `NA` key stays distinct from one spelled `"NA"` throughout the geometry,
+  nesting and aggregation paths, where the two had shared a key and so shared
+  their summed area, which could carry a region past an `atlas_prune_small()`
+  cut.
+- `ggseg_data_tract()` names a centerline of fewer than two points instead of
+  aborting with `subscript out of bounds`.
+- Argument checks run before the `sf` availability gate, so a bad argument
+  reports itself rather than a missing optional dependency, and
+  `atlas_views()` rejects a non-atlas instead of failing on `$`.
+- Legacy list atlases convert, print, plot and accept every setter again,
+  including `cerebellar` and `white_matter` atlases, per-region `meshes` on a
+  2D atlas, and tract atlases whose centerline lives in `metadata`.
 
-### Internals
+## Atlas data
 
-- `.Rbuildignore` excludes `revdep/`, `*.Rcheck/` and `*.tar.gz`; `LazyData` is
-  dropped, as the package has no `data/`.
-- Examples, vignettes and tests no longer require the suggested `sf`:
-  `R CMD check` with `_R_CHECK_DEPENDS_ONLY_` goes from 4 errors to 0.
-  Fixtures build geometry in either representation, so the sf-free code paths
-  are now actually exercised on an install without sf.
-- `order_context_behind()` was defined twice and open-coded a third time in
-  `as.data.frame()`; one definition remains and both call sites use it.
-- Documentation fixes: `get_brain_mesh()` states its face index base, stale
-  `coronal_3` / long-form region names in the README and vignettes now name
-  values the bundled atlases actually have, and the introductory vignette no
-  longer contradicts itself about `$` versus accessors.
-
+- The bundled atlases are rebuilt against the published `ggseg.extra`
+  pipeline. Every region, label, palette entry and view name is unchanged;
+  outlines are denser and the cortex backdrop keeps its sulci. `dk()` draws
+  `lh_cuneus` in the superior view and `tracula()` the acoustic radiations in
+  the coronal view, neither of which 0.0.4 reached.
+- `suit()` is built here from its source volume rather than imported from the
+  archived ggsegSUIT. Its regions, labels, palette and views are unchanged,
+  and its deep nuclei occupy the same space to within 0.03 mm; the flatmap
+  outlines are rebuilt and polished.
+- `aseg()` carries three views -- `axial_2`, `coronal_2` and `sagittal_left`,
+  one per plane -- rather than seven. Every structure still appears. Code
+  naming an aseg view must be updated.
+- `aseg()` drops its alias rows (`core` 47 rows to 29, `"Thalamus Proper"`
+  gone), reports `midline` as well as `left` and `right`, and gains the
+  `diencephalon` and `corpus callosum` / `ventricle` structure levels.
+- `tracula()` labels carry the `.bbr.prep` suffix as FreeSurfer emits it; the
+  suffix-free name is in a new `label_short` column.
+- `aseg()`, `tracula()` and `suit()` declare their coordinate space.
+  `tracula()`'s centerlines move about 15.5 mm in y and 10.5 mm in z into the
+  surface frame, so a saved 3D figure combining it with a cortical atlas will
+  shift -- the combination was already permitted, and is now correctly
+  aligned.
 ## ggseg.formats 0.0.4
 
 ### sf-optional bundled atlases
@@ -786,7 +287,7 @@ Atlas 2D geometry now lives in a single `atlas$data$geom` slot whose class
 representation is ever stored.
 
 - New accessors: `atlas_geom()`, `atlas_polygons()`, `atlas_geometry_type()`,
-  `is_atlas_sf()`, `is_atlas_polygon()`. `atlas_sf()` now converts from the
+  `is_atlas_sf()`, `is_atlas_polygon()`, `is_atlas_class()`. `atlas_sf()` now converts from the
   polygon representation when needed and is the single interception point for
   ggseg plotting. `atlas_geom()` falls back to a legacy `sf` slot, so atlases
   built before this change keep working. Reverse dependencies should call these
