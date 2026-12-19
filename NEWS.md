@@ -1,3 +1,9 @@
+# ggseg.formats 0.0.4.9063
+
+- `labels_to_pattern()` refuses to return a pattern the regex engine cannot
+  compile. Past about 2500 labels it built one anyway and the failure landed
+  in the caller's own `grepl()`, which reports a bad pattern by printing the
+  whole of it -- over 30,000 characters.
 # ggseg.formats 0.0.4.9062
 
 - The `selectors` example passes `pattern`, not `labels`. ggseg.extra renamed
