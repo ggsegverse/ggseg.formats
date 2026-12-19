@@ -1,3 +1,10 @@
+# ggseg.formats 0.0.4.9066
+
+- Four `# nolint` directives suppressed every check on their line, not the
+  one they named: the bracket form is not valid syntax, so it parses as a
+  blanket `# nolint`. Four more in `atlases.R` suppressed nothing at all and
+  are removed.
+
 # ggseg.formats 0.0.4.9064
 
 ## Breaking changes
