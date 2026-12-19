@@ -1,4 +1,21 @@
 describe("get_brain_mesh", {
+  it("names a package that can supply the surface it refused", {
+    expect_error(
+      get_brain_mesh("lh", surface = "pial"),
+      "ggseg.meshes"
+    )
+  })
+
+  it("does not send the user to ggseg3d, which supplies no surfaces", {
+    # Installing ggseg3d does not make `pial` reachable: it does not depend on
+    # ggseg.meshes, and this function only ever serves the bundled `inflated`.
+    msg <- tryCatch(
+      get_brain_mesh("lh", surface = "pial"),
+      error = conditionMessage
+    )
+    expect_false(grepl("ggseg3d", paste(msg, collapse = " "), fixed = TRUE))
+  })
+
   it("returns inflated mesh for lh", {
     mesh <- get_brain_mesh(hemisphere = "lh", surface = "inflated")
 
@@ -33,7 +50,7 @@ describe("get_brain_mesh", {
   it("errors for non-inflated surfaces without brain_meshes", {
     expect_error(
       get_brain_mesh(hemisphere = "lh", surface = "pial"),
-      "not available"
+      "bundles only"
     )
   })
 
