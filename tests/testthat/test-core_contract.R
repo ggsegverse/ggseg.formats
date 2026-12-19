@@ -210,6 +210,56 @@ describe("context() and regions()", {
     expect_false(grepl(pattern, "BackgrounddFreeSurfer_Defined_Medial_Wall"))
   })
 
+  it("refuses a label set this engine will not compile", {
+    # How many branches compile is a property of the build: 2547 on macOS,
+    # over 5000 on R-devel Linux. Find this engine's limit rather than
+    # assuming one, so the test pins the guard and not the platform.
+    n <- 2000L
+    repeat {
+      alternation <- paste0(
+        "^(",
+        paste(paste0("label_", seq_len(n)), collapse = "|"),
+        ")$"
+      )
+      refused <- tryCatch(
+        {
+          grepl(alternation, "")
+          FALSE
+        },
+        error = function(e) TRUE,
+        warning = function(w) TRUE
+      )
+      if (refused || n > 64000L) {
+        break
+      }
+      n <- n * 2L
+    }
+    skip_if(n > 64000L, "this engine compiles every alternation we can build")
+
+    expect_error(
+      labels_to_pattern(paste0("label_", seq_len(n))),
+      "more than one pattern can match"
+    )
+  })
+
+  it("reports that refusal without reprinting the pattern", {
+    # grepl() reports a bad pattern by printing all of it, which for a real
+    # atlas runs past 30,000 characters at the caller.
+    msg <- tryCatch(
+      check_pattern_compiles("^(", 5000L),
+      error = conditionMessage
+    )
+    joined <- paste(msg, collapse = " ")
+    expect_lt(nchar(joined), 500L)
+    expect_false(grepl("^(", joined, fixed = TRUE))
+  })
+
+  it("still builds a pattern for a label count that does compile", {
+    pattern <- labels_to_pattern(paste0("label_", seq_len(1000)))
+    expect_true(grepl(pattern, "label_1"))
+    expect_false(grepl(pattern, "label_9999"))
+  })
+
   it("is accepted by a geometry verb in place of a pattern", {
     atlas <- aseg()
     expect_no_error(
