@@ -1,6 +1,13 @@
 # Changelog
 
-## ggseg.formats 0.0.4.9062
+## ggseg.formats 0.0.4.9063
+
+- [`labels_to_pattern()`](https://ggsegverse.github.io/ggseg.formats/reference/labels_to_pattern.md)
+  refuses to return a pattern the regex engine cannot compile. Past
+  about 2500 labels it built one anyway and the failure landed in the
+  caller’s own [`grepl()`](https://rdrr.io/r/base/grep.html), which
+  reports a bad pattern by printing the whole of it – over 30,000
+  characters. \# ggseg.formats 0.0.4.9062
 
 - The `selectors` example passes `pattern`, not `labels`. ggseg.extra
   renamed that argument in 1.9.9.9174, so the documented call warned.

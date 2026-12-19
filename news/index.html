@@ -9,7 +9,7 @@
 
     <a class="navbar-brand me-2" href="../index.html">ggseg.formats</a>
 
-    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">0.0.4.9062</small>
+    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">0.0.4.9063</small>
 
 
     <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbar" aria-controls="navbar" aria-expanded="false" aria-label="Toggle navigation">
@@ -46,8 +46,9 @@
     </div>
 
     <div class="section level2">
-<h2 class="pkg-version" data-toc-text="0.0.4.9062" id="ggsegformats-0049062">ggseg.formats 0.0.4.9062<a class="anchor" aria-label="anchor" href="#ggsegformats-0049062"></a></h2>
-<ul><li>The <code>selectors</code> example passes <code>pattern</code>, not <code>labels</code>. ggseg.extra renamed that argument in 1.9.9.9174, so the documented call warned. The return value now names both spellings, since this package’s own verbs still take <code>labels</code>.</li>
+<h2 class="pkg-version" data-toc-text="0.0.4.9063" id="ggsegformats-0049063">ggseg.formats 0.0.4.9063<a class="anchor" aria-label="anchor" href="#ggsegformats-0049063"></a></h2>
+<ul><li><p><code><a href="../reference/labels_to_pattern.html">labels_to_pattern()</a></code> refuses to return a pattern the regex engine cannot compile. Past about 2500 labels it built one anyway and the failure landed in the caller’s own <code><a href="https://rdrr.io/r/base/grep.html" class="external-link">grepl()</a></code>, which reports a bad pattern by printing the whole of it – over 30,000 characters. # ggseg.formats 0.0.4.9062</p></li>
+<li><p>The <code>selectors</code> example passes <code>pattern</code>, not <code>labels</code>. ggseg.extra renamed that argument in 1.9.9.9174, so the documented call warned. The return value now names both spellings, since this package’s own verbs still take <code>labels</code>.</p></li>
 </ul></div>
     <div class="section level2">
 <h2 class="pkg-version" data-toc-text="0.0.4.9061" id="ggsegformats-0049061">ggseg.formats 0.0.4.9061<a class="anchor" aria-label="anchor" href="#ggsegformats-0049061"></a></h2>
