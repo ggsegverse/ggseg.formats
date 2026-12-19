@@ -59,7 +59,7 @@
 #' plot(dk())
 #' atlas_regions(dk())
 #' atlas_labels(dk())
-dk <- function() .dk_atlas # nolint [object_usage_linter]
+dk <- function() .dk_atlas
 
 
 #' FreeSurfer Automatic Subcortical Segmentation Atlas
@@ -127,7 +127,7 @@ dk <- function() .dk_atlas # nolint [object_usage_linter]
 #' aseg()
 #' plot(aseg())
 #' atlas_regions(aseg())
-aseg <- function() .aseg_atlas # nolint [object_usage_linter]
+aseg <- function() .aseg_atlas
 
 
 #' TRACULA White Matter Tract Atlas
@@ -179,7 +179,7 @@ aseg <- function() .aseg_atlas # nolint [object_usage_linter]
 #' tracula()
 #' plot(tracula())
 #' atlas_regions(tracula())
-tracula <- function() .tracula_atlas # nolint [object_usage_linter]
+tracula <- function() .tracula_atlas
 
 
 #' SUIT Cerebellar Lobular Atlas
@@ -227,4 +227,4 @@ tracula <- function() .tracula_atlas # nolint [object_usage_linter]
 #' suit()
 #' atlas_regions(suit())
 #' atlas_geometry_type(suit())
-suit <- function() .suit_atlas # nolint [object_usage_linter]
+suit <- function() .suit_atlas
