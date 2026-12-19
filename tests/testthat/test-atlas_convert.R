@@ -576,7 +576,7 @@ describe("infer_vertices_from_meshes", {
         surface = "pial",
         brain_meshes = NULL
       ),
-      "not available"
+      "bundles only"
     )
   })
 

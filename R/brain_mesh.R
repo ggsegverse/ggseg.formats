@@ -1,12 +1,15 @@
 #' Get brain surface mesh
 #'
-#' Retrieves a brain surface mesh for the specified hemisphere and surface type.
-#' By default, provides the inflated fsaverage5 surface from internal data.
-#' Other surfaces (pial, white, semi-inflated) require the ggseg3d package.
+#' Retrieves a brain surface mesh for the specified hemisphere. This package
+#' bundles the inflated fsaverage5 surface and no other. `pial`, `white`,
+#' `smoothwm`, `orig`, `midthickness`, `semi-inflated` and `sphere` come from
+#' [ggseg.meshes::get_cortical_mesh()], which cannot be called from here --
+#' ggseg.meshes imports this package, so the dependency only runs one way.
 #'
 #' @param hemisphere `"lh"` or `"rh"`
-#' @param surface Surface type (default `"inflated"`). Other surfaces require
-#'   ggseg3d or a custom `brain_meshes` argument.
+#' @param surface Surface type. `"inflated"`, the default, is the only one
+#'   bundled here; pass any other through `brain_meshes`, or fetch it from
+#'   [ggseg.meshes::get_cortical_mesh()].
 #' @param brain_meshes Optional user-supplied mesh data. Accepts either
 #'   `list(lh = list(vertices, faces), rh = ...)` or the legacy
 #'   `list(lh_inflated = list(vertices, faces), ...)` format.
@@ -42,8 +45,10 @@ get_brain_mesh <- function(
   }
 
   cli::cli_abort(c(
-    "Surface {.val {surface}} not available in {.pkg ggseg.formats}.",
-    "i" = "Install {.pkg ggseg3d}, or pass custom {.arg brain_meshes}."
+    "{.pkg ggseg.formats} bundles only the {.val inflated} surface, not
+     {.val {surface}}.",
+    "i" = "Use {.run ggseg.meshes::get_cortical_mesh()} for the other
+           fsaverage5 surfaces, or pass {.arg brain_meshes}."
   ))
 }
 
