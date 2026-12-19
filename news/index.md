@@ -1,5 +1,12 @@
 # Changelog
 
+## ggseg.formats 0.0.4.9065
+
+- [`get_brain_mesh()`](https://ggsegverse.github.io/ggseg.formats/reference/get_brain_mesh.md)
+  names ggseg.meshes, not ggseg3d, when it refuses a surface. Installing
+  ggseg3d could never have helped: it does not depend on ggseg.meshes,
+  and this function only ever served the bundled `inflated`.
+
 ## ggseg.formats 0.0.4.9064
 
 ### Breaking changes
