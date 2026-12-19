@@ -13,8 +13,9 @@ get_brain_mesh(
 \arguments{
 \item{hemisphere}{\code{"lh"} or \code{"rh"}}
 
-\item{surface}{Surface type (default \code{"inflated"}). Other surfaces require
-ggseg3d or a custom \code{brain_meshes} argument.}
+\item{surface}{Surface type. \code{"inflated"}, the default, is the only one
+bundled here; pass any other through \code{brain_meshes}, or fetch it from
+\code{\link[ggseg.meshes:get_cortical_mesh]{ggseg.meshes::get_cortical_mesh()}}.}
 
 \item{brain_meshes}{Optional user-supplied mesh data. Accepts either
 \code{list(lh = list(vertices, faces), rh = ...)} or the legacy
@@ -30,9 +31,11 @@ a user-supplied \code{brain_meshes} is returned exactly as given, so a consumer
 must not assume a single base across mesh sources.
 }
 \description{
-Retrieves a brain surface mesh for the specified hemisphere and surface type.
-By default, provides the inflated fsaverage5 surface from internal data.
-Other surfaces (pial, white, semi-inflated) require the ggseg3d package.
+Retrieves a brain surface mesh for the specified hemisphere. This package
+bundles the inflated fsaverage5 surface and no other. \code{pial}, \code{white},
+\code{smoothwm}, \code{orig}, \code{midthickness}, \code{semi-inflated} and \code{sphere} come from
+\code{\link[ggseg.meshes:get_cortical_mesh]{ggseg.meshes::get_cortical_mesh()}}, which cannot be called from here --
+ggseg.meshes imports this package, so the dependency only runs one way.
 }
 \examples{
 mesh <- get_brain_mesh("lh")
