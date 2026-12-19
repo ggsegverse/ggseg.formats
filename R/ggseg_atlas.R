@@ -1015,7 +1015,6 @@ print_atlas_rendering <- function(x, data, has_sf, has_3d) {
   has_palette <- !is.null(atlas_slot(x, "palette")) # nolint: object_usage_linter
 
   check <- function(val) {
-    # nolint: object_usage_linter
     if (val) {
       cli::col_green(cli::symbol$tick)
     } else {
