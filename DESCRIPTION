@@ -50,4 +50,3 @@ Roxygen: list(markdown = TRUE)
 URL: https://github.com/ggsegverse/ggseg.formats, https://ggsegverse.github.io/ggseg.formats/
 BugReports: https://github.com/ggsegverse/ggseg.formats/issues
 Config/roxygen2/version: 8.1.1
-LazyData: true
