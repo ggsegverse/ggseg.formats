@@ -1,5 +1,11 @@
 # Changelog
 
+## ggseg.formats 0.0.4.9067
+
+- A `# nolint` directive that sat on its own line is removed. It named a
+  check but applied to the comment line itself, so it suppressed
+  nothing.
+
 ## ggseg.formats 0.0.4.9065
 
 - [`get_brain_mesh()`](https://ggsegverse.github.io/ggseg.formats/reference/get_brain_mesh.md)
