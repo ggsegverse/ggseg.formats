@@ -1,3 +1,9 @@
+# ggseg.formats 0.0.4.9068
+
+- Eleven `# nolint` directives named a check but omitted the trailing period
+  the syntax requires, so each suppressed every check on its line instead of
+  the one it named. Two were hiding an over-long line.
+
 # ggseg.formats 0.0.4.9065
 
 - `get_brain_mesh()` names ggseg.meshes, not ggseg3d, when it refuses a
