@@ -46,11 +46,6 @@
     </div>
 
     <div class="section level2">
-<h2 class="pkg-version" data-toc-text="0.0.4.9068" id="ggsegformats-0049068">ggseg.formats 0.0.4.9068<a class="anchor" aria-label="anchor" href="#ggsegformats-0049068"></a></h2>
-<ul><li><p>Eleven <code># nolint</code> directives named a check but omitted the trailing period the syntax requires, so each suppressed every check on its line instead of the one it named. Two were hiding an over-long line. # ggseg.formats 0.0.4.9067</p></li>
-<li><p>A <code># nolint</code> directive that sat on its own line is removed. It named a check but applied to the comment line itself, so it suppressed nothing.</p></li>
-</ul></div>
-    <div class="section level2">
 <h2 class="pkg-version" data-toc-text="0.0.4.9065" id="ggsegformats-0049065">ggseg.formats 0.0.4.9065<a class="anchor" aria-label="anchor" href="#ggsegformats-0049065"></a></h2>
 <ul><li>
 <code><a href="../reference/get_brain_mesh.html">get_brain_mesh()</a></code> names ggseg.meshes, not ggseg3d, when it refuses a surface. Installing ggseg3d could never have helped: it does not depend on ggseg.meshes, and this function only ever served the bundled <code>inflated</code>.</li>

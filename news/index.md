@@ -1,16 +1,5 @@
 # Changelog
 
-## ggseg.formats 0.0.4.9068
-
-- Eleven `# nolint` directives named a check but omitted the trailing
-  period the syntax requires, so each suppressed every check on its line
-  instead of the one it named. Two were hiding an over-long line. \#
-  ggseg.formats 0.0.4.9067
-
-- A `# nolint` directive that sat on its own line is removed. It named a
-  check but applied to the comment line itself, so it suppressed
-  nothing.
-
 ## ggseg.formats 0.0.4.9065
 
 - [`get_brain_mesh()`](https://ggsegverse.github.io/ggseg.formats/reference/get_brain_mesh.md)
