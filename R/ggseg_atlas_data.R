@@ -506,7 +506,7 @@ print_mesh_summary <- function(meshes, n = 10) {
 print_ggseg_data_cortical <- function(x, n = 10, ...) {
   cli::cli_h2("ggseg_data_cortical")
 
-  twod_summary <- summarise_2d(x) # nolint: object_usage_linter
+  twod_summary <- summarise_2d(x) # nolint: object_usage_linter.
   if (!is.null(twod_summary)) {
     cli::cli_text(twod_summary)
   }
@@ -524,7 +524,7 @@ print_ggseg_data_cortical <- function(x, n = 10, ...) {
 print_ggseg_data_subcortical <- function(x, n = 10, ...) {
   cli::cli_h2("ggseg_data_subcortical")
 
-  twod_summary <- summarise_2d(x) # nolint: object_usage_linter
+  twod_summary <- summarise_2d(x) # nolint: object_usage_linter.
   if (!is.null(twod_summary)) {
     cli::cli_text(twod_summary)
   }
@@ -542,7 +542,7 @@ print_ggseg_data_subcortical <- function(x, n = 10, ...) {
 print_ggseg_data_cerebellar <- function(x, n = 10, ...) {
   cli::cli_h2("ggseg_data_cerebellar")
 
-  twod_summary <- summarise_2d(x) # nolint: object_usage_linter
+  twod_summary <- summarise_2d(x) # nolint: object_usage_linter.
   if (!is.null(twod_summary)) {
     cli::cli_text(twod_summary)
   }
@@ -562,13 +562,13 @@ print_ggseg_data_cerebellar <- function(x, n = 10, ...) {
 print_ggseg_data_tract <- function(x, ...) {
   cli::cli_h2("ggseg_data_tract")
 
-  twod_summary <- summarise_2d(x) # nolint: object_usage_linter
+  twod_summary <- summarise_2d(x) # nolint: object_usage_linter.
   if (!is.null(twod_summary)) {
     cli::cli_text(twod_summary)
   }
 
   if (!is.null(x$centerlines)) {
-    n_tracts <- nrow(x$centerlines) # nolint: object_usage_linter
+    n_tracts <- nrow(x$centerlines) # nolint: object_usage_linter.
     total_points <- sum(vapply(x$centerlines$points, nrow, integer(1))) # nolint
     cli::cli_text(
       "{.strong 3D (ggseg3d):} {n_tracts} centerlines ({total_points} points)"

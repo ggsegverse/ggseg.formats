@@ -988,10 +988,10 @@ print_atlas_summary <- function(x, has_sf) {
   n_regions <- length(stats::na.omit(unique(atlas_slot(x, "core")$region))) # nolint
   hemis <- paste0(unique(atlas_slot(x, "core")$hemi), collapse = ", ") # nolint
 
-  name <- atlas_slot(x, "atlas") # nolint: object_usage_linter
+  name <- atlas_slot(x, "atlas") # nolint: object_usage_linter.
   cli::cli_h1("{name} ggseg atlas")
 
-  type <- atlas_slot(x, "type") # nolint: object_usage_linter
+  type <- atlas_slot(x, "type") # nolint: object_usage_linter.
   cli::cli_text("{.strong Type: {type}}")
   cli::cli_text("{.strong Regions:} {n_regions}")
   cli::cli_text("{.strong Hemispheres:} {hemis}")
@@ -1012,7 +1012,8 @@ print_atlas_summary <- function(x, has_sf) {
 #' @noRd
 #' @keywords internal
 print_atlas_rendering <- function(x, data, has_sf, has_3d) {
-  has_palette <- !is.null(atlas_slot(x, "palette")) # nolint: object_usage_linter
+  # nolint next: object_usage_linter.
+  has_palette <- !is.null(atlas_slot(x, "palette"))
 
   check <- function(val) {
     if (val) {
@@ -1035,8 +1036,8 @@ print_atlas_rendering <- function(x, data, has_sf, has_3d) {
   } else {
     "none"
   }
-  ggseg_status <- check(has_sf) # nolint: object_usage_linter
-  ggseg3d_status <- check(has_3d) # nolint: object_usage_linter
+  ggseg_status <- check(has_sf) # nolint: object_usage_linter.
+  ggseg3d_status <- check(has_3d) # nolint: object_usage_linter.
   cli::cli_text("{.strong Rendering:} {ggseg_status} ggseg")
   cli::cli_text("             {ggseg3d_status} ggseg3d ({render_3d})")
 

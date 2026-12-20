@@ -59,7 +59,8 @@ convert_legacy_brain_atlas <- function(
   original_palette <- if (has_2d) atlas_slot(atlas_2d, "palette") else NULL
 
   if (has_2d && is.null(atlas_slot(atlas_2d, "core"))) {
-    atlas_2d <- convert_legacy_brain_data(atlas_2d) # nolint: object_usage_linter
+    # nolint next: object_usage_linter.
+    atlas_2d <- convert_legacy_brain_data(atlas_2d)
   }
 
   setup <- legacy_atlas_setup(has_2d, atlas_2d, atlas_3d, atlas_name, type)
