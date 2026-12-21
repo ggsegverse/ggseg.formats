@@ -1,5 +1,13 @@
 # Changelog
 
+## ggseg.formats 0.0.4.9069
+
+- The “not a `ggseg_atlas`” error now names the offending class, points
+  at
+  [`as_ggseg_atlas()`](https://ggsegverse.github.io/ggseg.formats/reference/as_ggseg_atlas.md),
+  and is catchable as `ggseg.formats_not_atlas` from every function that
+  raises it.
+
 ## ggseg.formats 0.0.4.9065
 
 - [`get_brain_mesh()`](https://ggsegverse.github.io/ggseg.formats/reference/get_brain_mesh.md)
