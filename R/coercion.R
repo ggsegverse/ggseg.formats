@@ -44,13 +44,7 @@ as_ggseg_atlas <- function(
     convert_atlas(x),
     error = function(cnd) {
       if (!is_atlas_class(x)) {
-        cli::cli_abort(
-          "{.arg {arg}} must be a {.cls ggseg_atlas}, not
-           {.cls {class(x)[1]}}.",
-          class = "ggseg.formats_not_atlas",
-          parent = cnd,
-          call = call
-        )
+        abort_not_ggseg_atlas(x, arg = arg, call = call, parent = cnd)
       }
       cli::cli_abort(
         "{.arg {arg}} is a {.cls ggseg_atlas} with an invalid structure.",

@@ -16,7 +16,7 @@
 #' nrow(atlas_core(aseg()))
 atlas_core <- function(atlas) {
   if (!is_atlas_class(atlas)) {
-    cli::cli_abort("{.arg atlas} must be a {.cls ggseg_atlas} object.")
+    abort_not_ggseg_atlas(atlas)
   }
   atlas_slot(atlas, "core")
 }
@@ -38,7 +38,7 @@ atlas_core <- function(atlas) {
 #' class(atlas_data(dk()))
 atlas_data <- function(atlas) {
   if (!is_atlas_class(atlas)) {
-    cli::cli_abort("{.arg atlas} must be a {.cls ggseg_atlas} object.")
+    abort_not_ggseg_atlas(atlas)
   }
   atlas_slot(atlas, "data")
 }
@@ -59,7 +59,7 @@ atlas_data <- function(atlas) {
 #' atlas_name(aseg())
 atlas_name <- function(atlas) {
   if (!is_atlas_class(atlas)) {
-    cli::cli_abort("{.arg atlas} must be a {.cls ggseg_atlas} object.")
+    abort_not_ggseg_atlas(atlas)
   }
   atlas_slot(atlas, "atlas")
 }
@@ -83,7 +83,7 @@ atlas_name <- function(atlas) {
 #' atlas_palette(dk())
 atlas_palette <- function(atlas, ...) {
   if (!is_atlas_class(atlas)) {
-    cli::cli_abort("{.arg atlas} must be a {.cls ggseg_atlas} object.")
+    abort_not_ggseg_atlas(atlas)
   }
   atlas_slot(atlas, "palette")
 }
@@ -110,7 +110,7 @@ atlas_palette <- function(atlas, ...) {
 #' @family atlas accessors
 atlas_geom <- function(atlas) {
   if (!is_atlas_class(atlas)) {
-    cli::cli_abort("{.arg atlas} must be a {.cls ggseg_atlas}.")
+    abort_not_ggseg_atlas(atlas)
   }
   geom_from_data(atlas_slot(atlas, "data"))
 }
@@ -169,7 +169,7 @@ is_atlas_polygon <- function(atlas) {
 #' @family atlas accessors
 atlas_sf <- function(atlas) {
   if (!is_atlas_class(atlas)) {
-    cli::cli_abort("{.arg atlas} must be a {.cls ggseg_atlas}.")
+    abort_not_ggseg_atlas(atlas)
   }
 
   geom <- atlas_geom(atlas)
@@ -223,7 +223,7 @@ atlas_sf <- function(atlas) {
 #' @family atlas accessors
 atlas_polygons <- function(atlas) {
   if (!is_atlas_class(atlas)) {
-    cli::cli_abort("{.arg atlas} must be a {.cls ggseg_atlas}.")
+    abort_not_ggseg_atlas(atlas)
   }
 
   geom <- atlas_geom(atlas)
@@ -251,7 +251,7 @@ atlas_polygons <- function(atlas) {
 #' @family atlas accessors
 atlas_vertices <- function(atlas) {
   if (!is_atlas_class(atlas)) {
-    cli::cli_abort("{.arg atlas} must be a {.cls ggseg_atlas}.")
+    abort_not_ggseg_atlas(atlas)
   }
 
   if (is.null(atlas_slot(atlas, "data")$vertices)) {
@@ -293,7 +293,7 @@ atlas_vertices <- function(atlas) {
 #' @family atlas accessors
 atlas_centerlines <- function(atlas) {
   if (!is_atlas_class(atlas)) {
-    cli::cli_abort("{.arg atlas} must be a {.cls ggseg_atlas}.")
+    abort_not_ggseg_atlas(atlas)
   }
 
   if (is.null(atlas_slot(atlas, "data")$centerlines)) {
@@ -333,7 +333,7 @@ atlas_centerlines <- function(atlas) {
 #' @family atlas accessors
 atlas_meshes <- function(atlas) {
   if (!is_atlas_class(atlas)) {
-    cli::cli_abort("{.arg atlas} must be a {.cls ggseg_atlas}.")
+    abort_not_ggseg_atlas(atlas)
   }
 
   if (is.null(atlas_slot(atlas, "data")$meshes)) {
@@ -382,7 +382,7 @@ atlas_meshes <- function(atlas) {
 #' @family atlas accessors
 atlas_provenance <- function(atlas) {
   if (!is_atlas_class(atlas)) {
-    cli::cli_abort("{.arg atlas} must be a {.cls ggseg_atlas}.")
+    abort_not_ggseg_atlas(atlas)
   }
   atlas_slot(atlas, "provenance")
 }

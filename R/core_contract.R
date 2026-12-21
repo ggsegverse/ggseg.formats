@@ -271,7 +271,7 @@ regions <- function() {
 #' @family atlas accessors
 atlas_undrawn <- function(atlas) {
   if (!is_ggseg_atlas(atlas)) {
-    cli::cli_abort("{.arg atlas} must be a {.cls ggseg_atlas}.")
+    abort_not_ggseg_atlas(atlas)
   }
   setdiff(as.character(atlas_slot(atlas, "core")$label), drawn_labels(atlas))
 }
@@ -311,7 +311,7 @@ atlas_undrawn <- function(atlas) {
 #' @family atlas accessors
 atlas_views_empty <- function(atlas) {
   if (!is_ggseg_atlas(atlas)) {
-    cli::cli_abort("{.arg atlas} must be a {.cls ggseg_atlas}.")
+    abort_not_ggseg_atlas(atlas)
   }
   views <- atlas_views(atlas)
   if (is.null(views) || length(views) == 0) {

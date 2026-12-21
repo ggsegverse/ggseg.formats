@@ -1,3 +1,9 @@
+# ggseg.formats 0.0.4.9069
+
+- The "not a `ggseg_atlas`" error now names the offending class, points at
+  `as_ggseg_atlas()`, and is catchable as `ggseg.formats_not_atlas` from every
+  function that raises it.
+
 # ggseg.formats 0.0.4.9065
 
 - `get_brain_mesh()` names ggseg.meshes, not ggseg3d, when it refuses a

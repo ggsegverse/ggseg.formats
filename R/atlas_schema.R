@@ -53,7 +53,7 @@ atlas_schema_version <- function() {
 #' @export
 atlas_schema <- function(atlas) {
   if (!is_atlas_class(atlas)) {
-    cli::cli_abort("{.arg atlas} must be a {.cls ggseg_atlas} object.")
+    abort_not_ggseg_atlas(atlas)
   }
   stamp <- atlas_slot(atlas, "schema")
   if (is.null(stamp) || length(stamp) != 1 || is.na(stamp)) {

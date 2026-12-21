@@ -498,3 +498,16 @@ describe("the geometry predicates answer FALSE too", {
     expect_true(has_atlas_3d(legacy))
   })
 })
+
+describe("the shared not-an-atlas error", {
+  it("is catchable by class from every function that raises it", {
+    expect_error(atlas_core(list()), class = "ggseg.formats_not_atlas")
+    expect_error(set_atlas_name(list(), "x"), class = "ggseg.formats_not_atlas")
+    expect_error(atlas_views(list()), class = "ggseg.formats_not_atlas")
+    expect_error(atlas_undrawn(list()), class = "ggseg.formats_not_atlas")
+  })
+
+  it("names the conversion the caller needs", {
+    expect_error(atlas_core(list()), "as_ggseg_atlas")
+  })
+})
