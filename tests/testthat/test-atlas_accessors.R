@@ -511,3 +511,13 @@ describe("the shared not-an-atlas error", {
     expect_error(atlas_core(list()), "as_ggseg_atlas")
   })
 })
+
+describe("accessor argument names", {
+  it("accepts the first argument named atlas", {
+    expect_identical(atlas_regions(atlas = dk()), atlas_regions(dk()))
+    expect_identical(atlas_labels(atlas = dk()), atlas_labels(dk()))
+    expect_identical(atlas_hemi(atlas = dk()), atlas_hemi(dk()))
+    expect_identical(atlas_display(atlas = dk()), atlas_display(dk()))
+    expect_identical(atlas_type(atlas = dk()), atlas_type(dk()))
+  })
+})

@@ -4,10 +4,10 @@
 \alias{atlas_type}
 \title{Detect atlas type}
 \usage{
-atlas_type(x)
+atlas_type(atlas)
 }
 \arguments{
-\item{x}{brain atlas object}
+\item{atlas}{brain atlas object}
 }
 \value{
 Character string: one of the values \code{\link[=atlas_types]{atlas_types()}} returns.

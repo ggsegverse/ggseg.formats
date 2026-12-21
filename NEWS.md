@@ -1,3 +1,8 @@
+# ggseg.formats 0.0.4.9071
+
+- `atlas_regions()`, `atlas_labels()`, `atlas_hemi()`, `atlas_display()` and `atlas_type()` name their first argument `atlas`,
+  as the rest of the accessor family does.
+
 # ggseg.formats 0.0.4.9069
 
 - The "not a `ggseg_atlas`" error now names the offending class, points at
