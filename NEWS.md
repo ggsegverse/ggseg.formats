@@ -1,3 +1,9 @@
+# ggseg.formats 0.0.4.9070
+
+- `atlas_prune_small()` takes `pattern`, not `labels`, to scope which labels
+  are pruned; `labels` still works and warns. `labels` now means atlas labels
+  everywhere in the ecosystem.
+
 # ggseg.formats 0.0.4.9069
 
 - The "not a `ggseg_atlas`" error now names the offending class, points at

@@ -3933,7 +3933,7 @@ describe("a verb removes only what its pattern resolved to", {
 
 
 describe("atlas_prune_small scoping", {
-  # `labels` and `exclude` were resolved and then forwarded only under
+  # `pattern` and `exclude` were resolved and then forwarded only under
   # `scope = "piece"`, so at the default scope they changed nothing and the
   # geometry the user scoped out was pruned anyway.
   it("honours exclude at the default scope", {
@@ -3949,14 +3949,56 @@ describe("atlas_prune_small scoping", {
     expect_identical(left(kept), left(dk()))
   })
 
-  it("honours labels at the default scope", {
+  it("honours pattern at the default scope", {
     scoped <- suppressMessages(
-      atlas_prune_small(dk(), min_area = 1000, labels = "^lh_")
+      atlas_prune_small(dk(), min_area = 1000, pattern = "^lh_")
     )
     right <- function(a) {
       sum(grepl("^rh_", unique(polygons_unnest(atlas_polygons(a))$label)))
     }
     expect_identical(right(scoped), right(dk()))
+  })
+
+  it("takes a selector function for pattern", {
+    scoped <- suppressMessages(
+      atlas_prune_small(dk(), min_area = 1000, pattern = context())
+    )
+    expect_identical(atlas_labels(scoped), atlas_labels(dk()))
+  })
+})
+
+
+describe("atlas_prune_small(labels) (deprecated)", {
+  it("warns and behaves as pattern", {
+    expect_warning(
+      old <- suppressMessages(
+        atlas_prune_small(dk(), min_area = 1000, labels = "^lh_")
+      ),
+      class = "lifecycle_warning_deprecated"
+    )
+    new <- suppressMessages(
+      atlas_prune_small(dk(), min_area = 1000, pattern = "^lh_")
+    )
+    expect_identical(atlas_geom(old), atlas_geom(new))
+  })
+
+  it("still accepts a selector function", {
+    expect_warning(
+      old <- suppressMessages(
+        atlas_prune_small(dk(), min_area = 1000, labels = context())
+      ),
+      class = "lifecycle_warning_deprecated"
+    )
+    expect_identical(atlas_labels(old), atlas_labels(dk()))
+  })
+
+  it("refuses both names at once", {
+    expect_no_warning(
+      expect_error(
+        atlas_prune_small(dk(), min_area = 1, pattern = "a", labels = "b"),
+        "not both"
+      )
+    )
   })
 })
 

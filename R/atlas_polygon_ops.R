@@ -51,17 +51,17 @@ polygons_renest <- function(flat) {
 
 #' Narrow a drop mask to the labels a prune was scoped to
 #'
-#' `labels` prunes only what it matches; `exclude` prunes everything it does
+#' `pattern` prunes only what it matches; `exclude` prunes everything it does
 #' not. One rule, used by every scope, so a prune cannot honour the scoping
 #' arguments under one `scope` and ignore them under another.
 #' @noRd
 #' @keywords internal
-scope_drop_to_labels <- function(drop, label, labels = NULL, exclude = NULL) {
-  if (is.null(labels) && is.null(exclude)) {
+scope_drop_to_labels <- function(drop, label, pattern = NULL, exclude = NULL) {
+  if (is.null(pattern) && is.null(exclude)) {
     return(drop)
   }
-  in_scope <- if (!is.null(labels)) {
-    grepl(labels, label, ignore.case = TRUE)
+  in_scope <- if (!is.null(pattern)) {
+    grepl(pattern, label, ignore.case = TRUE)
   } else {
     !grepl(exclude, label, ignore.case = TRUE)
   }
@@ -245,7 +245,7 @@ polygons_remove_small <- function(
   min_area,
   core,
   views = NULL,
-  labels = NULL,
+  pattern = NULL,
   exclude = NULL
 ) {
   flat <- polygons_unnest(polygons)
@@ -255,7 +255,7 @@ polygons_remove_small <- function(
   if (!is.null(views)) {
     is_small <- is_small & areas$view %in% views
   }
-  is_small <- scope_drop_to_labels(is_small, areas$label, labels, exclude)
+  is_small <- scope_drop_to_labels(is_small, areas$label, pattern, exclude)
   small <- areas[is_small, c("label", "view"), drop = FALSE]
 
   kept <- flat[
@@ -288,7 +288,7 @@ polygons_remove_small_pieces <- function(
   polygons,
   min_area,
   views = NULL,
-  labels = NULL,
+  pattern = NULL,
   exclude = NULL
 ) {
   flat <- polygons_unnest(polygons)
@@ -328,7 +328,7 @@ polygons_remove_small_pieces <- function(
     drop <- drop & pieces$view %in% views
   }
 
-  drop <- scope_drop_to_labels(drop, pieces$label, labels, exclude)
+  drop <- scope_drop_to_labels(drop, pieces$label, pattern, exclude)
 
   keep_keys <- pieces_key[!drop]
   list(

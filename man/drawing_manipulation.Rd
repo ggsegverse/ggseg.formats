@@ -24,9 +24,10 @@ atlas_prune_small(
   min_area,
   views = NULL,
   scope = c("region", "piece"),
-  labels = NULL,
+  pattern = NULL,
   exclude = NULL,
-  match = c("exact", "pattern")
+  match = c("exact", "pattern"),
+  labels = lifecycle::deprecated()
 )
 
 atlas_prune_weak(atlas, threshold = 0.5, weights = NULL)
@@ -47,16 +48,20 @@ atlas_view_remove_small(
   min_area,
   views = NULL,
   scope = c("region", "piece"),
-  labels = NULL,
+  pattern = NULL,
   exclude = NULL,
-  match = c("exact", "pattern")
+  match = c("exact", "pattern"),
+  labels = lifecycle::deprecated()
 )
 }
 \arguments{
 \item{atlas}{A \code{ggseg_atlas} object}
 
-\item{pattern}{Character pattern to match, with \code{\link[=grepl]{grepl()}}. Case is ignored
-unless \code{ignore.case = FALSE}.}
+\item{pattern}{For \code{atlas_prune_region()}: the labels to prune, as a
+regular expression matched with \code{\link[=grepl]{grepl()}}. For \code{atlas_prune_small()}:
+optional, restricting removal to the labels it matches, and also taking
+a function of the atlas returning a pattern, so \code{\link[=context]{context()}} and
+\code{\link[=regions]{regions()}} can be passed unevaluated.}
 
 \item{match_on}{Column of \code{core} to match against: \code{"label"}, the default,
 or \code{"region"}. \code{label} is the identifier that is unique within an atlas
@@ -91,11 +96,13 @@ What it applies to depends on \code{scope}; with the default
 view (\code{"region"}, the default) or to each disconnected piece
 (\code{"piece"}).}
 
-\item{labels, exclude}{For \code{atlas_prune_small()}: optional regex
-scoping which labels are considered. \code{labels} restricts removal to
-matching labels, \code{exclude} spares them. Only one may be given. Useful
-with \code{scope = "piece"}, where a thin structure such as a cortical ribbon
-has legitimately small pieces that should not be treated as specks.}
+\item{exclude}{For \code{atlas_prune_small()}: optional regex sparing the
+labels it matches from removal. Only one of \code{pattern} and \code{exclude} may
+be given. Useful with \code{scope = "piece"}, where a thin structure such as
+a cortical ribbon has legitimately small pieces that should not be
+treated as specks.}
+
+\item{labels}{\ifelse{html}{\href{https://lifecycle.r-lib.org/articles/stages.html#deprecated}{\figure{lifecycle-deprecated.svg}{options: alt='[Deprecated]'}}}{\strong{[Deprecated]}} Renamed to \code{pattern}.}
 
 \item{threshold}{For \code{atlas_prune_weak()}: minimum share, between 0 and 1,
 of a region's best-view area that a view must hold to keep drawing it.

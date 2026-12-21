@@ -820,11 +820,15 @@ atlas_view_keep <- function(atlas, views, match = c("exact", "pattern")) {
 #' atlas altogether, [region_manipulation].
 #'
 #' @template atlas
-#' @template pattern
 #' @template match_on
 #' @template views
 #' @template match
 #' @template ignore_case
+#' @param pattern For `atlas_prune_region()`: the labels to prune, as a
+#'   regular expression matched with [grepl()]. For `atlas_prune_small()`:
+#'   optional, restricting removal to the labels it matches, and also taking
+#'   a function of the atlas returning a pattern, so [context()] and
+#'   [regions()] can be passed unevaluated.
 #' @param min_area For `atlas_prune_small()`: minimum area to keep.
 #'   What it applies to depends on `scope`; with the default
 #'   `scope = "region"` context geometries are never removed.
@@ -907,11 +911,12 @@ atlas_prune_region <- function(
 #' @param scope Whether `min_area` applies to a label's whole geometry in a
 #'   view (`"region"`, the default) or to each disconnected piece
 #'   (`"piece"`).
-#' @param labels,exclude For `atlas_prune_small()`: optional regex
-#'   scoping which labels are considered. `labels` restricts removal to
-#'   matching labels, `exclude` spares them. Only one may be given. Useful
-#'   with `scope = "piece"`, where a thin structure such as a cortical ribbon
-#'   has legitimately small pieces that should not be treated as specks.
+#' @param exclude For `atlas_prune_small()`: optional regex sparing the
+#'   labels it matches from removal. Only one of `pattern` and `exclude` may
+#'   be given. Useful with `scope = "piece"`, where a thin structure such as
+#'   a cortical ribbon has legitimately small pieces that should not be
+#'   treated as specks.
+#' @param labels `r lifecycle::badge("deprecated")` Renamed to `pattern`.
 #' @export
 #' @family atlas manipulations
 atlas_prune_small <- function(
@@ -919,24 +924,33 @@ atlas_prune_small <- function(
   min_area,
   views = NULL,
   scope = c("region", "piece"),
-  labels = NULL,
+  pattern = NULL,
   exclude = NULL,
-  match = c("exact", "pattern")
+  match = c("exact", "pattern"),
+  labels = lifecycle::deprecated()
 ) {
+  pattern <- resolve_renamed_arg(
+    pattern,
+    labels,
+    "atlas_prune_small",
+    "labels",
+    "pattern",
+    "0.0.4.9070"
+  )
   scope <- match.arg(scope)
   match <- match.arg(match)
   views <- resolve_view_scope(views, atlas, match)
-  labels <- resolve_label_pattern(labels, atlas)
+  pattern <- resolve_label_pattern(pattern, atlas)
   exclude <- resolve_label_pattern(exclude, atlas)
 
-  if (!is.null(labels) && !is.null(exclude)) {
+  if (!is.null(pattern) && !is.null(exclude)) {
     cli::cli_abort(
-      "Specify only one of {.arg labels} or {.arg exclude}, not both."
+      "Specify only one of {.arg pattern} or {.arg exclude}, not both."
     )
   }
 
   if (identical(scope, "piece")) {
-    return(remove_small_pieces(atlas, min_area, views, labels, exclude))
+    return(remove_small_pieces(atlas, min_area, views, pattern, exclude))
   }
 
   if (is.null(data_sf(atlas_slot(atlas, "data")))) {
@@ -949,7 +963,7 @@ atlas_prune_small <- function(
       min_area,
       core = atlas_slot(atlas, "core"),
       views = views,
-      labels = labels,
+      pattern = pattern,
       exclude = exclude
     )
     if (res$n_removed > 0) {
@@ -973,7 +987,7 @@ atlas_prune_small <- function(
   is_small <- scope_drop_to_labels(
     is_small,
     data_sf(atlas_slot(atlas, "data"))$label,
-    labels,
+    pattern,
     exclude
   )
 
@@ -1116,9 +1130,10 @@ atlas_view_remove_small <- function(
   min_area,
   views = NULL,
   scope = c("region", "piece"),
-  labels = NULL,
+  pattern = NULL,
   exclude = NULL,
-  match = c("exact", "pattern")
+  match = c("exact", "pattern"),
+  labels = lifecycle::deprecated()
 ) {
   lifecycle::deprecate_warn(
     "0.1.0",
@@ -1130,9 +1145,10 @@ atlas_view_remove_small <- function(
     min_area = min_area,
     views = views,
     scope = scope,
-    labels = labels,
+    pattern = pattern,
     exclude = exclude,
-    match = match
+    match = match,
+    labels = labels
   )
 }
 
@@ -2071,7 +2087,7 @@ remove_small_pieces <- function(
   atlas,
   min_area,
   views = NULL,
-  labels = NULL,
+  pattern = NULL,
   exclude = NULL
 ) {
   if (
@@ -2089,7 +2105,7 @@ remove_small_pieces <- function(
     data_poly(atlas_slot(work, "data")),
     min_area,
     views = views,
-    labels = labels,
+    pattern = pattern,
     exclude = exclude
   )
   if (res$n_removed > 0) {
@@ -2115,6 +2131,38 @@ check_prune_threshold <- function(threshold) {
     cli::cli_abort("{.arg threshold} must be between 0 and 1.")
   }
   invisible(threshold)
+}
+
+
+#' Resolve a renamed argument, warning when the old name is used
+#' @noRd
+resolve_renamed_arg <- function(
+  new,
+  old,
+  fn,
+  from,
+  to,
+  when,
+  call = rlang::caller_env()
+) {
+  if (!lifecycle::is_present(old)) {
+    return(new)
+  }
+  if (!is.null(new)) {
+    cli::cli_abort(
+      c(
+        "Pass either {.arg {to}} or the deprecated {.arg {from}}, not both.",
+        "i" = "{.arg {from}} was renamed to {.arg {to}}."
+      ),
+      call = call
+    )
+  }
+  lifecycle::deprecate_warn(
+    when,
+    paste0(fn, "(", from, ")"),
+    paste0(fn, "(", to, ")")
+  )
+  old
 }
 
 
