@@ -179,29 +179,6 @@ is_brain_atlas <- function(x) {
   is_ggseg_atlas(x)
 }
 
-#' Abort because an object is not a ggseg atlas
-#'
-#' The single site for the ecosystem's most repeated error. Raises
-#' `ggseg.formats_not_atlas` so callers can catch it, and names the
-#' conversion the caller needs.
-#'
-#' @noRd
-abort_not_ggseg_atlas <- function(
-  x,
-  arg = "atlas",
-  call = rlang::caller_env(),
-  parent = NULL
-) {
-  cli::cli_abort(
-    c(
-      "{.arg {arg}} must be a {.cls ggseg_atlas}, not {.cls {class(x)[1]}}.",
-      i = "Convert it with {.fn as_ggseg_atlas}."
-    ),
-    class = "ggseg.formats_not_atlas",
-    parent = parent,
-    call = call
-  )
-}
 
 #' Require a valid ggseg atlas, reporting why it is not
 #'
@@ -1268,4 +1245,29 @@ order_cells_spatially <- function(cell, x) {
     numeric(1)
   )
   cells[order(left, cells)]
+}
+
+
+#' Abort because an object is not a ggseg atlas
+#'
+#' The single site for the ecosystem's most repeated error. Raises
+#' `ggseg.formats_not_atlas` so callers can catch it, and names the
+#' conversion the caller needs.
+#'
+#' @noRd
+abort_not_ggseg_atlas <- function(
+  x,
+  arg = "atlas",
+  call = rlang::caller_env(),
+  parent = NULL
+) {
+  cli::cli_abort(
+    c(
+      "{.arg {arg}} must be a {.cls ggseg_atlas}, not {.cls {class(x)[1]}}.",
+      i = "Convert it with {.fn as_ggseg_atlas}."
+    ),
+    class = "ggseg.formats_not_atlas",
+    parent = parent,
+    call = call
+  )
 }
