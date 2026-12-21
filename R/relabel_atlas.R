@@ -28,7 +28,7 @@
 #' head(atlas_labels(a))
 atlas_relabel <- function(atlas, mapping) {
   if (!is_atlas_class(atlas)) {
-    cli::cli_abort("{.arg atlas} must be a {.cls ggseg_atlas} object.")
+    abort_not_ggseg_atlas(atlas)
   }
   if (!is.character(mapping) || is.null(names(mapping))) {
     cli::cli_abort("{.arg mapping} must be a named character vector.")

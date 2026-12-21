@@ -39,5 +39,6 @@
       atlas_structure_reorder(list(), "x")
     Condition
       Error in `atlas_structure_reorder()`:
-      ! `atlas` must be a <ggseg_atlas> object.
+      ! `atlas` must be a <ggseg_atlas>, not <list>.
+      i Convert it with `as_ggseg_atlas()`.
 

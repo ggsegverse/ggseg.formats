@@ -120,7 +120,7 @@ validate_legacy_inputs <- function(has_2d, has_3d, atlas_2d, atlas_3d) {
       !inherits(atlas_2d, "brain_atlas") &&
       !inherits(atlas_2d, "ggseg_atlas")
   ) {
-    cli::cli_abort("{.arg atlas_2d} must be a {.cls ggseg_atlas} object.")
+    abort_not_ggseg_atlas(atlas_2d, arg = "atlas_2d")
   }
   if (has_3d && !("ggseg_3d" %in% names(atlas_3d))) {
     cli::cli_abort(

@@ -650,7 +650,7 @@ atlas_core_add <- function(atlas, data, by = "region") {
 #' @family atlas accessors
 atlas_views <- function(atlas) {
   if (!is_atlas_class(atlas)) {
-    cli::cli_abort("{.arg atlas} must be a {.cls ggseg_atlas}.")
+    abort_not_ggseg_atlas(atlas)
   }
   views_from_data(atlas_slot(atlas, "data"))
 }

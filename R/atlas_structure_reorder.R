@@ -49,7 +49,7 @@ atlas_structure_reorder <- function(
   match_on = c("label", "region")
 ) {
   if (!is_atlas_class(atlas)) {
-    cli::cli_abort("{.arg atlas} must be a {.cls ggseg_atlas} object.")
+    abort_not_ggseg_atlas(atlas)
   }
   match_on <- match.arg(match_on)
 

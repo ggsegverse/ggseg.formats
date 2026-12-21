@@ -41,7 +41,7 @@
 #' legacy_region_map(aseg())[["Thalamus Proper"]]
 legacy_region_map <- function(atlas) {
   if (!is_atlas_class(atlas)) {
-    cli::cli_abort("{.arg atlas} must be a {.cls ggseg_atlas} object.")
+    abort_not_ggseg_atlas(atlas)
   }
   legacy <- if (
     length(atlas_slot(atlas, "atlas")) == 1 &&

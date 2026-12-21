@@ -19,7 +19,7 @@
 #' a <- set_atlas_palette(a, setNames(grDevices::rainbow(length(labs)), labs))
 set_atlas_palette <- function(atlas, value) {
   if (!is_atlas_class(atlas)) {
-    cli::cli_abort("{.arg atlas} must be a {.cls ggseg_atlas} object.")
+    abort_not_ggseg_atlas(atlas)
   }
   if (is.null(value)) {
     # A palette-less atlas is a state the class allows.
@@ -74,7 +74,7 @@ set_atlas_palette <- function(atlas, value) {
 #' atlas_type(a)
 set_atlas_type <- function(atlas, value) {
   if (!is_atlas_class(atlas)) {
-    cli::cli_abort("{.arg atlas} must be a {.cls ggseg_atlas} object.")
+    abort_not_ggseg_atlas(atlas)
   }
   value <- match.arg(value, atlas_types())
 
@@ -115,7 +115,7 @@ set_atlas_type <- function(atlas, value) {
 #' @export
 set_atlas_provenance <- function(atlas, value) {
   if (!is_atlas_class(atlas)) {
-    cli::cli_abort("{.arg atlas} must be a {.cls ggseg_atlas} object.")
+    abort_not_ggseg_atlas(atlas)
   }
   set_atlas_slot(atlas, "provenance", validate_provenance(value))
 }
@@ -139,7 +139,7 @@ set_atlas_provenance <- function(atlas, value) {
 #' atlas_name(set_atlas_name(aseg(), "aseg_subcortical"))
 set_atlas_name <- function(atlas, value) {
   if (!is_atlas_class(atlas)) {
-    cli::cli_abort("{.arg atlas} must be a {.cls ggseg_atlas} object.")
+    abort_not_ggseg_atlas(atlas)
   }
   if (!is.character(value) || length(value) != 1 || is.na(value)) {
     cli::cli_abort("{.arg value} must be a single, non-missing string.")
@@ -173,7 +173,7 @@ set_atlas_name <- function(atlas, value) {
 #' identical(atlas_geom(set_atlas_geom(a, atlas_geom(a))), atlas_geom(a))
 set_atlas_geom <- function(atlas, value) {
   if (!is_atlas_class(atlas)) {
-    cli::cli_abort("{.arg atlas} must be a {.cls ggseg_atlas} object.")
+    abort_not_ggseg_atlas(atlas)
   }
   if (!is.null(value) && !is.data.frame(value)) {
     cli::cli_abort(
@@ -217,7 +217,7 @@ set_atlas_geom <- function(atlas, value) {
 #' nrow(atlas_core(set_atlas_core(a, keep)))
 set_atlas_core <- function(atlas, value, palette = "keep") {
   if (!is_atlas_class(atlas)) {
-    cli::cli_abort("{.arg atlas} must be a {.cls ggseg_atlas} object.")
+    abort_not_ggseg_atlas(atlas)
   }
   if (!is.data.frame(value)) {
     cli::cli_abort("{.arg value} must be a data.frame.")

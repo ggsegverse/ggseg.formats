@@ -33,7 +33,7 @@ context_fill_colour <- "#CCCCCC"
 #' identical(atlas_plot_palette(dk()), atlas_palette(dk()))
 atlas_plot_palette <- function(atlas) {
   if (!is_atlas_class(atlas)) {
-    cli::cli_abort("{.arg atlas} must be a {.cls ggseg_atlas} object.")
+    abort_not_ggseg_atlas(atlas)
   }
 
   plot_labels <- plot_palette_labels(atlas)
