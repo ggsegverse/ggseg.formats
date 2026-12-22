@@ -3965,6 +3965,15 @@ describe("atlas_prune_small scoping", {
     )
     expect_identical(atlas_labels(scoped), atlas_labels(dk()))
   })
+
+  it("refuses pattern and exclude together", {
+    expect_no_warning(
+      expect_error(
+        atlas_prune_small(dk(), min_area = 1, pattern = "a", exclude = "b"),
+        "only one of"
+      )
+    )
+  })
 })
 
 
@@ -3999,6 +4008,68 @@ describe("atlas_prune_small(labels) (deprecated)", {
         "not both"
       )
     )
+  })
+
+  it("treats an explicit NULL as not supplied", {
+    expect_no_warning(
+      pruned <- suppressMessages(
+        atlas_prune_small(dk(), min_area = 1e6, labels = NULL)
+      ),
+      class = "lifecycle_warning_deprecated"
+    )
+    expect_identical(
+      atlas_geom(pruned),
+      atlas_geom(suppressMessages(atlas_prune_small(dk(), min_area = 1e6)))
+    )
+  })
+
+  it("accepts pattern alongside an explicit NULL labels", {
+    expect_no_warning(
+      scoped <- suppressMessages(
+        atlas_prune_small(
+          dk(),
+          min_area = 1e6,
+          pattern = "^lh_",
+          labels = NULL
+        )
+      ),
+      class = "lifecycle_warning_deprecated"
+    )
+    expect_identical(
+      atlas_geom(scoped),
+      atlas_geom(suppressMessages(
+        atlas_prune_small(dk(), min_area = 1e6, pattern = "^lh_")
+      ))
+    )
+  })
+})
+
+
+describe("atlas_view_remove_small() (deprecated)", {
+  it("names itself, not atlas_prune_small(), in the labels warning", {
+    seen <- character()
+    suppressMessages(withCallingHandlers(
+      atlas_view_remove_small(dk(), min_area = 1000, labels = "^lh_"),
+      lifecycle_warning_deprecated = function(w) {
+        seen <<- c(seen, conditionMessage(w))
+        invokeRestart("muffleWarning")
+      }
+    ))
+
+    renamed <- grep("`labels` argument", seen, value = TRUE)
+    expect_length(renamed, 1L)
+    expect_match(renamed, "atlas_view_remove_small", fixed = TRUE)
+    expect_false(grepl("atlas_prune_small", renamed, fixed = TRUE))
+  })
+
+  it("behaves as atlas_prune_small(pattern)", {
+    old <- suppressWarnings(suppressMessages(
+      atlas_view_remove_small(dk(), min_area = 1000, labels = "^lh_")
+    ))
+    new <- suppressMessages(
+      atlas_prune_small(dk(), min_area = 1000, pattern = "^lh_")
+    )
+    expect_identical(atlas_geom(old), atlas_geom(new))
   })
 })
 

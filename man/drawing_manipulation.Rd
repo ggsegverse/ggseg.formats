@@ -57,11 +57,8 @@ atlas_view_remove_small(
 \arguments{
 \item{atlas}{A \code{ggseg_atlas} object}
 
-\item{pattern}{For \code{atlas_prune_region()}: the labels to prune, as a
-regular expression matched with \code{\link[=grepl]{grepl()}}. For \code{atlas_prune_small()}:
-optional, restricting removal to the labels it matches, and also taking
-a function of the atlas returning a pattern, so \code{\link[=context]{context()}} and
-\code{\link[=regions]{regions()}} can be passed unevaluated.}
+\item{pattern}{Character pattern to match, with \code{\link[=grepl]{grepl()}}. Case is ignored
+unless \code{ignore.case = FALSE}.}
 
 \item{match_on}{Column of \code{core} to match against: \code{"label"}, the default,
 or \code{"region"}. \code{label} is the identifier that is unique within an atlas
@@ -155,7 +152,10 @@ volumetric projection. A region's largest piece anywhere in the atlas is
 always kept, so no region disappears -- a speck in one view goes when
 the same region is drawn properly in another. Context is cleaned too.
 Optionally scope to specific views. Views are re-packed via
-\code{\link[=atlas_view_gather]{atlas_view_gather()}} in case any view shrank.
+\code{\link[=atlas_view_gather]{atlas_view_gather()}} in case any view shrank. Here \code{pattern} is
+optional and restricts removal to the labels it matches; it also takes
+a function of the atlas returning a pattern, so \code{\link[=context]{context()}} and
+\code{\link[=regions]{regions()}} can be passed unevaluated.
 
 \item \code{atlas_prune_weak()}: Keep each region only in the views that show
 it well.

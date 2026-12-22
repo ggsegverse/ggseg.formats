@@ -824,11 +824,7 @@ atlas_view_keep <- function(atlas, views, match = c("exact", "pattern")) {
 #' @template views
 #' @template match
 #' @template ignore_case
-#' @param pattern For `atlas_prune_region()`: the labels to prune, as a
-#'   regular expression matched with [grepl()]. For `atlas_prune_small()`:
-#'   optional, restricting removal to the labels it matches, and also taking
-#'   a function of the atlas returning a pattern, so [context()] and
-#'   [regions()] can be passed unevaluated.
+#' @template pattern
 #' @param min_area For `atlas_prune_small()`: minimum area to keep.
 #'   What it applies to depends on `scope`; with the default
 #'   `scope = "region"` context geometries are never removed.
@@ -907,7 +903,10 @@ atlas_prune_region <- function(
 #'   always kept, so no region disappears -- a speck in one view goes when
 #'   the same region is drawn properly in another. Context is cleaned too.
 #'   Optionally scope to specific views. Views are re-packed via
-#'   [atlas_view_gather()] in case any view shrank.
+#'   [atlas_view_gather()] in case any view shrank. Here `pattern` is
+#'   optional and restricts removal to the labels it matches; it also takes
+#'   a function of the atlas returning a pattern, so [context()] and
+#'   [regions()] can be passed unevaluated.
 #' @param scope Whether `min_area` applies to a label's whole geometry in a
 #'   view (`"region"`, the default) or to each disconnected piece
 #'   (`"piece"`).
@@ -930,12 +929,12 @@ atlas_prune_small <- function(
   labels = lifecycle::deprecated()
 ) {
   pattern <- resolve_renamed_arg(
-    pattern,
-    labels,
-    "atlas_prune_small",
-    "labels",
-    "pattern",
-    "0.0.4.9070"
+    new = pattern,
+    old = labels,
+    fn = "atlas_prune_small",
+    from = "labels",
+    to = "pattern",
+    when = "0.0.4.9070"
   )
   scope <- match.arg(scope)
   match <- match.arg(match)
@@ -1140,6 +1139,14 @@ atlas_view_remove_small <- function(
     "atlas_view_remove_small()",
     "atlas_prune_small()"
   )
+  pattern <- resolve_renamed_arg(
+    new = pattern,
+    old = labels,
+    fn = "atlas_view_remove_small",
+    from = "labels",
+    to = "pattern",
+    when = "0.0.4.9070"
+  )
   atlas_prune_small(
     atlas,
     min_area = min_area,
@@ -1147,8 +1154,7 @@ atlas_view_remove_small <- function(
     scope = scope,
     pattern = pattern,
     exclude = exclude,
-    match = match,
-    labels = labels
+    match = match
   )
 }
 
@@ -2143,9 +2149,11 @@ resolve_renamed_arg <- function(
   from,
   to,
   when,
-  call = rlang::caller_env()
+  call = rlang::caller_env(),
+  user_env = rlang::caller_env(2)
 ) {
-  if (!lifecycle::is_present(old)) {
+  force(user_env)
+  if (!lifecycle::is_present(old) || is.null(old)) {
     return(new)
   }
   if (!is.null(new)) {
@@ -2158,9 +2166,10 @@ resolve_renamed_arg <- function(
     )
   }
   lifecycle::deprecate_warn(
-    when,
-    paste0(fn, "(", from, ")"),
-    paste0(fn, "(", to, ")")
+    when = when,
+    what = paste0(fn, "(", from, ")"),
+    with = paste0(fn, "(", to, ")"),
+    user_env = user_env
   )
   old
 }
