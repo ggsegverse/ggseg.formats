@@ -9,7 +9,7 @@
 
     <a class="navbar-brand me-2" href="../index.html">ggseg.formats</a>
 
-    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">0.0.4.9069</small>
+    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">0.0.4.9070</small>
 
 
     <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbar" aria-controls="navbar" aria-expanded="false" aria-label="Toggle navigation">
@@ -66,9 +66,10 @@
 <span>  <span class="va">min_area</span>,</span>
 <span>  views <span class="op">=</span> <span class="cn">NULL</span>,</span>
 <span>  scope <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="st">"region"</span>, <span class="st">"piece"</span><span class="op">)</span>,</span>
-<span>  labels <span class="op">=</span> <span class="cn">NULL</span>,</span>
+<span>  pattern <span class="op">=</span> <span class="cn">NULL</span>,</span>
 <span>  exclude <span class="op">=</span> <span class="cn">NULL</span>,</span>
-<span>  match <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="st">"exact"</span>, <span class="st">"pattern"</span><span class="op">)</span></span>
+<span>  match <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="st">"exact"</span>, <span class="st">"pattern"</span><span class="op">)</span>,</span>
+<span>  labels <span class="op">=</span> <span class="fu">lifecycle</span><span class="fu">::</span><span class="fu"><a href="https://lifecycle.r-lib.org/reference/deprecated.html" class="external-link">deprecated</a></span><span class="op">(</span><span class="op">)</span></span>
 <span><span class="op">)</span></span>
 <span></span>
 <span><span class="fu">atlas_prune_weak</span><span class="op">(</span><span class="va">atlas</span>, threshold <span class="op">=</span> <span class="fl">0.5</span>, weights <span class="op">=</span> <span class="cn">NULL</span><span class="op">)</span></span>
@@ -89,9 +90,10 @@
 <span>  <span class="va">min_area</span>,</span>
 <span>  views <span class="op">=</span> <span class="cn">NULL</span>,</span>
 <span>  scope <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="st">"region"</span>, <span class="st">"piece"</span><span class="op">)</span>,</span>
-<span>  labels <span class="op">=</span> <span class="cn">NULL</span>,</span>
+<span>  pattern <span class="op">=</span> <span class="cn">NULL</span>,</span>
 <span>  exclude <span class="op">=</span> <span class="cn">NULL</span>,</span>
-<span>  match <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="st">"exact"</span>, <span class="st">"pattern"</span><span class="op">)</span></span>
+<span>  match <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="st">"exact"</span>, <span class="st">"pattern"</span><span class="op">)</span>,</span>
+<span>  labels <span class="op">=</span> <span class="fu">lifecycle</span><span class="fu">::</span><span class="fu"><a href="https://lifecycle.r-lib.org/reference/deprecated.html" class="external-link">deprecated</a></span><span class="op">(</span><span class="op">)</span></span>
 <span><span class="op">)</span></span></code></pre></div>
     </div>
 
@@ -153,12 +155,16 @@ view (<code>"region"</code>, the default) or to each disconnected piece
 (<code>"piece"</code>).</p></dd>
 
 
-<dt id="arg-labels-exclude">labels, exclude<a class="anchor" aria-label="anchor" href="#arg-labels-exclude"></a></dt>
-<dd><p>For <code>atlas_prune_small()</code>: optional regex
-scoping which labels are considered. <code>labels</code> restricts removal to
-matching labels, <code>exclude</code> spares them. Only one may be given. Useful
-with <code>scope = "piece"</code>, where a thin structure such as a cortical ribbon
-has legitimately small pieces that should not be treated as specks.</p></dd>
+<dt id="arg-exclude">exclude<a class="anchor" aria-label="anchor" href="#arg-exclude"></a></dt>
+<dd><p>For <code>atlas_prune_small()</code>: optional regex sparing the
+labels it matches from removal. Only one of <code>pattern</code> and <code>exclude</code> may
+be given. Useful with <code>scope = "piece"</code>, where a thin structure such as
+a cortical ribbon has legitimately small pieces that should not be
+treated as specks.</p></dd>
+
+
+<dt id="arg-labels">labels<a class="anchor" aria-label="anchor" href="#arg-labels"></a></dt>
+<dd><p><a href="https://lifecycle.r-lib.org/articles/stages.html#deprecated" class="external-link"><img src="figures/lifecycle-deprecated.svg" alt="[Deprecated]"></a> Renamed to <code>pattern</code>.</p></dd>
 
 
 <dt id="arg-threshold">threshold<a class="anchor" aria-label="anchor" href="#arg-threshold"></a></dt>
@@ -212,7 +218,12 @@ volumetric projection. A region's largest piece anywhere in the atlas is
 always kept, so no region disappears – a speck in one view goes when
 the same region is drawn properly in another. Context is cleaned too.
 Optionally scope to specific views. Views are re-packed via
-<code><a href="view_manipulation.html">atlas_view_gather()</a></code> in case any view shrank.</p></li>
+<code><a href="view_manipulation.html">atlas_view_gather()</a></code> in case any view shrank. Here <code>pattern</code> is
+optional and restricts removal to the labels it matches; it also takes
+a function of the atlas returning a pattern, so <code><a href="selectors.html">context()</a></code> and
+<code><a href="selectors.html">regions()</a></code> can be passed unevaluated.
+Matching here is always case-insensitive – this verb takes no
+<code>ignore.case</code>.</p></li>
 <li><p><code>atlas_prune_weak()</code>: Keep each region only in the views that show
 it well.</p>
 <p>A slice or projection slab catches a structure in cross-section as readily

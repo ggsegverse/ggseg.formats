@@ -25,7 +25,7 @@ Character vector of labels, empty when the atlas draws no backdrop.
 
 Returns the labels rather than leaving every caller to compute the set
 difference or, worse, match on a name. Build scripts had been writing
-`labels = "^cortex"`, which silently matched nothing for as long as a
+`pattern = "^cortex"`, which silently matched nothing for as long as a
 pipeline bug left the backdrop undrawn.
 
 ## See also

@@ -1,5 +1,16 @@
 # Changelog
 
+## ggseg.formats 0.0.4.9070
+
+- [`atlas_prune_small()`](https://ggsegverse.github.io/ggseg.formats/reference/drawing_manipulation.md)
+  takes `pattern`, not `labels`, to scope which labels are pruned;
+  `labels` still works and warns. `labels` now means atlas labels
+  everywhere in the ecosystem.
+- The `labels` deprecation warning no longer asks users to report a bug,
+  treats an explicit `labels = NULL` as not supplied, and names
+  [`atlas_view_remove_small()`](https://ggsegverse.github.io/ggseg.formats/reference/drawing_manipulation.md)
+  when that is the function called.
+
 ## ggseg.formats 0.0.4.9069
 
 - The “not a `ggseg_atlas`” error now names the offending class, points

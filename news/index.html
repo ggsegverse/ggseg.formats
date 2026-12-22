@@ -9,7 +9,7 @@
 
     <a class="navbar-brand me-2" href="../index.html">ggseg.formats</a>
 
-    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">0.0.4.9069</small>
+    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">0.0.4.9070</small>
 
 
     <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbar" aria-controls="navbar" aria-expanded="false" aria-label="Toggle navigation">
@@ -45,6 +45,12 @@
       <small>Source: <a href="https://github.com/ggsegverse/ggseg.formats/blob/main/NEWS.md" class="external-link"><code>NEWS.md</code></a></small>
     </div>
 
+    <div class="section level2">
+<h2 class="pkg-version" data-toc-text="0.0.4.9070" id="ggsegformats-0049070">ggseg.formats 0.0.4.9070<a class="anchor" aria-label="anchor" href="#ggsegformats-0049070"></a></h2>
+<ul><li>
+<code><a href="../reference/drawing_manipulation.html">atlas_prune_small()</a></code> takes <code>pattern</code>, not <code>labels</code>, to scope which labels are pruned; <code>labels</code> still works and warns. <code>labels</code> now means atlas labels everywhere in the ecosystem.</li>
+<li>The <code>labels</code> deprecation warning no longer asks users to report a bug, treats an explicit <code>labels = NULL</code> as not supplied, and names <code><a href="../reference/drawing_manipulation.html">atlas_view_remove_small()</a></code> when that is the function called.</li>
+</ul></div>
     <div class="section level2">
 <h2 class="pkg-version" data-toc-text="0.0.4.9069" id="ggsegformats-0049069">ggseg.formats 0.0.4.9069<a class="anchor" aria-label="anchor" href="#ggsegformats-0049069"></a></h2>
 <ul><li>The “not a <code>ggseg_atlas</code>” error now names the offending class, points at <code><a href="../reference/as_ggseg_atlas.html">as_ggseg_atlas()</a></code>, and is catchable as <code>ggseg.formats_not_atlas</code> from every function that raises it.</li>

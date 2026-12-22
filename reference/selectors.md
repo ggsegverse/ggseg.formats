@@ -16,8 +16,7 @@ regions()
 ## Value
 
 A function of an atlas returning a pattern, accepted by a geometry
-verb's selecting arguments: `pattern` and `exclude` in ggseg.extra,
-`labels` and `exclude` here.
+verb's selecting arguments, `pattern` and `exclude`.
 
 ## Details
 
