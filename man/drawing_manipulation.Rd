@@ -24,9 +24,10 @@ atlas_prune_small(
   min_area,
   views = NULL,
   scope = c("region", "piece"),
-  labels = NULL,
+  pattern = NULL,
   exclude = NULL,
-  match = c("exact", "pattern")
+  match = c("exact", "pattern"),
+  labels = lifecycle::deprecated()
 )
 
 atlas_prune_weak(atlas, threshold = 0.5, weights = NULL)
@@ -47,9 +48,10 @@ atlas_view_remove_small(
   min_area,
   views = NULL,
   scope = c("region", "piece"),
-  labels = NULL,
+  pattern = NULL,
   exclude = NULL,
-  match = c("exact", "pattern")
+  match = c("exact", "pattern"),
+  labels = lifecycle::deprecated()
 )
 }
 \arguments{
@@ -91,11 +93,13 @@ What it applies to depends on \code{scope}; with the default
 view (\code{"region"}, the default) or to each disconnected piece
 (\code{"piece"}).}
 
-\item{labels, exclude}{For \code{atlas_prune_small()}: optional regex
-scoping which labels are considered. \code{labels} restricts removal to
-matching labels, \code{exclude} spares them. Only one may be given. Useful
-with \code{scope = "piece"}, where a thin structure such as a cortical ribbon
-has legitimately small pieces that should not be treated as specks.}
+\item{exclude}{For \code{atlas_prune_small()}: optional regex sparing the
+labels it matches from removal. Only one of \code{pattern} and \code{exclude} may
+be given. Useful with \code{scope = "piece"}, where a thin structure such as
+a cortical ribbon has legitimately small pieces that should not be
+treated as specks.}
+
+\item{labels}{\ifelse{html}{\href{https://lifecycle.r-lib.org/articles/stages.html#deprecated}{\figure{lifecycle-deprecated.svg}{options: alt='[Deprecated]'}}}{\strong{[Deprecated]}} Renamed to \code{pattern}.}
 
 \item{threshold}{For \code{atlas_prune_weak()}: minimum share, between 0 and 1,
 of a region's best-view area that a view must hold to keep drawing it.
@@ -148,7 +152,12 @@ volumetric projection. A region's largest piece anywhere in the atlas is
 always kept, so no region disappears -- a speck in one view goes when
 the same region is drawn properly in another. Context is cleaned too.
 Optionally scope to specific views. Views are re-packed via
-\code{\link[=atlas_view_gather]{atlas_view_gather()}} in case any view shrank.
+\code{\link[=atlas_view_gather]{atlas_view_gather()}} in case any view shrank. Here \code{pattern} is
+optional and restricts removal to the labels it matches; it also takes
+a function of the atlas returning a pattern, so \code{\link[=context]{context()}} and
+\code{\link[=regions]{regions()}} can be passed unevaluated.
+Matching here is always case-insensitive -- this verb takes no
+\code{ignore.case}.
 
 \item \code{atlas_prune_weak()}: Keep each region only in the views that show
 it well.

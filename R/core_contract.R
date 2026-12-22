@@ -99,7 +99,7 @@ atlas_region_semantics <- function(atlas) {
 #'
 #' Returns the labels rather than leaving every caller to compute the set
 #' difference or, worse, match on a name. Build scripts had been writing
-#' `labels = "^cortex"`, which silently matched nothing for as long as a
+#' `pattern = "^cortex"`, which silently matched nothing for as long as a
 #' pipeline bug left the backdrop undrawn.
 #'
 #' @param atlas A `ggseg_atlas`.
@@ -219,8 +219,7 @@ migrate_atlas_hemi <- function(atlas) {
 #' when the atlas is built; this is how that decision is read back.
 #'
 #' @return A function of an atlas returning a pattern, accepted by a
-#'   geometry verb's selecting arguments: `pattern` and `exclude` in
-#'   ggseg.extra, `labels` and `exclude` here.
+#'   geometry verb's selecting arguments, `pattern` and `exclude`.
 #' @name selectors
 #' @examples
 #' # gentler on the backdrop than on the parcels
@@ -634,7 +633,7 @@ rebuild_atlas_core <- function(atlas, core) {
 
 #' Resolve a label selector to a pattern
 #'
-#' `labels` and `exclude` take a pattern, or a function of the atlas
+#' `pattern` and `exclude` take a pattern, or a function of the atlas
 #' returning one -- which is what [context()] and [regions()] are.
 #' @noRd
 resolve_label_pattern <- function(selector, atlas) {
@@ -644,7 +643,7 @@ resolve_label_pattern <- function(selector, atlas) {
   pattern <- selector(atlas)
   if (!is.character(pattern) || length(pattern) != 1L) {
     cli::cli_abort(c(
-      "A function given as {.arg labels} or {.arg exclude} must return one
+      "A function given as {.arg pattern} or {.arg exclude} must return one
       pattern.",
       "x" = "It returned {.obj_type_friendly {pattern}}."
     ))
