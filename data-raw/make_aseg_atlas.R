@@ -155,7 +155,7 @@ aseg_raw_simple <- atlas_view_gather(aseg_raw_simple)
 cli::cli_alert_info("Smoothing contours")
 aseg_raw_smooth <- aseg_raw_simple |>
   atlas_smooth(smoothness = 0.6, exclude = "^cortex") |>
-  atlas_polish(keep = 0.3, smoothness = 0.4, labels = "^cortex")
+  atlas_polish(keep = 0.3, smoothness = 0.4, pattern = "^cortex")
 
 
 cli::cli_h2("Merging metadata")

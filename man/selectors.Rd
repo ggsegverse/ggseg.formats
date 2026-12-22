@@ -12,8 +12,7 @@ regions()
 }
 \value{
 A function of an atlas returning a pattern, accepted by a
-geometry verb's selecting arguments: \code{pattern} and \code{exclude} in
-ggseg.extra, \code{labels} and \code{exclude} here.
+geometry verb's selecting arguments, \code{pattern} and \code{exclude}.
 }
 \description{
 The geometry verbs select by pattern, and a

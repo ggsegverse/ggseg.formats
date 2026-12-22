@@ -277,9 +277,9 @@ tracula <- tracula |>
   atlas_smooth(
     smoothness = 0.6,
     method = "ksmooth",
-    labels = "^cortex"
+    pattern = "^cortex"
   ) |>
-  atlas_simplify(keep = 0.2, labels = "^cortex") |>
+  atlas_simplify(keep = 0.2, pattern = "^cortex") |>
   atlas_simplify(keep = 0.2, exclude = "^cortex")
 
 # The cortex silhouette carries ~90% of the atlas's vertices -- it is a
