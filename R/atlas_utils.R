@@ -144,9 +144,7 @@ atlas_display.data.frame <- function(atlas) {
 }
 
 
-#' @param x `r lifecycle::badge("deprecated")` Kept as the first argument of
-#'   `brain_regions()` and `brain_labels()`, which exist so pre-1.x scripts
-#'   keep working and whose callers may name it.
+#' @param x A brain atlas.
 #' @rdname atlas_regions
 #' @export
 brain_regions <- function(x) {
@@ -158,9 +156,7 @@ brain_regions <- function(x) {
   atlas_regions(x)
 }
 
-#' @param x `r lifecycle::badge("deprecated")` Kept as the first argument of
-#'   `brain_regions()` and `brain_labels()`, which exist so pre-1.x scripts
-#'   keep working and whose callers may name it.
+#' @param x A brain atlas.
 #' @rdname atlas_labels
 #' @export
 brain_labels <- function(x) {
