@@ -511,3 +511,40 @@ describe("the shared not-an-atlas error", {
     expect_error(atlas_core(list()), "as_ggseg_atlas")
   })
 })
+
+describe("accessor argument names", {
+  it("accepts the first argument named atlas", {
+    expect_identical(atlas_regions(atlas = dk()), atlas_regions(dk()))
+    expect_identical(atlas_labels(atlas = dk()), atlas_labels(dk()))
+    expect_identical(atlas_hemi(atlas = dk()), atlas_hemi(dk()))
+    expect_identical(atlas_display(atlas = dk()), atlas_display(dk()))
+    expect_identical(atlas_type(atlas = dk()), atlas_type(dk()))
+  })
+
+  it("accepts it on the data.frame methods too", {
+    core <- atlas_core(dk())
+    expect_identical(atlas_regions(atlas = core), atlas_regions(core))
+    expect_identical(atlas_labels(atlas = core), atlas_labels(core))
+    expect_identical(atlas_hemi(atlas = core), atlas_hemi(core))
+    expect_identical(atlas_display(atlas = core), atlas_display(core))
+  })
+})
+
+describe("the pre-1.x compatibility shims", {
+  it("still accept their first argument named x", {
+    withr::local_options(lifecycle_verbosity = "quiet")
+    expect_identical(brain_regions(x = dk()), atlas_regions(dk()))
+    expect_identical(brain_labels(x = dk()), atlas_labels(dk()))
+  })
+
+  it("warn that they are deprecated", {
+    expect_warning(
+      brain_regions(dk()),
+      class = "lifecycle_warning_deprecated"
+    )
+    expect_warning(
+      brain_labels(dk()),
+      class = "lifecycle_warning_deprecated"
+    )
+  })
+})

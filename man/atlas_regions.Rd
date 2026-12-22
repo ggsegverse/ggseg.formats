@@ -5,12 +5,14 @@
 \alias{brain_regions}
 \title{Extract the region column of an atlas}
 \usage{
-atlas_regions(x)
+atlas_regions(atlas)
 
 brain_regions(x)
 }
 \arguments{
-\item{x}{brain atlas}
+\item{atlas}{brain atlas}
+
+\item{x}{A brain atlas.}
 }
 \value{
 The \code{region} column of \code{core}, unchanged: one element per \code{core}

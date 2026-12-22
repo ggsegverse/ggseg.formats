@@ -4,10 +4,10 @@
 \alias{atlas_hemi}
 \title{Extract the hemisphere column of an atlas}
 \usage{
-atlas_hemi(x)
+atlas_hemi(atlas)
 }
 \arguments{
-\item{x}{brain atlas}
+\item{atlas}{brain atlas}
 }
 \value{
 The \code{hemi} column of \code{core}, unchanged: one element per \code{core} row,

@@ -4,10 +4,10 @@
 \alias{atlas_display}
 \title{Extract the display-name column of an atlas}
 \usage{
-atlas_display(x)
+atlas_display(atlas)
 }
 \arguments{
-\item{x}{brain atlas}
+\item{atlas}{brain atlas}
 }
 \value{
 The \code{display} column of \code{core}, unchanged: one element per \code{core}

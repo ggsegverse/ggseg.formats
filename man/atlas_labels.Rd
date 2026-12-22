@@ -5,12 +5,14 @@
 \alias{brain_labels}
 \title{Extract the label column of an atlas}
 \usage{
-atlas_labels(x)
+atlas_labels(atlas)
 
 brain_labels(x)
 }
 \arguments{
-\item{x}{brain atlas}
+\item{atlas}{brain atlas}
+
+\item{x}{A brain atlas.}
 }
 \value{
 The \code{label} column of \code{core}, unchanged: one element per \code{core} row,

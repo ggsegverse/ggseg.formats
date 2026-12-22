@@ -1,6 +1,6 @@
 #' Extract the region column of an atlas
 #'
-#' @param x brain atlas
+#' @param atlas brain atlas
 #' @return The `region` column of `core`, unchanged: one element per `core`
 #'   row, in `core` row order, with repeats and `NA`s retained. It is therefore
 #'   row-aligned with [atlas_labels()] and [atlas_display()]. Use `unique()` for
@@ -12,28 +12,28 @@
 #'
 #' @export
 #' @family atlas accessors
-atlas_regions <- function(x) {
+atlas_regions <- function(atlas) {
   UseMethod("atlas_regions")
 }
 
 #' @export
-atlas_regions.ggseg_atlas <- function(x) {
-  get_col(atlas_slot(x, "core"), "region")
+atlas_regions.ggseg_atlas <- function(atlas) {
+  get_col(atlas_slot(atlas, "core"), "region")
 }
 
 #' @export
-atlas_regions.brain_atlas <- function(x) {
-  get_col(atlas_slot(x, "core"), "region")
+atlas_regions.brain_atlas <- function(atlas) {
+  get_col(atlas_slot(atlas, "core"), "region")
 }
 
 #' @export
-atlas_regions.data.frame <- function(x) {
-  get_col(x, "region")
+atlas_regions.data.frame <- function(atlas) {
+  get_col(atlas, "region")
 }
 
 #' Extract the label column of an atlas
 #'
-#' @param x brain atlas
+#' @param atlas brain atlas
 #' @return The `label` column of `core`, unchanged: one element per `core` row,
 #'   in `core` row order, with repeats and `NA`s retained. It is therefore
 #'   row-aligned with [atlas_regions()] and [atlas_display()]. Use `unique()`
@@ -45,23 +45,23 @@ atlas_regions.data.frame <- function(x) {
 #'
 #' @export
 #' @family atlas accessors
-atlas_labels <- function(x) {
+atlas_labels <- function(atlas) {
   UseMethod("atlas_labels")
 }
 
 #' @export
-atlas_labels.ggseg_atlas <- function(x) {
-  get_col(atlas_slot(x, "core"), "label")
+atlas_labels.ggseg_atlas <- function(atlas) {
+  get_col(atlas_slot(atlas, "core"), "label")
 }
 
 #' @export
-atlas_labels.brain_atlas <- function(x) {
-  get_col(atlas_slot(x, "core"), "label")
+atlas_labels.brain_atlas <- function(atlas) {
+  get_col(atlas_slot(atlas, "core"), "label")
 }
 
 #' @export
-atlas_labels.data.frame <- function(x) {
-  get_col(x, "label")
+atlas_labels.data.frame <- function(atlas) {
+  get_col(atlas, "label")
 }
 
 
@@ -72,7 +72,7 @@ atlas_labels.data.frame <- function(x) {
 #' closed vocabulary, enforced at construction, because it is what consumers
 #' filter and facet on.
 #'
-#' @param x brain atlas
+#' @param atlas brain atlas
 #' @return The `hemi` column of `core`, unchanged: one element per `core` row,
 #'   in `core` row order, with repeats and `NA`s retained. A zero-length
 #'   character vector when the atlas carries no `hemi` column.
@@ -83,23 +83,23 @@ atlas_labels.data.frame <- function(x) {
 #' @export
 #' @seealso [atlas_regions()], [atlas_labels()], [atlas_display()]
 #' @family atlas accessors
-atlas_hemi <- function(x) {
+atlas_hemi <- function(atlas) {
   UseMethod("atlas_hemi")
 }
 
 #' @export
-atlas_hemi.ggseg_atlas <- function(x) {
-  get_col(atlas_slot(x, "core"), "hemi")
+atlas_hemi.ggseg_atlas <- function(atlas) {
+  get_col(atlas_slot(atlas, "core"), "hemi")
 }
 
 #' @export
-atlas_hemi.brain_atlas <- function(x) {
-  get_col(atlas_slot(x, "core"), "hemi")
+atlas_hemi.brain_atlas <- function(atlas) {
+  get_col(atlas_slot(atlas, "core"), "hemi")
 }
 
 #' @export
-atlas_hemi.data.frame <- function(x) {
-  get_col(x, "hemi")
+atlas_hemi.data.frame <- function(atlas) {
+  get_col(atlas, "hemi")
 }
 
 
@@ -111,7 +111,7 @@ atlas_hemi.data.frame <- function(x) {
 #' shipped before the 0.1.0 re-keying, which is what makes that re-keying
 #' recoverable; see [legacy_region_map()].
 #'
-#' @param x brain atlas
+#' @param atlas brain atlas
 #' @return The `display` column of `core`, unchanged: one element per `core`
 #'   row, in `core` row order, with repeats and `NA`s retained. It is therefore
 #'   row-aligned with [atlas_regions()] and [atlas_labels()]. Use `unique()` for
@@ -124,26 +124,27 @@ atlas_hemi.data.frame <- function(x) {
 #' @export
 #' @seealso [atlas_regions()], [atlas_labels()], [legacy_region_map()]
 #' @family atlas accessors
-atlas_display <- function(x) {
+atlas_display <- function(atlas) {
   UseMethod("atlas_display")
 }
 
 #' @export
-atlas_display.ggseg_atlas <- function(x) {
-  get_col(atlas_slot(x, "core"), "display")
+atlas_display.ggseg_atlas <- function(atlas) {
+  get_col(atlas_slot(atlas, "core"), "display")
 }
 
 #' @export
-atlas_display.brain_atlas <- function(x) {
-  get_col(atlas_slot(x, "core"), "display")
+atlas_display.brain_atlas <- function(atlas) {
+  get_col(atlas_slot(atlas, "core"), "display")
 }
 
 #' @export
-atlas_display.data.frame <- function(x) {
-  get_col(x, "display")
+atlas_display.data.frame <- function(atlas) {
+  get_col(atlas, "display")
 }
 
 
+#' @param x A brain atlas.
 #' @rdname atlas_regions
 #' @export
 brain_regions <- function(x) {
@@ -155,6 +156,7 @@ brain_regions <- function(x) {
   atlas_regions(x)
 }
 
+#' @param x A brain atlas.
 #' @rdname atlas_labels
 #' @export
 brain_labels <- function(x) {
@@ -168,7 +170,7 @@ brain_labels <- function(x) {
 
 
 #' Detect atlas type
-#' @param x brain atlas object
+#' @param atlas brain atlas object
 #' @return Character string: one of the values [atlas_types()] returns.
 #' @seealso [set_atlas_type()] to set the type.
 #' @examples
@@ -178,18 +180,18 @@ brain_labels <- function(x) {
 #'
 #' @export
 #' @family atlas accessors
-atlas_type <- function(x) {
+atlas_type <- function(atlas) {
   UseMethod("atlas_type")
 }
 
 #' @export
-atlas_type.ggseg_atlas <- function(x) {
-  guess_type(x)
+atlas_type.ggseg_atlas <- function(atlas) {
+  guess_type(atlas)
 }
 
 #' @export
-atlas_type.brain_atlas <- function(x) {
-  guess_type(x)
+atlas_type.brain_atlas <- function(atlas) {
+  guess_type(atlas)
 }
 
 
