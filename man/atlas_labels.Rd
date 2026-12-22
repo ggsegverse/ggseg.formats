@@ -7,10 +7,14 @@
 \usage{
 atlas_labels(atlas)
 
-brain_labels(atlas)
+brain_labels(x)
 }
 \arguments{
 \item{atlas}{brain atlas}
+
+\item{x}{\ifelse{html}{\href{https://lifecycle.r-lib.org/articles/stages.html#deprecated}{\figure{lifecycle-deprecated.svg}{options: alt='[Deprecated]'}}}{\strong{[Deprecated]}} Kept as the first argument of
+\code{brain_regions()} and \code{brain_labels()}, which exist so pre-1.x scripts
+keep working and whose callers may name it.}
 }
 \value{
 The \code{label} column of \code{core}, unchanged: one element per \code{core} row,
