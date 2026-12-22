@@ -8,12 +8,12 @@ consumers filter and facet on.
 ## Usage
 
 ``` r
-atlas_hemi(x)
+atlas_hemi(atlas)
 ```
 
 ## Arguments
 
-- x:
+- atlas:
 
   brain atlas
 

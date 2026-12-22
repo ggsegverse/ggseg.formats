@@ -10,12 +10,12 @@ that re-keying recoverable; see
 ## Usage
 
 ``` r
-atlas_display(x)
+atlas_display(atlas)
 ```
 
 ## Arguments
 
-- x:
+- atlas:
 
   brain atlas
 

@@ -5,12 +5,12 @@ Detect atlas type
 ## Usage
 
 ``` r
-atlas_type(x)
+atlas_type(atlas)
 ```
 
 ## Arguments
 
-- x:
+- atlas:
 
   brain atlas object
 

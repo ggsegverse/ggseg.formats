@@ -1,11 +1,21 @@
 # Changelog
 
-## ggseg.formats 0.0.4.9070
+## ggseg.formats 0.0.4.9071
+
+- [`atlas_regions()`](https://ggsegverse.github.io/ggseg.formats/reference/atlas_regions.md),
+  [`atlas_labels()`](https://ggsegverse.github.io/ggseg.formats/reference/atlas_labels.md),
+  [`atlas_hemi()`](https://ggsegverse.github.io/ggseg.formats/reference/atlas_hemi.md),
+  [`atlas_display()`](https://ggsegverse.github.io/ggseg.formats/reference/atlas_display.md)
+  and
+  [`atlas_type()`](https://ggsegverse.github.io/ggseg.formats/reference/atlas_type.md)
+  name their first argument `atlas`, as the rest of the accessor family
+  does. \# ggseg.formats 0.0.4.9070
 
 - [`atlas_prune_small()`](https://ggsegverse.github.io/ggseg.formats/reference/drawing_manipulation.md)
   takes `pattern`, not `labels`, to scope which labels are pruned;
   `labels` still works and warns. `labels` now means atlas labels
   everywhere in the ecosystem.
+
 - The `labels` deprecation warning no longer asks users to report a bug,
   treats an explicit `labels = NULL` as not supplied, and names
   [`atlas_view_remove_small()`](https://ggsegverse.github.io/ggseg.formats/reference/drawing_manipulation.md)

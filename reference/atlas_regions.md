@@ -5,16 +5,20 @@ Extract the region column of an atlas
 ## Usage
 
 ``` r
-atlas_regions(x)
+atlas_regions(atlas)
 
 brain_regions(x)
 ```
 
 ## Arguments
 
-- x:
+- atlas:
 
   brain atlas
+
+- x:
+
+  A brain atlas.
 
 ## Value
 

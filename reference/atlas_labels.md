@@ -5,16 +5,20 @@ Extract the label column of an atlas
 ## Usage
 
 ``` r
-atlas_labels(x)
+atlas_labels(atlas)
 
 brain_labels(x)
 ```
 
 ## Arguments
 
-- x:
+- atlas:
 
   brain atlas
+
+- x:
+
+  A brain atlas.
 
 ## Value
 
