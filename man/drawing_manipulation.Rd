@@ -156,6 +156,8 @@ Optionally scope to specific views. Views are re-packed via
 optional and restricts removal to the labels it matches; it also takes
 a function of the atlas returning a pattern, so \code{\link[=context]{context()}} and
 \code{\link[=regions]{regions()}} can be passed unevaluated.
+Matching here is always case-insensitive -- this verb takes no
+\code{ignore.case}.
 
 \item \code{atlas_prune_weak()}: Keep each region only in the views that show
 it well.

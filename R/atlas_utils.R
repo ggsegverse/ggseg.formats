@@ -907,6 +907,8 @@ atlas_prune_region <- function(
 #'   optional and restricts removal to the labels it matches; it also takes
 #'   a function of the atlas returning a pattern, so [context()] and
 #'   [regions()] can be passed unevaluated.
+#'   Matching here is always case-insensitive -- this verb takes no
+#'   `ignore.case`.
 #' @param scope Whether `min_area` applies to a label's whole geometry in a
 #'   view (`"region"`, the default) or to each disconnected piece
 #'   (`"piece"`).

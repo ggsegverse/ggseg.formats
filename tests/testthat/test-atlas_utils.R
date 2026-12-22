@@ -4047,16 +4047,22 @@ describe("atlas_prune_small(labels) (deprecated)", {
 
 describe("atlas_view_remove_small() (deprecated)", {
   it("names itself, not atlas_prune_small(), in the labels warning", {
-    seen <- character()
+    caught <- new.env(parent = emptyenv())
+    caught$seen <- character()
     suppressMessages(withCallingHandlers(
       atlas_view_remove_small(dk(), min_area = 1000, labels = "^lh_"),
       lifecycle_warning_deprecated = function(w) {
-        seen <<- c(seen, conditionMessage(w))
+        caught$seen <- c(caught$seen, conditionMessage(w))
         invokeRestart("muffleWarning")
       }
     ))
 
-    renamed <- grep("`labels` argument", seen, value = TRUE)
+    renamed <- grep(
+      "`labels` argument",
+      caught$seen,
+      value = TRUE,
+      fixed = TRUE
+    )
     expect_length(renamed, 1L)
     expect_match(renamed, "atlas_view_remove_small", fixed = TRUE)
     expect_false(grepl("atlas_prune_small", renamed, fixed = TRUE))
