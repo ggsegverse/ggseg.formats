@@ -3978,6 +3978,21 @@ describe("atlas_prune_small scoping", {
 
 
 describe("atlas_prune_small(labels) (deprecated)", {
+  it("blames the caller, not the package", {
+    caught <- new.env(parent = emptyenv())
+    caught$msg <- character()
+    suppressMessages(withCallingHandlers(
+      atlas_prune_small(dk(), min_area = 1000, labels = "^lh_"),
+      lifecycle_warning_deprecated = function(w) {
+        caught$msg <- c(caught$msg, rlang::cnd_message(w, inherit = TRUE))
+        invokeRestart("muffleWarning")
+      }
+    ))
+
+    expect_length(caught$msg, 1L)
+    expect_false(grepl("report the issue", caught$msg, fixed = TRUE))
+  })
+
   it("warns and behaves as pattern", {
     expect_warning(
       old <- suppressMessages(
