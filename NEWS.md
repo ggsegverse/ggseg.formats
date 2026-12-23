@@ -1,3 +1,10 @@
+# ggseg.formats 0.0.4.9072
+
+- The geometry verbs run on the polygon representation only; an sf-backed
+  atlas is converted on entry and restored on exit.
+  `atlas_region_remove()` and `atlas_region_contextual()` no longer error on
+  one, and none of them needs sf installed any more.
+
 # ggseg.formats 0.0.4.9071
 
 - `atlas_regions()`, `atlas_labels()`, `atlas_hemi()`, `atlas_display()` and `atlas_type()` name their first argument `atlas`,

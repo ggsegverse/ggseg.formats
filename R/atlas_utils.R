@@ -260,6 +260,15 @@ atlas_region_remove <- function(
   match_on = c("label", "region"),
   ignore.case = TRUE # nolint: object_name_linter.
 ) {
+  if (verb_needs_polygons(atlas)) {
+    return(verb_via_polygons(
+      atlas,
+      atlas_region_remove,
+      pattern = pattern,
+      match_on = match_on,
+      ignore.case = ignore.case
+    ))
+  }
   match_on <- match.arg(match_on)
   check_region_pattern(pattern)
 
@@ -311,8 +320,6 @@ atlas_region_remove <- function(
 #'   from core, palette, and 3D data. Context geometries render grey and don't
 #'   appear in legends. Contextual rows are moved behind the remaining core
 #'   regions so focus regions draw on top where they overlap in projection.
-#'   Operates on whichever 2D representation the atlas carries (`sf` and/or
-#'   `polygons`), keeping both in sync, and needs no `sf` for a polygon atlas.
 #' @export
 #' @family atlas manipulations
 atlas_region_contextual <- function(
@@ -321,6 +328,15 @@ atlas_region_contextual <- function(
   match_on = c("label", "region"),
   ignore.case = TRUE # nolint: object_name_linter.
 ) {
+  if (verb_needs_polygons(atlas)) {
+    return(verb_via_polygons(
+      atlas,
+      atlas_region_contextual,
+      pattern = pattern,
+      match_on = match_on,
+      ignore.case = ignore.case
+    ))
+  }
   match_on <- match.arg(match_on)
   check_region_pattern(pattern)
 
@@ -457,8 +473,8 @@ atlas_region_op <- function(
 }
 
 
-#' @describeIn region_manipulation Drop all contextual sf geometry — every
-#'   sf row whose `label` is not present in `core`. Covers labels marked
+#' @describeIn region_manipulation Drop all contextual geometry — every
+#'   geometry whose `label` is not present in `core`. Covers labels marked
 #'   via [atlas_region_contextual()] plus pipeline-generated outlines
 #'   (`cortex_`, `Background`, `unknown`). Remaining views are re-packed
 #'   via [atlas_view_gather()] so the plot focuses tightly on the
@@ -466,24 +482,15 @@ atlas_region_op <- function(
 #' @export
 #' @family atlas manipulations
 atlas_context_remove <- function(atlas) {
-  if (is.null(data_sf(atlas_slot(atlas, "data")))) {
-    if (is.null(data_poly(atlas_slot(atlas, "data")))) {
-      return(atlas)
-    }
-    new_poly <- polygons_keep_labels(
-      data_poly(atlas_slot(atlas, "data")),
-      atlas_slot(atlas, "core")$label
-    )
-    return(atlas_view_gather(set_atlas_polygons(atlas, new_poly)))
+  if (verb_needs_polygons(atlas)) {
+    return(verb_via_polygons(atlas, atlas_context_remove))
   }
-
-  require_sf("atlas_context_remove()")
-  keep_mask <- data_sf(atlas_slot(atlas, "data"))$label %in%
-    atlas_slot(atlas, "core")$label
-  new_sf <- data_sf(atlas_slot(atlas, "data"))[keep_mask, , drop = FALSE]
-
-  new_data <- rebuild_atlas_data(atlas, new_sf)
-  atlas_view_gather(rebuild_atlas(atlas, new_data))
+  poly <- verb_polygons(atlas)
+  if (is.null(poly)) {
+    return(atlas)
+  }
+  new_poly <- polygons_keep_labels(poly, atlas_slot(atlas, "core")$label)
+  atlas_view_gather(set_atlas_polygons(atlas, new_poly))
 }
 
 
@@ -545,8 +552,8 @@ atlas_region_rename <- function(
 
 
 #' @describeIn region_manipulation Keep only matching regions. Non-matching
-#'   regions are removed from core, palette, and 3D data but sf geometry
-#'   is preserved for surface continuity.
+#'   regions are removed from core, palette, and 3D data but their 2D
+#'   geometry is preserved for surface continuity.
 #' @export
 #' @family atlas manipulations
 atlas_region_keep <- function(
@@ -643,7 +650,7 @@ atlas_core_add <- function(atlas, data, by = "region") {
 #' Get available views in atlas
 #'
 #' @param atlas A `ggseg_atlas` object
-#' @return Character vector of view names, or NULL if no sf data
+#' @return Character vector of view names, or NULL if no 2D geometry
 #' @examples
 #' atlas_views(aseg())
 #' atlas_views(tracula())
@@ -714,38 +721,24 @@ brain_views <- function(atlas) {
 #' @export
 #' @family atlas manipulations
 atlas_view_remove <- function(atlas, views, match = c("exact", "pattern")) {
+  if (verb_needs_polygons(atlas)) {
+    return(verb_via_polygons(atlas, atlas_view_remove, views, match))
+  }
   match <- match.arg(match)
   available <- views_from_data(atlas_slot(atlas, "data"))
   warn_unmatched_views(views, available, match = match)
   matched <- match_views(views, available, match)
 
-  if (is.null(data_sf(atlas_slot(atlas, "data")))) {
-    if (is.null(data_poly(atlas_slot(atlas, "data")))) {
-      cli::cli_warn("Atlas has no 2D geometry, nothing to remove")
-      return(atlas)
-    }
-    new_poly <- polygons_filter_view(
-      data_poly(atlas_slot(atlas, "data")),
-      matched,
-      keep = FALSE
-    )
-    if (is.null(new_poly)) {
-      cli::cli_warn("All views removed, 2D geometry will be NULL")
-    }
-    return(atlas_view_gather(set_atlas_polygons(atlas, new_poly)))
+  poly <- verb_polygons(atlas)
+  if (is.null(poly)) {
+    cli::cli_warn("Atlas has no 2D geometry, nothing to remove")
+    return(atlas)
   }
-
-  require_sf("atlas_view_remove()")
-  keep_mask <- !data_sf(atlas_slot(atlas, "data"))$view %in% matched
-  new_sf <- data_sf(atlas_slot(atlas, "data"))[keep_mask, , drop = FALSE]
-
-  if (nrow(new_sf) == 0) {
-    cli::cli_warn("All views removed, sf data will be NULL")
-    new_sf <- NULL
+  new_poly <- polygons_filter_view(poly, matched, keep = FALSE)
+  if (is.null(new_poly)) {
+    cli::cli_warn("All views removed, 2D geometry will be NULL")
   }
-
-  new_data <- rebuild_atlas_data(atlas, new_sf)
-  atlas_view_gather(rebuild_atlas(atlas, new_data))
+  atlas_view_gather(set_atlas_polygons(atlas, new_poly))
 }
 
 
@@ -755,43 +748,25 @@ atlas_view_remove <- function(atlas, views, match = c("exact", "pattern")) {
 #' @export
 #' @family atlas manipulations
 atlas_view_keep <- function(atlas, views, match = c("exact", "pattern")) {
+  if (verb_needs_polygons(atlas)) {
+    return(verb_via_polygons(atlas, atlas_view_keep, views, match))
+  }
   match <- match.arg(match)
   available <- views_from_data(atlas_slot(atlas, "data"))
   warn_unmatched_views(views, available, match = match)
   matched <- match_views(views, available, match)
 
-  if (is.null(data_sf(atlas_slot(atlas, "data")))) {
-    if (is.null(data_poly(atlas_slot(atlas, "data")))) {
-      cli::cli_warn("Atlas has no 2D geometry, nothing to keep")
-      return(atlas)
-    }
-    new_poly <- polygons_filter_view(
-      data_poly(atlas_slot(atlas, "data")),
-      matched,
-      keep = TRUE
-    )
-    if (is.null(new_poly)) {
-      cli::cli_warn("No views matched, 2D geometry will be NULL")
-      return(set_atlas_polygons(atlas, new_poly))
-    }
-    return(atlas_view_gather(set_atlas_polygons(atlas, new_poly)))
+  poly <- verb_polygons(atlas)
+  if (is.null(poly)) {
+    cli::cli_warn("Atlas has no 2D geometry, nothing to keep")
+    return(atlas)
   }
-
-  require_sf("atlas_view_keep()")
-  keep_mask <- data_sf(atlas_slot(atlas, "data"))$view %in% matched
-  new_sf <- data_sf(atlas_slot(atlas, "data"))[keep_mask, , drop = FALSE]
-
-  if (nrow(new_sf) == 0) {
-    cli::cli_warn("No views matched, sf data will be NULL")
-    new_sf <- NULL
+  new_poly <- polygons_filter_view(poly, matched, keep = TRUE)
+  if (is.null(new_poly)) {
+    cli::cli_warn("No views matched, 2D geometry will be NULL")
+    return(set_atlas_polygons(atlas, new_poly))
   }
-
-  new_data <- rebuild_atlas_data(atlas, new_sf)
-  kept <- rebuild_atlas(atlas, new_data)
-  if (is.null(new_sf)) {
-    return(kept)
-  }
-  atlas_view_gather(kept)
+  atlas_view_gather(set_atlas_polygons(atlas, new_poly))
 }
 
 
@@ -848,6 +823,17 @@ atlas_prune_region <- function(
   match = c("exact", "pattern"),
   ignore.case = TRUE # nolint: object_name_linter.
 ) {
+  if (verb_needs_polygons(atlas)) {
+    return(verb_via_polygons(
+      atlas,
+      atlas_prune_region,
+      pattern = pattern,
+      match_on = match_on,
+      views = views,
+      match = match,
+      ignore.case = ignore.case
+    ))
+  }
   match_on <- match.arg(match_on)
   match <- match.arg(match)
   check_region_pattern(pattern)
@@ -858,40 +844,29 @@ atlas_prune_region <- function(
     return(atlas)
   }
 
-  if (is.null(data_sf(atlas_slot(atlas, "data")))) {
-    return(prune_region_poly(atlas, pattern, match_on, views, ignore.case))
+  poly <- verb_polygons(atlas)
+  if (is.null(poly)) {
+    cli::cli_warn("Atlas has no 2D geometry, nothing to remove")
+    return(atlas)
   }
-
-  require_sf("atlas_prune_region()")
 
   if (match_on == "region") {
     match_col <- atlas_slot(atlas, "core")$region
     hit <- grepl(pattern, match_col, ignore.case = ignore.case) &
       !is.na(match_col)
-    labels_to_remove <- atlas_slot(atlas, "core")$label[hit]
-    is_match <- data_sf(atlas_slot(atlas, "data"))$label %in% labels_to_remove
+    drop_labels <- atlas_slot(atlas, "core")$label[hit]
   } else {
-    is_match <- grepl(
-      pattern,
-      data_sf(atlas_slot(atlas, "data"))$label,
-      ignore.case = ignore.case
-    )
+    poly_labels <- poly$label
+    drop_labels <- poly_labels[
+      grepl(pattern, poly_labels, ignore.case = ignore.case)
+    ]
   }
 
-  if (!is.null(views)) {
-    is_match <- is_match & data_sf(atlas_slot(atlas, "data"))$view %in% views
+  new_poly <- polygons_remove_region(poly, drop_labels, views = views)
+  if (is.null(new_poly)) {
+    cli::cli_warn("All region geometries removed, 2D geometry will be NULL")
   }
-
-  is_match[is.na(data_sf(atlas_slot(atlas, "data"))$label)] <- FALSE
-  new_sf <- data_sf(atlas_slot(atlas, "data"))[!is_match, , drop = FALSE]
-
-  if (nrow(new_sf) == 0) {
-    cli::cli_warn("All region geometries removed, sf data will be NULL")
-    new_sf <- NULL
-  }
-
-  new_data <- rebuild_atlas_data(atlas, new_sf)
-  atlas_view_gather(rebuild_atlas(atlas, new_data))
+  atlas_view_gather(set_atlas_polygons(atlas, new_poly))
 }
 
 
@@ -940,6 +915,18 @@ atlas_prune_small <- function(
     to = "pattern",
     when = "0.0.4.9070"
   )
+  if (verb_needs_polygons(atlas)) {
+    return(verb_via_polygons(
+      atlas,
+      atlas_prune_small,
+      min_area = min_area,
+      views = views,
+      scope = scope,
+      pattern = pattern,
+      exclude = exclude,
+      match = match
+    ))
+  }
   scope <- match.arg(scope)
   match <- match.arg(match)
   views <- resolve_view_scope(views, atlas, match)
@@ -956,54 +943,25 @@ atlas_prune_small <- function(
     return(remove_small_pieces(atlas, min_area, views, pattern, exclude))
   }
 
-  if (is.null(data_sf(atlas_slot(atlas, "data")))) {
-    if (is.null(data_poly(atlas_slot(atlas, "data")))) {
-      cli::cli_warn("Atlas has no 2D geometry, nothing to remove")
-      return(atlas)
-    }
-    res <- polygons_remove_small(
-      data_poly(atlas_slot(atlas, "data")),
-      min_area,
-      core = atlas_slot(atlas, "core"),
-      views = views,
-      pattern = pattern,
-      exclude = exclude
-    )
-    if (res$n_removed > 0) {
-      cli::cli_alert_info(
-        "Removed {res$n_removed} geometr{?y/ies} below area {min_area}"
-      )
-    }
-    return(atlas_view_gather(set_atlas_polygons(atlas, res$polygons)))
+  poly <- verb_polygons(atlas)
+  if (is.null(poly)) {
+    cli::cli_warn("Atlas has no 2D geometry, nothing to remove")
+    return(atlas)
   }
-
-  require_sf("atlas_prune_small()")
-  areas <- as.numeric(sf::st_area(data_sf(atlas_slot(atlas, "data"))$geometry))
-  is_context <- is.na(data_sf(atlas_slot(atlas, "data"))$label) |
-    !data_sf(atlas_slot(atlas, "data"))$label %in%
-      atlas_slot(atlas, "core")$label
-  is_small <- areas < min_area & !is_context
-
-  if (!is.null(views)) {
-    is_small <- is_small & data_sf(atlas_slot(atlas, "data"))$view %in% views
-  }
-  is_small <- scope_drop_to_labels(
-    is_small,
-    data_sf(atlas_slot(atlas, "data"))$label,
-    pattern,
-    exclude
+  res <- polygons_remove_small(
+    poly,
+    min_area,
+    core = atlas_slot(atlas, "core"),
+    views = views,
+    pattern = pattern,
+    exclude = exclude
   )
-
-  n_removed <- sum(is_small)
-  if (n_removed > 0) {
+  if (res$n_removed > 0) {
     cli::cli_alert_info(
-      "Removed {n_removed} geometr{?y/ies} below area {min_area}"
+      "Removed {res$n_removed} geometr{?y/ies} below area {min_area}"
     )
   }
-
-  new_sf <- data_sf(atlas_slot(atlas, "data"))[!is_small, , drop = FALSE]
-  new_data <- rebuild_atlas_data(atlas, new_sf)
-  atlas_view_gather(rebuild_atlas(atlas, new_data))
+  atlas_view_gather(set_atlas_polygons(atlas, res$polygons))
 }
 
 
@@ -1047,6 +1005,14 @@ atlas_prune_weak <- function(
   threshold = 0.5,
   weights = NULL
 ) {
+  if (verb_needs_polygons(atlas)) {
+    return(verb_via_polygons(
+      atlas,
+      atlas_prune_weak,
+      threshold = threshold,
+      weights = weights
+    ))
+  }
   check_prune_threshold(threshold)
 
   if (is.null(geom_from_data(atlas_slot(atlas, "data")))) {
@@ -1168,27 +1134,20 @@ atlas_view_remove_small <- function(
 #' @export
 #' @family atlas manipulations
 atlas_view_gather <- function(atlas, gap = 0.15) {
-  sf_data <- data_sf(atlas_slot(atlas, "data"))
-  if (is.null(sf_data)) {
-    return(gather_without_sf(atlas, gap))
+  if (verb_needs_polygons(atlas)) {
+    return(verb_via_polygons(atlas, atlas_view_gather, gap = gap))
   }
-  if (!inherits(sf_data, "sf") || nrow(sf_data) == 0) {
+  poly <- verb_polygons(atlas)
+  if (is.null(poly)) {
+    cli::cli_warn("Atlas has no 2D geometry")
     return(atlas)
   }
-
-  new_sf <- reposition_views(
-    sf_data,
+  new_poly <- reposition_polygons(
+    poly,
     type = atlas_slot(atlas, "type"),
     gap = gap
   )
-  # nocov start: reposition_views always returns sf for non-empty sf input;
-  # this guards a broken contract and cannot be reached in normal use.
-  if (is.null(new_sf) || !inherits(new_sf, "sf")) {
-    return(atlas)
-  }
-  # nocov end
-  new_data <- rebuild_atlas_data(atlas, new_sf)
-  rebuild_atlas(atlas, new_data)
+  set_atlas_polygons(atlas, new_poly)
 }
 
 
@@ -1197,6 +1156,9 @@ atlas_view_gather <- function(atlas, gap = 0.15) {
 #' @export
 #' @family atlas manipulations
 atlas_view_reorder <- function(atlas, order, gap = 0.15) {
+  if (verb_needs_polygons(atlas)) {
+    return(verb_via_polygons(atlas, atlas_view_reorder, order, gap = gap))
+  }
   available <- views_from_data(atlas_slot(atlas, "data"))
   unmatched <- setdiff(order, available)
   if (length(unmatched) > 0 && length(available) > 0) {
@@ -1205,39 +1167,28 @@ atlas_view_reorder <- function(atlas, order, gap = 0.15) {
       "i" = "Available views: {.val {available}}."
     ))
   }
-  if (is.null(data_sf(atlas_slot(atlas, "data")))) {
-    return(view_reorder_poly(atlas, order, gap))
+  poly <- verb_polygons(atlas)
+  if (is.null(poly)) {
+    cli::cli_warn("Atlas has no 2D geometry")
+    return(atlas)
   }
+  current_views <- unique(polygons_unnest(poly)[["view"]])
 
-  sf_data <- data_sf(atlas_slot(atlas, "data"))
-  current_views <- unique(sf_data$view)
-
-  missing_from_order <- setdiff(current_views, order)
-  if (length(missing_from_order) > 0) {
-    order <- c(order, missing_from_order)
-  }
-
+  # Omitted views are appended, so an empty result means none exist.
+  order <- c(order, setdiff(current_views, order))
   order <- order[order %in% current_views]
-
   if (length(order) == 0) {
     cli::cli_warn("No matching views found in order specification")
     return(atlas)
   }
 
-  group_order <- view_reorder_group_order(
-    sf_data,
+  new_poly <- reorder_polygons(
+    poly,
     order,
-    atlas_slot(atlas, "type")
-  )
-
-  new_sf <- reposition_views(
-    sf_data,
     type = atlas_slot(atlas, "type"),
-    gap = gap,
-    group_order = group_order
+    gap = gap
   )
-  new_data <- rebuild_atlas_data(atlas, new_sf)
-  rebuild_atlas(atlas, new_data)
+  set_atlas_polygons(atlas, new_poly)
 }
 
 
@@ -1543,79 +1494,6 @@ add_op_region_meta <- function(core, palette, into, colour) {
 }
 
 
-#' Gather an atlas that has no sf geometry
-#'
-#' Repositions the polygon representation when present; otherwise warns. Used
-#' by [atlas_view_gather()]. Returns the (possibly unchanged) atlas.
-#' @noRd
-#' @keywords internal
-gather_without_sf <- function(atlas, gap) {
-  poly <- data_poly(atlas_slot(atlas, "data"))
-  if (!is.null(poly)) {
-    new_poly <- reposition_polygons(
-      poly,
-      type = atlas_slot(atlas, "type"),
-      gap = gap
-    )
-    return(set_atlas_polygons(atlas, new_poly))
-  }
-  cli::cli_warn("Atlas has no 2D geometry")
-  atlas
-}
-
-
-#' @param group_order Optional explicit left-to-right ordering of the
-#'   view (or hemi+view) groups. When `NULL`, groups are ordered by their
-#'   current centroid x so the packed layout is independent of row order
-#'   (and therefore identical for sf and polygon representations).
-#' @keywords internal
-#' @noRd
-reposition_views <- function(
-  sf_obj,
-  type = NULL,
-  gap = 0.15,
-  group_order = NULL
-) {
-  if (!inherits(sf_obj, "sf") && !inherits(sf_obj, "data.frame")) {
-    return(sf_obj)
-  }
-  if (is.null(sf_obj) || nrow(sf_obj) == 0) {
-    return(sf_obj)
-  }
-
-  require_sf("reposition_views()")
-
-  if (inherits(sf_obj$geometry, "sfc_GEOMETRY")) {
-    sf_obj <- sf::st_cast(sf_obj, "MULTIPOLYGON")
-  }
-
-  group_key <- sf_obj$view
-
-  if (identical(type, "cortical")) {
-    hemi <- hemi_from_label(sf_obj$label)
-    group_key <- paste(hemi, sf_obj$view)
-  }
-
-  groups <- order_view_groups(
-    group_key,
-    group_order,
-    centroid_x = function(g) {
-      bbox <- sf::st_bbox(sf_obj$geometry[group_key == g])
-      unname((bbox[["xmin"]] + bbox[["xmax"]]) / 2)
-    }
-  )
-
-  view_data <- lapply(groups, function(g) {
-    center_view_geometry(sf_obj[group_key == g, ])
-  })
-
-  view_data <- pack_views_horizontally(view_data, gap)
-
-  result <- do.call(rbind, view_data)
-  sf::st_as_sf(result)
-}
-
-
 #' Rebuild an atlas data object around a single new 2D geometry
 #'
 #' Stores `geom` (an sf or `brain_polygons` object, or NULL) in the unified
@@ -1677,15 +1555,9 @@ rebuild_data_with_geom <- function(data, geom, keep_row = NULL) {
   }
 }
 
-#' @keywords internal
-#' @noRd
-rebuild_atlas_data <- function(atlas, new_sf) {
-  rebuild_data_with_geom(atlas_slot(atlas, "data"), new_sf)
-}
-
-#' Swap in new polygon geometry on a polygon-only atlas
+#' Swap in new polygon geometry on an atlas
 #'
-#' Used by the sf-free view helpers. Stores `new_polygons` in the unified
+#' Used by the geometry verbs. Stores `new_polygons` in the unified
 #' `geom` slot and leaves the 3D payload untouched; `new_polygons` may be NULL
 #' when all geometry was removed.
 #' @noRd
@@ -1778,80 +1650,6 @@ region_op_result <- function(sf_data, x_labels, y_labels, action, into) {
 
 #' Remove region geometry from a polygon-only atlas
 #'
-#' The sf-free branch of [atlas_prune_region()]: resolves labels to
-#' drop, removes them from the polygon representation, and re-packs views.
-#' @noRd
-#' @keywords internal
-prune_region_poly <- function(
-  atlas,
-  pattern,
-  match_on,
-  views,
-  ignore.case = TRUE # nolint: object_name_linter.
-) {
-  if (is.null(data_poly(atlas_slot(atlas, "data")))) {
-    cli::cli_warn("Atlas has no 2D geometry, nothing to remove")
-    return(atlas)
-  }
-  poly_labels <- data_poly(atlas_slot(atlas, "data"))$label
-  if (match_on == "region") {
-    hit <- grepl(
-      pattern,
-      atlas_slot(atlas, "core")$region,
-      ignore.case = ignore.case
-    ) &
-      !is.na(atlas_slot(atlas, "core")$region)
-    drop_labels <- atlas_slot(atlas, "core")$label[hit]
-  } else {
-    drop_labels <- poly_labels[
-      grepl(pattern, poly_labels, ignore.case = ignore.case)
-    ]
-  }
-  new_poly <- polygons_remove_region(
-    data_poly(atlas_slot(atlas, "data")),
-    drop_labels,
-    views = views
-  )
-  if (is.null(new_poly)) {
-    cli::cli_warn("All region geometries removed, 2D geometry will be NULL")
-  }
-  atlas_view_gather(set_atlas_polygons(atlas, new_poly))
-}
-
-
-#' Reorder views on a polygon-only atlas
-#'
-#' The sf-free branch of [atlas_view_reorder()]: warns when no requested view
-#' matches, then reorders and re-packs the polygon representation.
-#' @noRd
-#' @keywords internal
-view_reorder_poly <- function(atlas, order, gap) {
-  if (is.null(data_poly(atlas_slot(atlas, "data")))) {
-    cli::cli_warn("Atlas has no 2D geometry")
-    return(atlas)
-  }
-  current_views <- unique(
-    polygons_unnest(data_poly(atlas_slot(atlas, "data")))[["view"]]
-  )
-
-  # Omitted views are appended, so an empty result means none exist.
-  order <- c(order, setdiff(current_views, order))
-  order <- order[order %in% current_views]
-  if (length(order) == 0) {
-    cli::cli_warn("No matching views found in order specification")
-    return(atlas)
-  }
-
-  new_poly <- reorder_polygons(
-    data_poly(atlas_slot(atlas, "data")),
-    order,
-    type = atlas_slot(atlas, "type"),
-    gap = gap
-  )
-  set_atlas_polygons(atlas, new_poly)
-}
-
-
 #' Expand a requested view order into reposition group keys
 #'
 #' For cortical atlases the packed groups are hemi+view, so each requested
@@ -2002,52 +1800,6 @@ match_views <- function(views, available, match = "exact", arg = "views") {
 }
 
 
-#' Centre a single view's geometry on the origin
-#'
-#' Shifts a view's sf rows so their bounding-box centre sits at `(0, 0)`,
-#' the per-group step of `reposition_views()`.
-#' @noRd
-#' @keywords internal
-center_view_geometry <- function(df) {
-  bbox <- sf::st_bbox(df$geometry)
-  center_x <- (bbox["xmin"] + bbox["xmax"]) / 2
-  center_y <- (bbox["ymin"] + bbox["ymax"]) / 2
-  df$geometry <- df$geometry - c(center_x, center_y)
-  df
-}
-
-
-#' Pack origin-centred views left-to-right with a proportional gap
-#'
-#' Takes the centred per-view sf data from `reposition_views()` and offsets
-#' each so the views sit side by side, top-aligned, separated by `gap` times
-#' the widest view's width.
-#' @noRd
-#' @keywords internal
-pack_views_horizontally <- function(view_data, gap) {
-  ranges <- lapply(view_data, function(df) {
-    coords <- sf::st_coordinates(df$geometry)
-    list(x_range = range(coords[, 1]), y_range = range(coords[, 2]))
-  })
-
-  widths <- vapply(ranges, function(r) diff(r$x_range), numeric(1))
-  half_widths <- vapply(ranges, function(r) max(abs(r$x_range)), numeric(1))
-  max_height <- max(vapply(ranges, function(r) max(abs(r$y_range)), numeric(1)))
-  gap_size <- max(widths) * gap
-
-  x_left <- cumsum(c(0, widths + gap_size))[seq_along(view_data)]
-  x_offsets <- x_left + half_widths
-  Map(
-    function(view, x_offset) {
-      view$geometry <- view$geometry + c(x_offset, max_height)
-      view
-    },
-    view_data,
-    x_offsets
-  )
-}
-
-
 #' Scale each view by how much of the brain it can possibly show
 #'
 #' A view that cuts a single hemisphere can never match a bilateral view on
@@ -2088,9 +1840,9 @@ view_hemisphere_weights <- function(atlas, flat, view_names, weights) {
 
 #' Remove disconnected pieces below an area threshold
 #'
-#' Piece-level counterpart of [atlas_prune_small()]. sf atlases are
-#' routed through the polygon representation, which is where piece geometry is
-#' explicit, and converted back afterwards.
+#' Piece-level counterpart of [atlas_prune_small()], which has already put the
+#' atlas in the polygon representation -- the one where piece geometry is
+#' explicit.
 #' @noRd
 #' @keywords internal
 remove_small_pieces <- function(
@@ -2100,19 +1852,14 @@ remove_small_pieces <- function(
   pattern = NULL,
   exclude = NULL
 ) {
-  if (
-    is.null(data_poly(atlas_slot(atlas, "data"))) &&
-      is.null(data_sf(atlas_slot(atlas, "data")))
-  ) {
+  poly <- verb_polygons(atlas)
+  if (is.null(poly)) {
     cli::cli_warn("Atlas has no 2D geometry, nothing to remove")
     return(atlas)
   }
 
-  was_sf <- is.null(data_poly(atlas_slot(atlas, "data")))
-  work <- if (was_sf) as_polygon_atlas(atlas) else atlas
-
   res <- polygons_remove_small_pieces(
-    data_poly(atlas_slot(work, "data")),
+    poly,
     min_area,
     views = views,
     pattern = pattern,
@@ -2124,8 +1871,7 @@ remove_small_pieces <- function(
     )
   }
 
-  out <- atlas_view_gather(set_atlas_polygons(work, res$polygons))
-  if (was_sf) as_sf_atlas(out) else out
+  atlas_view_gather(set_atlas_polygons(atlas, res$polygons))
 }
 
 

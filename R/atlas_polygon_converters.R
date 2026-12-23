@@ -79,6 +79,47 @@ convert_atlas_geom <- function(atlas, to_sf) {
 }
 
 
+#' Run a geometry verb on the polygon representation, restoring sf afterwards
+#'
+#' The geometry verbs have one implementation, the polygon one. An atlas that
+#' still stores sf -- an un-migrated legacy `sf` slot, or the output of
+#' [as_sf_atlas()] -- is converted on the way in and converted back on the way
+#' out, so the caller's representation survives the call. A verb that removed
+#' all geometry has nothing to convert back and is returned as it is.
+#'
+#' @param atlas A `ggseg_atlas`.
+#' @return `TRUE` when the atlas stores sf geometry a verb has to convert.
+#' @noRd
+#' @keywords internal
+verb_needs_polygons <- function(atlas) {
+  geom <- geom_from_data(atlas_slot(atlas, "data"))
+  inherits(geom, "sf") && nrow(geom) > 0L
+}
+
+
+#' The polygon geometry a verb operates on, or `NULL` when there is none
+#'
+#' An absent geometry slot and an empty geometry table are the same thing to a
+#' verb, in either representation, so both answer `NULL` here.
+#' @param atlas A `ggseg_atlas`.
+#' @return A `brain_polygons` object, or `NULL`.
+#' @noRd
+#' @keywords internal
+verb_polygons <- function(atlas) {
+  poly <- data_poly(atlas_slot(atlas, "data"))
+  if (is.null(poly) || nrow(poly) == 0L) NULL else poly
+}
+
+
+#' Run a geometry verb on the polygon representation, restoring sf afterwards
+#' @noRd
+#' @keywords internal
+verb_via_polygons <- function(atlas, verb, ...) {
+  out <- verb(as_polygon_atlas(atlas), ...)
+  if (is_atlas_polygon(out)) as_sf_atlas(out) else out
+}
+
+
 #' Put `geom` in the single geometry slot and drop the legacy ones
 #' @noRd
 #' @keywords internal

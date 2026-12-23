@@ -13,7 +13,7 @@ brain_views(atlas)
 \item{atlas}{A \code{ggseg_atlas} object}
 }
 \value{
-Character vector of view names, or NULL if no sf data
+Character vector of view names, or NULL if no 2D geometry
 }
 \description{
 Get available views in atlas

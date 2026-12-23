@@ -1094,11 +1094,13 @@ describe("atlas_view_keep", {
     })
   }
 
-  it("refuses an sf atlas without sf, as atlas_view_remove does", {
+  it("serves an sf atlas without sf installed", {
     atlas <- make_multiview_atlas(polygons = FALSE)
     local_mocked_bindings(has_sf = function() FALSE)
-    # Without the guard this reaches reposition_views().
-    expect_error(atlas_view_keep(atlas, "sagittal"), "atlas_view_keep")
+    expect_identical(
+      atlas_views(atlas_view_keep(atlas, "sagittal")),
+      "sagittal"
+    )
   })
 
   for (polygons in c(FALSE, TRUE)) {
@@ -2363,7 +2365,7 @@ describe("atlas_view_reorder", {
         atlas@data$geom <- atlas_data(atlas)$geom[0, ]
         expect_warning(
           result <- atlas_view_reorder(atlas, "lateral"),
-          "No matching views"
+          "no 2D geometry"
         )
         expect_identical(result, atlas)
       }
@@ -2372,7 +2374,7 @@ describe("atlas_view_reorder", {
 })
 
 
-describe("rebuild_atlas_data", {
+describe("rebuild_data_with_geom keeps the payload class", {
   it("works with subcortical atlas sf", {
     result <- atlas_view_keep(aseg(), "axial_2")
     expect_s3_class(result, "ggseg_atlas")
@@ -2998,7 +3000,7 @@ describe("atlas_region_contextual on a polygon atlas", {
 })
 
 
-describe("atlas_view_gather sf early returns", {
+describe("atlas_view_gather on sf-backed geometry", {
   make_sq <- function(x, y, s = 2) {
     sf::st_polygon(list(matrix(
       c(x, y, x + s, y, x + s, y + s, x, y + s, x, y),
@@ -3007,7 +3009,7 @@ describe("atlas_view_gather sf early returns", {
     )))
   }
 
-  it("returns the atlas unchanged when sf data has zero rows", {
+  it("warns and returns the atlas unchanged when sf data has zero rows", {
     sf_geom <- sf::st_sf(
       label = "a",
       view = "v1",
@@ -3022,7 +3024,11 @@ describe("atlas_view_gather sf early returns", {
       data = ggseg_data_subcortical(geom = sf_geom, meshes = NULL)
     )
     atlas@data$geom <- atlas_data(atlas)$geom[0, , drop = FALSE]
-    expect_identical(atlas_view_gather(atlas), atlas)
+    expect_warning(
+      result <- atlas_view_gather(atlas),
+      "no 2D geometry"
+    )
+    expect_identical(result, atlas)
   })
 
   it("casts a mixed-geometry sfc to multipolygon before packing", {
@@ -3059,18 +3065,6 @@ describe("atlas_view_gather sf early returns", {
 })
 
 
-describe("reposition_views early returns", {
-  it("returns the input when it is neither sf nor data.frame", {
-    expect_identical(reposition_views(1L:5L), 1L:5L)
-  })
-
-  it("returns the input when it has zero rows", {
-    empty <- data.frame(label = character(0), view = character(0))
-    expect_identical(reposition_views(empty), empty)
-  })
-})
-
-
 describe("rebuild_data_with_geom on a cerebellar atlas", {
   it("preserves vertices and meshes after region removal", {
     result <- atlas_region_remove(suit(), "I_IV")
@@ -3082,7 +3076,7 @@ describe("rebuild_data_with_geom on a cerebellar atlas", {
 })
 
 
-describe("prune_region_poly removing all geometry", {
+describe("atlas_prune_region removing all geometry", {
   it("warns when all region geometries are removed", {
     poly <- as_polygon_atlas(dk())
     expect_warning(
@@ -3098,7 +3092,7 @@ describe("prune_region_poly removing all geometry", {
 })
 
 
-describe("view_reorder_poly with no matching views", {
+describe("atlas_view_reorder with no matching views", {
   it("warns once and still returns a polygon atlas", {
     poly <- as_polygon_atlas(dk())
     expect_warning(
@@ -4106,4 +4100,67 @@ describe("atlas_region_semantics() and a region with no side", {
 
     expect_identical(atlas_region_semantics(atlas), "per-hemisphere")
   })
+})
+
+
+describe("geometry verbs have one path", {
+  poly <- as_polygon_atlas(aseg())
+  sf_atlas <- as_sf_atlas(poly)
+  label <- atlas_labels(poly)[1]
+  view <- sort(atlas_views(poly))[1]
+
+  verbs <- list(
+    atlas_region_remove = function(x) atlas_region_remove(x, label),
+    atlas_region_contextual = function(x) atlas_region_contextual(x, label),
+    atlas_context_remove = function(x) atlas_context_remove(x),
+    atlas_view_remove = function(x) atlas_view_remove(x, view),
+    atlas_view_keep = function(x) atlas_view_keep(x, view),
+    atlas_prune_region = function(x) atlas_prune_region(x, label),
+    atlas_prune_small = function(x) atlas_prune_small(x, min_area = 10),
+    atlas_prune_weak = function(x) atlas_prune_weak(x, threshold = 0.5),
+    atlas_view_gather = function(x) atlas_view_gather(x),
+    atlas_view_reorder = function(x) {
+      atlas_view_reorder(x, rev(sort(atlas_views(x))))
+    },
+    atlas_structure_reorder = function(x) atlas_structure_reorder(x, label)
+  )
+
+  coords <- function(atlas) {
+    flat <- as.data.frame(polygons_unnest(atlas_polygons(atlas)))
+    flat <- flat[
+      order(flat$label, flat$view, flat$x, flat$y),
+      c("label", "view", "x", "y")
+    ]
+    rownames(flat) <- NULL
+    flat
+  }
+
+  it("repositioning leaves coordinates as plain numerics", {
+    nested <- atlas_polygons(atlas_view_gather(poly))$geometry[[1]]
+    expect_null(dim(nested$x))
+    expect_null(dim(nested$y))
+  })
+
+  for (name in names(verbs)) {
+    verb <- verbs[[name]]
+
+    it(paste0(name, " gives the same geometry from sf and polygon input"), {
+      from_sf <- suppressMessages(suppressWarnings(verb(sf_atlas)))
+      from_poly <- suppressMessages(suppressWarnings(verb(poly)))
+
+      expect_identical(coords(from_sf), coords(from_poly))
+      expect_identical(
+        atlas_polygons(from_sf)$label,
+        atlas_polygons(from_poly)$label
+      )
+    })
+
+    it(paste0(name, " returns the representation it was given"), {
+      from_sf <- suppressMessages(suppressWarnings(verb(sf_atlas)))
+      from_poly <- suppressMessages(suppressWarnings(verb(poly)))
+
+      expect_true(is_atlas_sf(from_sf))
+      expect_true(is_atlas_polygon(from_poly))
+    })
+  }
 })

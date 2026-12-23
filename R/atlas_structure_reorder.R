@@ -59,6 +59,17 @@ atlas_structure_reorder <- function(
     )
   }
 
+  if (verb_needs_polygons(atlas)) {
+    return(verb_via_polygons(
+      atlas,
+      atlas_structure_reorder,
+      structures,
+      .before = .before,
+      .after = .after,
+      match_on = match_on
+    ))
+  }
+
   geom <- geom_from_data(atlas_slot(atlas, "data"))
   if (is.null(geom)) {
     cli::cli_abort("{.arg atlas} has no 2D geometry to reorder.")

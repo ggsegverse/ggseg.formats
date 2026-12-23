@@ -110,8 +110,6 @@ see \link{drawing_manipulation}.
 from core, palette, and 3D data. Context geometries render grey and don't
 appear in legends. Contextual rows are moved behind the remaining core
 regions so focus regions draw on top where they overlap in projection.
-Operates on whichever 2D representation the atlas carries (\code{sf} and/or
-\code{polygons}), keeping both in sync, and needs no \code{sf} for a polygon atlas.
 
 \item \code{atlas_region_op()}: Combine two sets of region geometry with a
 vector boolean operation (per view), writing the result to a new region
@@ -126,8 +124,8 @@ engine, so this is the one manipulation helper that always requires \code{sf}
 installed; a polygon-only atlas is rehydrated for the operation and the
 result is returned in polygon form.
 
-\item \code{atlas_context_remove()}: Drop all contextual sf geometry — every
-sf row whose \code{label} is not present in \code{core}. Covers labels marked
+\item \code{atlas_context_remove()}: Drop all contextual geometry — every
+geometry whose \code{label} is not present in \code{core}. Covers labels marked
 via \code{\link[=atlas_region_contextual]{atlas_region_contextual()}} plus pipeline-generated outlines
 (\code{cortex_}, \code{Background}, \code{unknown}). Remaining views are re-packed
 via \code{\link[=atlas_view_gather]{atlas_view_gather()}} so the plot focuses tightly on the
@@ -148,8 +146,8 @@ the pattern is in the labels but not in their regions, are each reported
 with a warning.
 
 \item \code{atlas_region_keep()}: Keep only matching regions. Non-matching
-regions are removed from core, palette, and 3D data but sf geometry
-is preserved for surface continuity.
+regions are removed from core, palette, and 3D data but their 2D
+geometry is preserved for surface continuity.
 
 }}
 \examples{

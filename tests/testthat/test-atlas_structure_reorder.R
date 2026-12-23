@@ -65,14 +65,21 @@ describe("atlas_structure_reorder()", {
   it("moves every row a structure owns, when views are not gathered", {
     # Ungathered geometry holds a row per structure and view, so a label can
     # own several rows and all of them have to travel together.
+    square <- function(x, y) {
+      sf::st_polygon(list(matrix(
+        c(x, y, x + 1, y, x + 1, y + 1, x, y + 1, x, y),
+        ncol = 2,
+        byrow = TRUE
+      )))
+    }
     geom <- sf::st_sf(
       label = c("a", "b", "a", "b"),
       view = c("lateral", "lateral", "medial", "medial"),
       geometry = sf::st_sfc(
-        sf::st_point(c(0, 0)),
-        sf::st_point(c(1, 0)),
-        sf::st_point(c(0, 1)),
-        sf::st_point(c(1, 1))
+        square(0, 0),
+        square(2, 0),
+        square(0, 2),
+        square(2, 2)
       )
     )
     atlas <- ggseg_atlas(

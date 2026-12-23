@@ -138,16 +138,11 @@ geom_matches_pattern <- function(
   if (is.null(geom)) {
     return(FALSE)
   }
-  labels <- if (inherits(geom, "brain_polygons")) {
-    polygons_unnest(geom)$label
-  } else {
-    geom$label
-  }
-  any(grepl(pattern, labels, ignore.case = ignore.case))
+  any(grepl(pattern, polygons_unnest(geom)$label, ignore.case = ignore.case))
 }
 
 
-#' Drop a resolved set of labels from either geometry representation
+#' Drop a resolved set of labels, tolerating absent geometry
 #'
 #' The label-keyed counterpart to [geom_drop_pattern()], for the callers that
 #' have already resolved a pattern to the labels it selected.
@@ -157,17 +152,11 @@ geom_drop_labels <- function(geom, drop) {
   if (is.null(geom)) {
     return(NULL)
   }
-  if (inherits(geom, "brain_polygons")) {
-    return(polygons_drop_labels(geom, drop))
-  }
-  geom[!geom$label %in% drop, , drop = FALSE]
+  polygons_drop_labels(geom, drop)
 }
 
 
-#' Drop labels matching a pattern from either geometry representation
-#'
-#' Class-dispatching wrapper: `brain_polygons` go through
-#' `polygons_drop_pattern()` (sf-free), sf geometry is row-filtered on `label`.
+#' Drop labels matching a pattern, tolerating absent geometry
 #' @noRd
 #' @keywords internal
 geom_drop_pattern <- function(
@@ -178,10 +167,7 @@ geom_drop_pattern <- function(
   if (is.null(geom)) {
     return(NULL)
   }
-  if (inherits(geom, "brain_polygons")) {
-    return(polygons_drop_pattern(geom, pattern, ignore.case))
-  }
-  geom[!grepl(pattern, geom$label, ignore.case = ignore.case), , drop = FALSE]
+  polygons_drop_pattern(geom, pattern, ignore.case)
 }
 
 
@@ -371,8 +357,8 @@ reposition_flat <- function(flat, type = NULL, gap = 0.15, group_order = NULL) {
 
   left_edge <- cumsum(c(0, utils::head(widths + gap_size, -1)))
   x_offset <- left_edge + half_widths
-  flat$x <- flat$x + x_offset[gk]
-  flat$y <- flat$y + max_height
+  flat$x <- as.numeric(flat$x + x_offset[gk])
+  flat$y <- as.numeric(flat$y + max_height)
 
   # Rows follow group order: consumers read view order off row order.
   flat[order(gk), , drop = FALSE]
