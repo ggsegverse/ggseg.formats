@@ -1018,3 +1018,88 @@ describe("ggseg_atlas() documentation keeps up with the vocabulary", {
     )
   })
 })
+
+
+describe("a reshaping verb carries through every slot it does not change", {
+  # The slot list comes from the class, not from a literal: a slot added
+  # later is covered by this the day it is declared, which is what the four
+  # hand-rolled rebuilders that once dropped `provenance` could not be.
+  carried_slots <- function(atlas) {
+    changed <- c("type", "core", "data", "palette")
+    S7::props(atlas)[setdiff(S7::prop_names(atlas), changed)]
+  }
+
+  fully_populated <- function() {
+    atlas <- ggseg_atlas(
+      atlas = "spaced",
+      type = "subcortical",
+      palette = atlas_palette(aseg()),
+      core = atlas_core(aseg()),
+      data = atlas_data(aseg()),
+      space = "mni305"
+    )
+    set_atlas_provenance(
+      atlas,
+      list(pipeline = "ggseg.formats::test 1.0", created = "2026-12-22")
+    )
+  }
+
+  verbs <- list(
+    atlas_region_remove = function(x) {
+      atlas_region_remove(x, atlas_labels(x)[1])
+    },
+    atlas_region_keep = function(x) {
+      atlas_region_keep(x, atlas_labels(x)[1])
+    },
+    atlas_region_contextual = function(x) {
+      atlas_region_contextual(x, paste0("^", atlas_labels(x)[1], "$"))
+    },
+    atlas_view_gather = function(x) atlas_view_gather(x),
+    atlas_region_rename = function(x) {
+      atlas_region_rename(
+        x,
+        atlas_regions(x)[1],
+        "renamed",
+        match_on = "region"
+      )
+    },
+    atlas_core_add = function(x) {
+      atlas_core_add(
+        x,
+        data.frame(label = atlas_labels(x), extra = 1),
+        by = "label"
+      )
+    },
+    atlas_relabel = function(x) {
+      atlas_relabel(x, stats::setNames("renamed_label", atlas_labels(x)[1]))
+    },
+    atlas_structure_reorder = function(x) {
+      atlas_structure_reorder(x, rev(atlas_labels(x)))
+    },
+    set_atlas_type = function(x) set_atlas_type(x, "subcortical"),
+    migrate_atlas_display = function(x) {
+      core <- atlas_core(x)
+      core$display <- NULL
+      migrate_atlas_display(set_atlas_core(x, core))
+    }
+  )
+
+  for (nm in names(verbs)) {
+    local({
+      verb_name <- nm
+      verb <- verbs[[nm]]
+      it(paste(verb_name, "leaves the carried slots untouched"), {
+        before <- fully_populated()
+        out <- suppressMessages(suppressWarnings(verb(before)))
+
+        # A verb that silently no-ops would carry every slot trivially.
+        # Retyping to the same type and filling an already-filled `display`
+        # are deliberate no-ops; every other row must change the atlas.
+        if (!verb_name %in% c("set_atlas_type", "migrate_atlas_display")) {
+          expect_false(identical(rlang::hash(out), rlang::hash(before)))
+        }
+        expect_identical(carried_slots(out), carried_slots(before))
+      })
+    })
+  }
+})

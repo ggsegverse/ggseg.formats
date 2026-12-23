@@ -127,37 +127,6 @@ describe("atlas provenance", {
     expect_error(atlas_provenance(list()), "must be a")
     expect_error(set_atlas_provenance(list(), record), "must be a")
   })
-
-  # Provenance is a constructor argument, not an attribute.
-  it("survives every verb that reshapes an existing atlas", {
-    atlas <- set_atlas_provenance(dk(), record)
-    labels <- unique(atlas_labels(atlas))
-    one <- paste0("^", labels[1], "$")
-
-    reshaped <- list(
-      region_remove = atlas_region_remove(atlas, one),
-      region_keep = atlas_region_keep(atlas, one),
-      # These assembled the object themselves instead of calling it.
-      view_gather = atlas_view_gather(atlas),
-      region_contextual = atlas_region_contextual(atlas, one),
-      region_rename = atlas_region_rename(
-        atlas,
-        paste0("^", unique(atlas_regions(atlas))[1], "$"),
-        "renamed",
-        match_on = "region"
-      ),
-      set_type = set_atlas_type(atlas, atlas_type(atlas)),
-      relabel = atlas_relabel(atlas, stats::setNames(labels[1], labels[1]))
-    )
-
-    for (verb in names(reshaped)) {
-      expect_identical(
-        atlas_provenance(reshaped[[verb]]),
-        record,
-        info = verb
-      )
-    }
-  })
 })
 
 
