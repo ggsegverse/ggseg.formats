@@ -79,6 +79,19 @@ convert_atlas_geom <- function(atlas, to_sf) {
 }
 
 
+#' Run a geometry verb on the polygon representation, restoring sf afterwards
+#'
+#' The row-subsetting verbs reach the geometry table through base `[`, which
+#' strips the `sf` class when sf is not attached, so an sf-backed atlas must
+#' make the trip through `brain_polygons` instead.
+#' @noRd
+#' @keywords internal
+verb_via_polygons <- function(atlas, verb, ...) {
+  out <- verb(as_polygon_atlas(atlas), ...)
+  if (is_atlas_polygon(out)) as_sf_atlas(out) else out
+}
+
+
 #' Put `geom` in the single geometry slot and drop the legacy ones
 #' @noRd
 #' @keywords internal
