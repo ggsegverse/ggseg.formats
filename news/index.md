@@ -1,5 +1,12 @@
 # Changelog
 
+## ggseg.formats 0.0.4.9073
+
+- [`atlas_region_remove()`](https://ggsegverse.github.io/ggseg.formats/reference/region_manipulation.md)
+  and
+  [`atlas_region_contextual()`](https://ggsegverse.github.io/ggseg.formats/reference/region_manipulation.md)
+  no longer error on an sf-backed atlas.
+
 ## ggseg.formats 0.0.4.9071
 
 - [`atlas_regions()`](https://ggsegverse.github.io/ggseg.formats/reference/atlas_regions.md),
