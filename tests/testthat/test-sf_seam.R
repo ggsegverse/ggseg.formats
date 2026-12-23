@@ -67,3 +67,58 @@ describe("reorder_sfc()", {
     expect_identical(unclass(out)[[1]], unclass(out)[[2]])
   })
 })
+
+
+describe("region verbs on an sf-backed atlas", {
+  flat <- function(atlas) {
+    polygons_unnest(atlas_geom(as_polygon_atlas(atlas)))
+  }
+
+  it("atlas_region_remove() keeps sf and matches the polygon path", {
+    sf_atlas <- as_sf_atlas(dk())
+    label <- atlas_core(sf_atlas)$label[[1]]
+
+    out <- atlas_region_remove(sf_atlas, label)
+
+    expect_identical(atlas_geometry_type(out), "sf")
+    expect_s3_class(atlas_geom(out)$geometry, "sfc")
+    expect_identical(
+      flat(out),
+      flat(atlas_region_remove(as_polygon_atlas(dk()), label))
+    )
+  })
+
+  it("atlas_region_contextual() keeps sf and matches the polygon path", {
+    sf_atlas <- as_sf_atlas(dk())
+    label <- atlas_core(sf_atlas)$label[[1]]
+
+    out <- atlas_region_contextual(sf_atlas, label)
+
+    expect_identical(atlas_geometry_type(out), "sf")
+    expect_s3_class(atlas_geom(out)$geometry, "sfc")
+    expect_identical(
+      flat(out),
+      flat(atlas_region_contextual(as_polygon_atlas(dk()), label))
+    )
+  })
+
+  it("takes the polygon detour only when the atlas is sf-backed", {
+    local_mocked_bindings(verb_via_polygons = function(atlas, verb, ...) {
+      "detoured"
+    })
+    sf_atlas <- as_sf_atlas(dk())
+    poly_atlas <- as_polygon_atlas(dk())
+    label <- atlas_core(sf_atlas)$label[[1]]
+
+    expect_identical(atlas_region_remove(sf_atlas, label), "detoured")
+    expect_identical(atlas_region_contextual(sf_atlas, label), "detoured")
+    expect_identical(
+      atlas_geometry_type(atlas_region_remove(poly_atlas, label)),
+      "polygon"
+    )
+    expect_identical(
+      atlas_geometry_type(atlas_region_contextual(poly_atlas, label)),
+      "polygon"
+    )
+  })
+})

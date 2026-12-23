@@ -1,3 +1,8 @@
+# ggseg.formats 0.0.4.9073
+
+- `atlas_region_remove()` and `atlas_region_contextual()` no longer error on an
+  sf-backed atlas.
+
 # ggseg.formats 0.0.4.9071
 
 - `atlas_regions()`, `atlas_labels()`, `atlas_hemi()`, `atlas_display()` and `atlas_type()` name their first argument `atlas`,

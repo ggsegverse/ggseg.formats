@@ -263,6 +263,16 @@ atlas_region_remove <- function(
   match_on <- match.arg(match_on)
   check_region_pattern(pattern)
 
+  if (is_atlas_sf(atlas)) {
+    return(verb_via_polygons(
+      atlas,
+      atlas_region_remove,
+      pattern = pattern,
+      match_on = match_on,
+      ignore.case = ignore.case
+    ))
+  }
+
   match_col <- atlas_slot(atlas, "core")[[match_on]]
   keep_mask <- !grepl(pattern, match_col, ignore.case = ignore.case)
   keep_mask[is.na(match_col)] <- TRUE
@@ -323,6 +333,16 @@ atlas_region_contextual <- function(
 ) {
   match_on <- match.arg(match_on)
   check_region_pattern(pattern)
+
+  if (is_atlas_sf(atlas)) {
+    return(verb_via_polygons(
+      atlas,
+      atlas_region_contextual,
+      pattern = pattern,
+      match_on = match_on,
+      ignore.case = ignore.case
+    ))
+  }
 
   match_col <- atlas_slot(atlas, "core")[[match_on]]
   keep_mask <- !grepl(pattern, match_col, ignore.case = ignore.case)
