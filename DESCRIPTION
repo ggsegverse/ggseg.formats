@@ -6,7 +6,9 @@ Authors@R:
              role = c("aut", "cre"),
              comment = c(ORCID = "0000-0002-5756-0223")),
       person("Center for Lifespan Changes in Brain and Cognition (LCBC), University of Oslo",
-             role = "cph"))
+             role = "cph"),
+      person("Khan Computational Imaging Lab", role = "cph",
+             comment = "HippUnfold template meshes and subfield labels (MIT)"))
 Description: Provides the 'ggseg_atlas' class, built on 'S7', used across
     the 'ggsegverse' ecosystem for 2D and 3D brain visualisation. Ships five
     bundled atlases ('Desikan-Killiany', 'FreeSurfer' 'aseg', 'TRACULA',

@@ -590,7 +590,7 @@ describe("as_ggseg_atlas() at a package boundary", {
   })
 
   it("works for every bundled atlas, in both representations", {
-    for (atlas in list(dk(), aseg(), tracula(), suit())) {
+    for (atlas in list(dk(), aseg(), tracula(), suit(), hippunfold())) {
       expect_true(atlas_schema_is_current(as_ggseg_atlas(atlas)))
       expect_true(atlas_schema_is_current(as_ggseg_atlas(legacy_list_atlas(
         atlas
@@ -607,6 +607,13 @@ describe("legacy upgrade paths cover every atlas_types() member", {
     result <- as_ggseg_atlas(legacy_structure_atlas("cerebellar"))
     expect_identical(atlas_type(result), "cerebellar")
     expect_s3_class(atlas_data(result), "ggseg_data_cerebellar")
+  })
+
+  it("upgrades a legacy-structure hippocampal atlas", {
+    withr::local_options(lifecycle_verbosity = "quiet")
+    result <- as_ggseg_atlas(legacy_structure_atlas("hippocampal"))
+    expect_identical(atlas_type(result), "hippocampal")
+    expect_s3_class(atlas_data(result), "ggseg_data_hippocampal")
   })
 
   it("upgrades a legacy-structure white-matter atlas", {

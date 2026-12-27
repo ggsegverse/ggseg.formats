@@ -68,6 +68,7 @@ Authors:
 Other contributors:
 \itemize{
   \item Center for Lifespan Changes in Brain and Cognition (LCBC), University of Oslo [copyright holder]
+  \item Khan Computational Imaging Lab (HippUnfold template meshes and subfield labels (MIT)) [copyright holder]
 }
 
 }

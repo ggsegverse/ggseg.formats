@@ -951,7 +951,10 @@ describe("atlas_types()", {
   })
 
   it("splits the vocabulary by geometry provenance", {
-    expect_identical(atlas_types(from_volume = FALSE), "tract")
+    expect_setequal(
+      atlas_types(from_volume = FALSE),
+      c("tract", "hippocampal")
+    )
     expect_false("tract" %in% atlas_types(from_volume = TRUE))
   })
 

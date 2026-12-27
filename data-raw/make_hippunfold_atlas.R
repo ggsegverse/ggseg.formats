@@ -29,6 +29,19 @@ for (f in label_files) {
   }
 }
 
+# The polygons are drawn on ggseg.extra's copy of the unfolded sheet; the
+# vendored copy here is the pinned provenance. They must be the same file,
+# or the vertex order the README promises is not the one that was used.
+stopifnot(
+  "ggseg.extra's unfolded sheet must match the vendored one" = identical(
+    unname(tools::md5sum(file.path(
+      source_dir,
+      "tpl-avg_space-unfold_den-0p5mm_midthickness.surf.gii"
+    ))),
+    unname(tools::md5sum(hippunfold_flatmap_path()))
+  )
+)
+
 cli::cli_h1("Building the HippUnfold hippocampal atlas")
 
 hippunfold_raw <- create_hippocampal_from_gifti(
