@@ -85,6 +85,7 @@ Neuron, 33(3):341-355.
 
 Other ggseg_atlases:
 \code{\link[=dk]{dk()}},
+\code{\link[=hippunfold]{hippunfold()}},
 \code{\link[=suit]{suit()}},
 \code{\link[=tracula]{tracula()}}
 }

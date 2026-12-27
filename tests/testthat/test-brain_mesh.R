@@ -125,6 +125,35 @@ describe("get_cerebellar_mesh", {
 })
 
 
+describe("get_hippocampal_mesh", {
+  it("returns one HippUnfold midthickness mesh per hemisphere", {
+    lh <- get_hippocampal_mesh("lh")
+    rh <- get_hippocampal_mesh("rh")
+
+    expect_identical(names(lh), c("vertices", "faces"))
+    expect_identical(nrow(lh$vertices), 7262L)
+    expect_identical(nrow(lh$faces), 14266L)
+    expect_identical(nrow(rh$vertices), 7262L)
+    expect_false(isTRUE(all.equal(lh$vertices, rh$vertices)))
+  })
+
+  it("places the left hemisphere at negative x and the right at positive", {
+    expect_lt(max(get_hippocampal_mesh("lh")$vertices$x), 0)
+    expect_gt(min(get_hippocampal_mesh("rh")$vertices$x), 0)
+  })
+
+  it("has 0-based face indices", {
+    faces <- get_hippocampal_mesh("lh")$faces
+    expect_identical(min(unlist(faces)), 0L)
+    expect_identical(max(unlist(faces)), 7261L)
+  })
+
+  it("rejects an unknown hemisphere", {
+    expect_error(get_hippocampal_mesh("both"), "should be one of")
+  })
+})
+
+
 describe("mesh face index bases", {
   it("documents get_brain_mesh() as 0-based for both hemispheres", {
     for (hemi in c("lh", "rh")) {

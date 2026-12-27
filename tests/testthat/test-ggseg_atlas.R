@@ -107,10 +107,21 @@ describe("is_*_atlas helpers", {
 
   it("is_flatmap_atlas identifies the unfolded-sheet atlases", {
     expect_true(is_flatmap_atlas(suit()))
+    expect_true(is_flatmap_atlas(hippocampal_atlas_fixture()))
     expect_false(is_flatmap_atlas(dk()))
     expect_false(is_flatmap_atlas(aseg()))
     expect_false(is_flatmap_atlas(tracula()))
     expect_false(is_flatmap_atlas("string"))
+  })
+
+  it("is_hippocampal_atlas identifies hippocampal atlases", {
+    hip <- hippocampal_atlas_fixture()
+    expect_true(is_hippocampal_atlas(hip))
+    expect_s3_class(hip, "hippocampal_atlas")
+    expect_identical(atlas_type(hip), "hippocampal")
+    expect_false(is_hippocampal_atlas(dk()))
+    expect_false(is_hippocampal_atlas(suit()))
+    expect_false(is_hippocampal_atlas(NULL))
   })
 
   it("is_ggseg_atlas matches all subtypes", {
@@ -922,7 +933,14 @@ describe("atlas_types()", {
   it("names every type an atlas can carry", {
     expect_setequal(
       atlas_types(),
-      c("cortical", "subcortical", "tract", "cerebellar", "white_matter")
+      c(
+        "cortical",
+        "subcortical",
+        "tract",
+        "cerebellar",
+        "white_matter",
+        "hippocampal"
+      )
     )
   })
 

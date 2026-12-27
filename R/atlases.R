@@ -228,3 +228,51 @@ tracula <- function() .tracula_atlas
 #' atlas_regions(suit())
 #' atlas_geometry_type(suit())
 suit <- function() .suit_atlas
+
+
+#' HippUnfold hippocampal subfield atlas
+#'
+#' The hippocampal subfield atlas HippUnfold assigns by default, drawn on the
+#' HippUnfold unfolded hippocampus: subiculum, CA1, CA2, CA3 and CA4 per
+#' hemisphere. The two unfolded sheets share one template and are stored side
+#' by side, left then right, both in HippUnfold's orientation.
+#'
+#' Subfields carry vertex indices into the per-hemisphere HippUnfold
+#' midthickness meshes (see [get_hippocampal_mesh()]). The 2D geometry is
+#' stored in the sf-optional polygon (`geom`) representation, so the atlas
+#' renders with ggseg without requiring sf installed.
+#'
+#' @template core
+#' @return A `ggseg_atlas` object with components:
+#' \describe{
+#'   \item{atlas}{Character. Atlas name ("hippunfold")}
+#'   \item{type}{Character. Atlas type ("hippocampal")}
+#'   \item{palette}{Named character vector of colours for each region}
+#'   \item{data}{A `ggseg_data_hippocampal` object containing:
+#'     \describe{
+#'       \item{geom}{A `brain_polygons` table for 2D rendering}
+#'       \item{vertices}{Vertex indices for each subfield}
+#'     }
+#'   }
+#' }
+#'
+#' @references
+#' DeKraker J, Haast RAM, Yousif MD, et al. (2022).
+#' Automated hippocampal unfolding for morphometry and subfield segmentation
+#' with HippUnfold.
+#' eLife, 11:e77945.
+#' \doi{10.7554/eLife.77945}
+#'
+#' @seealso
+#' [dk()] for cortical parcellation,
+#' [aseg()] for subcortical structures,
+#' [suit()] for the cerebellum,
+#' [ggseg_atlas()] for the atlas class constructor
+#'
+#' @family ggseg_atlases
+#' @family hippocampal_atlases
+#' @export
+#' @examples
+#' hippunfold()
+#' atlas_regions(hippunfold())
+hippunfold <- function() .hippunfold_atlas

@@ -423,7 +423,8 @@ atlas_types <- function(from_volume = NULL) {
     subcortical = TRUE,
     tract = FALSE,
     cerebellar = TRUE,
-    white_matter = TRUE
+    white_matter = TRUE,
+    hippocampal = TRUE
   )
   if (is.null(from_volume)) {
     return(names(types))

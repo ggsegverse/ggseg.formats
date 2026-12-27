@@ -3,7 +3,14 @@ describe("atlas_types()", {
     # Consumers match.arg() against this vocabulary.
     expect_identical(
       atlas_types(),
-      c("cortical", "subcortical", "tract", "cerebellar", "white_matter")
+      c(
+        "cortical",
+        "subcortical",
+        "tract",
+        "cerebellar",
+        "white_matter",
+        "hippocampal"
+      )
     )
   })
 })

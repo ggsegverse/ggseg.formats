@@ -15,7 +15,8 @@
 #' * Tract centerlines ([atlas_centerlines()]) are translated onto their own
 #'   collective centroid, and that translation is not kept anywhere in the
 #'   atlas, so it cannot be undone from the object.
-#' * Cortical and cerebellar surface geometry ([atlas_vertices()]) is vertex
+#' * Cortical, cerebellar and hippocampal surface geometry
+#'   ([atlas_vertices()]) is vertex
 #'   indices into a shared surface, not coordinates at all.
 #'
 #' The consequence worth knowing is that a frame belongs to one atlas.

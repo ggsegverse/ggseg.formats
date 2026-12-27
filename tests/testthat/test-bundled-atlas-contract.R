@@ -1,7 +1,13 @@
 # The bundled atlases are data: no code change can break them.
 
 bundled_atlases <- function() {
-  list(dk = dk(), aseg = aseg(), suit = suit(), tracula = tracula())
+  list(
+    dk = dk(),
+    aseg = aseg(),
+    suit = suit(),
+    tracula = tracula(),
+    hippunfold = hippunfold()
+  )
 }
 
 label_side <- function(labels) {
@@ -137,7 +143,7 @@ describe("bundled atlas orientation", {
     # and its `nuclei` view draws right lateral of left -- the reverse of its
     # own flatmap view and of its own correctly oriented 3D meshes. That is a
     # defect to fix in ggsegSUIT, not a convention to encode here.
-    built_here <- c("dk", "aseg", "tracula")
+    built_here <- c("dk", "aseg", "tracula", "hippunfold")
     for (nm in built_here) {
       atlas <- bundled_atlases()[[nm]]
       core <- atlas_core(atlas)

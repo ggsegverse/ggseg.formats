@@ -4174,3 +4174,15 @@ describe("region verbs and the 2D geometry they leave behind", {
     }
   })
 })
+
+
+describe("hippocampal region ops preserve vertices", {
+  it("atlas_region_remove keeps the hippocampal type and the other label", {
+    hip <- hippocampal_atlas_fixture(polygons = TRUE)
+    result <- atlas_region_remove(hip, "right_CA1", match_on = "label")
+
+    expect_identical(atlas_type(result), "hippocampal")
+    expect_s3_class(atlas_data(result), "ggseg_data_hippocampal")
+    expect_identical(atlas_data(result)$vertices$label, "left_CA1")
+  })
+})

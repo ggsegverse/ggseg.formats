@@ -335,6 +335,7 @@ as_atlas_data <- function(
       meshes = meshes
     ),
     white_matter = ggseg_data_white_matter(geom = data, meshes = meshes),
+    hippocampal = ggseg_data_hippocampal(geom = data, vertices = vertices),
     ggseg_data_cortical(geom = data, vertices = vertices)
   )
 }

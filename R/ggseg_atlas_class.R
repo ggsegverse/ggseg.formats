@@ -86,6 +86,12 @@ white_matter_atlas <- S7::new_class(
   parent = subcortical_atlas
 )
 
+#' @noRd
+hippocampal_atlas <- S7::new_class(
+  "hippocampal_atlas",
+  parent = ggseg_atlas_class
+)
+
 atlas_class_for_type <- function(type) {
   switch(
     type,
@@ -94,6 +100,7 @@ atlas_class_for_type <- function(type) {
     tract = tract_atlas,
     cerebellar = cerebellar_atlas,
     white_matter = white_matter_atlas,
+    hippocampal = hippocampal_atlas,
     cli::cli_abort("No atlas class for type {.val {type}}.")
   )
 }

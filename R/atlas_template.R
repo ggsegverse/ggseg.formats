@@ -12,7 +12,8 @@
 #'
 #' There is one template per structure, so it follows from the atlas type
 #' rather than being recorded on the atlas. Cortical atlases are drawn on
-#' fsaverage5, cerebellar ones on SUIT. Atlases that carry their own geometry
+#' fsaverage5, cerebellar ones on SUIT, hippocampal ones on the HippUnfold
+#' unfolded hippocampus. Atlases that carry their own geometry
 #' -- subcortical meshes, tract centerlines -- have a coordinate space
 #' instead, see [atlas_space()].
 #'
@@ -25,7 +26,7 @@
 #' @examples
 #' atlas_templates()
 atlas_templates <- function() {
-  c("fsaverage5", "suit")
+  c("fsaverage5", "suit", "hippunfold")
 }
 
 
@@ -81,8 +82,8 @@ atlas_surfaces <- function() {
 #' The template, without coercing or re-validating the atlas
 #'
 #' One template per structure, so the type names it. A new unfolded anatomy
-#' -- a hippocampal flatmap, say -- arrives as its own atlas type and gains a
-#' branch here, rather than being recorded per atlas.
+#' arrives as its own atlas type and gains a branch here, rather than being
+#' recorded per atlas.
 #'
 #' @param type The atlas type.
 #' @param data The atlas data container.
@@ -93,5 +94,11 @@ template_of <- function(type, data) {
   if (is.null(vertices) || !nrow(vertices)) {
     return(NULL)
   }
-  switch(type, cortical = "fsaverage5", cerebellar = "suit", NULL)
+  switch(
+    type,
+    cortical = "fsaverage5",
+    cerebellar = "suit",
+    hippocampal = "hippunfold",
+    NULL
+  )
 }

@@ -227,6 +227,54 @@ ggseg_data_cerebellar <- function(
 }
 
 
+#' Create hippocampal atlas data
+#'
+#' Creates a data object for hippocampal atlases. Hippocampal atlases use
+#' polygons from the HippUnfold unfolded hippocampal surface for 2D rendering
+#' and vertex indices into the per-hemisphere HippUnfold midthickness mesh
+#' (see [get_hippocampal_mesh()]) for 3D rendering. The two hemispheres share
+#' one unfolded template, so a label's hemisphere comes from the atlas core,
+#' not from its vertex indices.
+#'
+#' @template geom
+#' @param vertices data.frame with columns label and vertices (list-column of
+#'   integer vectors). Each vector contains 0-based vertex indices into the
+#'   HippUnfold midthickness surface of the label's hemisphere.
+#' @template geom_dots
+#'
+#' @return An object of class c("ggseg_data_hippocampal", "ggseg_atlas_data")
+#' @export
+#'
+#' @examples
+#' data <- ggseg_data_hippocampal(
+#'   vertices = data.frame(
+#'     label = c("left_CA1", "left_CA2"),
+#'     vertices = I(list(c(1L, 2L, 3L), c(4L, 5L, 6L)))
+#'   )
+#' )
+ggseg_data_hippocampal <- function(geom = NULL, vertices = NULL, ...) {
+  geom <- resolve_geom(geom, ..., .fn = "ggseg_data_hippocampal")
+
+  if (is.null(geom) && is.null(vertices)) {
+    cli::cli_abort(
+      "At least one of {.arg geom} or {.arg vertices} is required."
+    )
+  }
+
+  if (!is.null(vertices)) {
+    vertices <- validate_vertices(vertices)
+  }
+
+  structure(
+    list(
+      geom = geom,
+      vertices = vertices
+    ),
+    class = c("ggseg_data_hippocampal", "ggseg_atlas_data")
+  )
+}
+
+
 #' Create tract atlas data
 #'
 #' Creates a data object for white matter tract atlases. Stores centerlines
@@ -550,6 +598,26 @@ print_ggseg_data_cerebellar <- function(x, n = 10, ...) {
   if (!is.null(x$vertices)) {
     cli::cli_text(
       "{.strong 3D (ggseg3d):} vertex indices (SUIT surface)"
+    )
+    print_data_head(x$vertices, n)
+  }
+
+  invisible(x)
+}
+
+
+#' @noRd
+print_ggseg_data_hippocampal <- function(x, n = 10, ...) {
+  cli::cli_h2("ggseg_data_hippocampal")
+
+  twod_summary <- summarise_2d(x) # nolint: object_usage_linter.
+  if (!is.null(twod_summary)) {
+    cli::cli_text(twod_summary)
+  }
+
+  if (!is.null(x$vertices)) {
+    cli::cli_text(
+      "{.strong 3D (ggseg3d):} vertex indices (HippUnfold surface)"
     )
     print_data_head(x$vertices, n)
   }

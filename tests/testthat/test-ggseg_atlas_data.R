@@ -477,6 +477,54 @@ describe("ggseg_data_cerebellar", {
 })
 
 
+describe("ggseg_data_hippocampal", {
+  it("creates ggseg_data_hippocampal with vertices", {
+    vertices <- data.frame(label = "left_CA1")
+    vertices$vertices <- list(0L:9L)
+
+    data <- ggseg_data_hippocampal(vertices = vertices)
+
+    expect_s3_class(data, "ggseg_data_hippocampal")
+    expect_s3_class(data, "ggseg_atlas_data")
+    expect_identical(nrow(data$vertices), 1L)
+  })
+
+  it("creates ggseg_data_hippocampal with sf and vertices", {
+    sf_geom <- sf::st_sf(
+      label = "left_CA1",
+      view = "flatmap",
+      geometry = sf::st_sfc(make_polygon())
+    )
+    vertices <- data.frame(label = "left_CA1")
+    vertices$vertices <- list(0L:9L)
+
+    data <- ggseg_data_hippocampal(geom = sf_geom, vertices = vertices)
+
+    expect_s3_class(data, "ggseg_data_hippocampal")
+    expect_false(is.null(geom_from_data(data)))
+    expect_false(is.null(data$vertices))
+    expect_snapshot(print(data))
+  })
+
+  it("errors when neither geom nor vertices provided", {
+    expect_error(
+      ggseg_data_hippocampal(),
+      "geom.*vertices.*is required"
+    )
+  })
+
+  it("validates vertices structure", {
+    vertices <- data.frame(label = "region1")
+    vertices$vertices <- list(integer(0))
+
+    expect_error(
+      ggseg_data_hippocampal(vertices = vertices),
+      "Empty vertices"
+    )
+  })
+})
+
+
 describe("deprecated brain_data wrappers", {
   it("brain_data_cortical warns and returns correct class", {
     vertices <- data.frame(label = "lh_frontal")

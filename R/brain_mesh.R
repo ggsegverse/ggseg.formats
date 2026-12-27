@@ -72,3 +72,25 @@ get_brain_mesh <- function(
 get_cerebellar_mesh <- function() {
   cerebellar_mesh_suit
 }
+
+
+#' Get HippUnfold hippocampal surface mesh
+#'
+#' Retrieves the shared hippocampal midthickness mesh a hippocampal atlas's
+#' vertex indices point into: the HippUnfold `0p5mm` template surface run on
+#' the MNI152NLin2009cAsym template, one mesh per hemisphere. Vertex order is
+#' the one HippUnfold uses for every surface of that density, including the
+#' unfolded one, so an index means the same place on the folded and the flat
+#' hippocampus.
+#'
+#' @param hemisphere `"lh"` or `"rh"`
+#' @return A list with `vertices` (data.frame with x, y, z) and `faces`
+#'   (data.frame with i, j, k, 0-based indices).
+#' @export
+#' @examples
+#' mesh <- get_hippocampal_mesh("lh")
+#' nrow(mesh$vertices)
+get_hippocampal_mesh <- function(hemisphere = c("lh", "rh")) {
+  hemisphere <- match.arg(hemisphere)
+  hippocampal_mesh_hippunfold[[hemisphere]]
+}

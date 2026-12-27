@@ -151,3 +151,27 @@ legacy_structure_atlas <- function(type) {
     class = c("brain_atlas", "list")
   )
 }
+
+
+hippocampal_atlas_fixture <- function(polygons = FALSE) {
+  spec <- list(
+    ring("left_CA1", "flatmap", c(0, 0, 1, 0, 1, 1, 0, 0)),
+    ring("right_CA1", "flatmap", c(2, 0, 3, 0, 3, 1, 2, 0))
+  )
+  vertices <- data.frame(label = c("left_CA1", "right_CA1"))
+  vertices$vertices <- list(0L:2L, 0L:2L)
+  ggseg_atlas(
+    atlas = "hip",
+    type = "hippocampal",
+    core = data.frame(
+      hemi = c("left", "right"),
+      region = c("CA1", "CA1"),
+      label = c("left_CA1", "right_CA1"),
+      display = c("CA1", "CA1")
+    ),
+    data = ggseg_data_hippocampal(
+      geom = rings_as_geom(spec, polygons),
+      vertices = vertices
+    )
+  )
+}

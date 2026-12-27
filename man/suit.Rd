@@ -64,6 +64,7 @@ NeuroImage, 46(1):39-46.
 Other ggseg_atlases:
 \code{\link[=aseg]{aseg()}},
 \code{\link[=dk]{dk()}},
+\code{\link[=hippunfold]{hippunfold()}},
 \code{\link[=tracula]{tracula()}}
 }
 \concept{cerebellar_atlases}

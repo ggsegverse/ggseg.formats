@@ -26,7 +26,8 @@ then the surface.
 
 There is one template per structure, so it follows from the atlas type
 rather than being recorded on the atlas. Cortical atlases are drawn on
-fsaverage5, cerebellar ones on SUIT. Atlases that carry their own geometry
+fsaverage5, cerebellar ones on SUIT, hippocampal ones on the HippUnfold
+unfolded hippocampus. Atlases that carry their own geometry
 -- subcortical meshes, tract centerlines -- have a coordinate space
 instead, see \code{\link[=atlas_space]{atlas_space()}}.
 }

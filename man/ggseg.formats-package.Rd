@@ -8,7 +8,7 @@
 \description{
 \if{html}{\figure{logo.png}{options: style='float: right' alt='logo' width='120'}}
 
-Provides the 'ggseg_atlas' class, built on 'S7', used across the 'ggsegverse' ecosystem for 2D and 3D brain visualisation. Ships four bundled atlases ('Desikan-Killiany', 'FreeSurfer' 'aseg', 'TRACULA', 'SUIT') and functions for querying, subsetting, renaming, and enriching atlas objects. Also includes readers for 'FreeSurfer' statistics files.
+Provides the 'ggseg_atlas' class, built on 'S7', used across the 'ggsegverse' ecosystem for 2D and 3D brain visualisation. Ships five bundled atlases ('Desikan-Killiany', 'FreeSurfer' 'aseg', 'TRACULA', 'SUIT', 'HippUnfold') and functions for querying, subsetting, renaming, and enriching atlas objects. Also includes readers for 'FreeSurfer' statistics files.
 }
 \section{Where the coordinates sit}{
 
@@ -28,7 +28,8 @@ millimetres. They are deliberately left where the volume put them.
 \item Tract centerlines (\code{\link[=atlas_centerlines]{atlas_centerlines()}}) are translated onto their own
 collective centroid, and that translation is not kept anywhere in the
 atlas, so it cannot be undone from the object.
-\item Cortical and cerebellar surface geometry (\code{\link[=atlas_vertices]{atlas_vertices()}}) is vertex
+\item Cortical, cerebellar and hippocampal surface geometry
+(\code{\link[=atlas_vertices]{atlas_vertices()}}) is vertex
 indices into a shared surface, not coordinates at all.
 }
 

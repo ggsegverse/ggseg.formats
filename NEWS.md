@@ -1,3 +1,10 @@
+# ggseg.formats 0.0.4.9076
+
+- New atlas type `hippocampal`, drawn on the HippUnfold unfolded hippocampus:
+  `ggseg_data_hippocampal()`, `is_hippocampal_atlas()`, the `hippunfold`
+  template, and `get_hippocampal_mesh()` for the bundled per-hemisphere
+  HippUnfold midthickness meshes (MNI152NLin2009cAsym, 0.5 mm density).
+
 # ggseg.formats 0.0.4.9075
 
 - `atlas_region_keep()` no longer leaves the unkept regions' 2D geometry

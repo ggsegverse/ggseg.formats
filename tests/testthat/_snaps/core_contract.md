@@ -35,4 +35,6 @@
                                                                                                         "print" 
                                                                                         ggseg_data_white_matter 
                                                                                                              "" 
+                                                                                         ggseg_data_hippocampal 
+                                                                                                        "print" 
 
