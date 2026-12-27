@@ -18,9 +18,10 @@ source_dir <- "data-raw/hippunfold_source"
 read_midthickness <- function(hemi) {
   file <- file.path(
     source_dir,
-    sprintf(
-      "tpl-MNI152NLin2009cAsym_hemi-%s_space-T1w_den-0p5mm_label-hipp_midthickness.surf.gii",
-      hemi
+    paste0(
+      "tpl-MNI152NLin2009cAsym_hemi-",
+      hemi,
+      "_space-T1w_den-0p5mm_label-hipp_midthickness.surf.gii"
     )
   )
   gii <- gifti::readgii(file)

@@ -14,7 +14,7 @@
 # Run with: source("data-raw/make_hippunfold_atlas.R")
 
 devtools::load_all()
-library(ggseg.extra) # nolint: library_call_linter. Not a package dependency.
+library(ggseg.extra) # nolint
 
 source("data-raw/hippunfold_metadata.R")
 
@@ -63,5 +63,6 @@ print(hippunfold)
 
 usethis::use_data(hippunfold, overwrite = TRUE)
 cli::cli_alert_success(
-  "Saved to {.file data/hippunfold.rda}. Run {.file data-raw/make_sysdata.R} next."
+  "Saved to {.file data/hippunfold.rda}.
+   Run {.file data-raw/make_sysdata.R} next."
 )

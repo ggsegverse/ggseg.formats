@@ -130,7 +130,7 @@ describe("get_hippocampal_mesh", {
     lh <- get_hippocampal_mesh("lh")
     rh <- get_hippocampal_mesh("rh")
 
-    expect_identical(names(lh), c("vertices", "faces"))
+    expect_named(lh, c("vertices", "faces"))
     expect_identical(nrow(lh$vertices), 7262L)
     expect_identical(nrow(lh$faces), 14266L)
     expect_identical(nrow(rh$vertices), 7262L)
