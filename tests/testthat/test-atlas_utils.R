@@ -4107,3 +4107,70 @@ describe("atlas_region_semantics() and a region with no side", {
     expect_identical(atlas_region_semantics(atlas), "per-hemisphere")
   })
 })
+
+
+describe("region verbs and the 2D geometry they leave behind", {
+  geom_labels <- function(x) unique(atlas_polygons(x)$label)
+
+  it("a cortical keep demotes the unkept parcels rather than deleting them", {
+    kept <- atlas_region_keep(dk(), "superiorfrontal")
+
+    expect_gt(length(atlas_labels(kept)), 0L)
+    expect_setequal(geom_labels(kept), geom_labels(dk()))
+    expect_setequal(
+      atlas_context(kept),
+      setdiff(geom_labels(dk()), atlas_labels(kept))
+    )
+    expect_setequal(names(atlas_palette(kept)), atlas_labels(kept))
+    expect_setequal(unique(atlas_vertices(kept)$label), atlas_labels(kept))
+  })
+
+  it("a flatmap keep leaves the unfolded sheet whole", {
+    kept <- atlas_region_keep(suit(), atlas_labels(suit())[1])
+
+    expect_gt(length(atlas_labels(kept)), 0L)
+    expect_setequal(geom_labels(kept), geom_labels(suit()))
+    expect_setequal(names(atlas_palette(kept)), atlas_labels(kept))
+  })
+
+  it("a subcortical keep leaves the kept structures and the backdrop", {
+    kept <- atlas_region_keep(aseg(), "hippocampus")
+
+    expect_gt(length(atlas_labels(kept)), 0L)
+    expect_setequal(
+      geom_labels(kept),
+      c(atlas_labels(kept), atlas_context(aseg()))
+    )
+    expect_setequal(names(atlas_palette(kept)), atlas_labels(kept))
+    expect_setequal(unique(atlas_meshes(kept)$label), atlas_labels(kept))
+  })
+
+  it("a tract keep leaves the kept tracts and the backdrop", {
+    kept <- atlas_region_keep(tracula(), "cst", match_on = "label")
+
+    expect_gt(length(atlas_labels(kept)), 0L)
+    expect_setequal(
+      geom_labels(kept),
+      c(atlas_labels(kept), atlas_context(tracula()))
+    )
+    expect_setequal(names(atlas_palette(kept)), atlas_labels(kept))
+    expect_setequal(unique(atlas_centerlines(kept)$label), atlas_labels(kept))
+  })
+
+  it("a remove takes the region's geometry with it, whatever the type", {
+    for (dropped in list(
+      list(atlas = dk(), pattern = "superiorfrontal"),
+      list(atlas = aseg(), pattern = "hippocampus"),
+      list(atlas = tracula(), pattern = "cst")
+    )) {
+      left <- atlas_region_remove(dropped$atlas, dropped$pattern)
+
+      expect_gt(length(atlas_labels(left)), 0L)
+      expect_setequal(
+        geom_labels(left),
+        c(atlas_labels(left), atlas_context(dropped$atlas))
+      )
+      expect_setequal(names(atlas_palette(left)), atlas_labels(left))
+    }
+  })
+})

@@ -105,6 +105,14 @@ describe("is_*_atlas helpers", {
     expect_false(is_cerebellar_atlas(NULL))
   })
 
+  it("is_flatmap_atlas identifies the unfolded-sheet atlases", {
+    expect_true(is_flatmap_atlas(suit()))
+    expect_false(is_flatmap_atlas(dk()))
+    expect_false(is_flatmap_atlas(aseg()))
+    expect_false(is_flatmap_atlas(tracula()))
+    expect_false(is_flatmap_atlas("string"))
+  })
+
   it("is_ggseg_atlas matches all subtypes", {
     expect_true(is_ggseg_atlas(dk()))
     expect_true(is_ggseg_atlas(aseg()))

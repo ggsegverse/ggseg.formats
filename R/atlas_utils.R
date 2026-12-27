@@ -226,6 +226,13 @@ NULL
 #'
 #' - `atlas_region_remove()`: completely remove regions
 #' - `atlas_region_keep()`: keep only matching regions
+#'
+#' The two are not mirror images. `atlas_region_remove()` always takes the
+#' matched regions' geometry with them, whatever the atlas type: removing a
+#' cortical parcel does leave a hole, and that is what was asked for.
+#' `atlas_region_keep()` instead demotes the unkept regions of a cortical
+#' atlas or a flatmap to context, because there the regions are the surface
+#' and deleting all but a few would delete the brain. See its own entry below.
 #' - `atlas_region_rename()`: rename regions in core
 #' - `atlas_region_contextual()`: keep geometry but remove from core/palette
 #' - `atlas_context_remove()`: drop all contextual geometry
@@ -565,8 +572,15 @@ atlas_region_rename <- function(
 
 
 #' @describeIn region_manipulation Keep only matching regions. Non-matching
-#'   regions are removed from core, palette, and 3D data but sf geometry
-#'   is preserved for surface continuity.
+#'   regions always leave core, palette and the 3D payload; what becomes of
+#'   their 2D geometry depends on the atlas. On a cortical atlas or a flatmap
+#'   ([is_flatmap_atlas()]) the parcels are the surface, so an unkept one stays
+#'   as context --- grey, out of the legend, drawn behind the kept regions ---
+#'   and the brain keeps its outline. Every other type draws discrete
+#'   structures
+#'   over a backdrop of its own, so an unkept structure's geometry goes with
+#'   it and only the kept structures and the backdrop are drawn. Genuine
+#'   context rows, whose labels were never in core, survive either way.
 #' @export
 #' @family atlas manipulations
 atlas_region_keep <- function(
@@ -598,9 +612,23 @@ atlas_region_keep <- function(
     names(atlas_slot(atlas, "palette")) %in% labels_to_keep
   ]
 
+  geom <- geom_from_data(atlas_slot(atlas, "data"))
+  # Cortical parcels and a flatmap's regions are the surface itself, so an
+  # unkept one is demoted to context (grey, unlegended, drawn behind) rather
+  # than deleted, which would leave a hole. Every other type draws discrete
+  # structures over a backdrop of its own, so its geometry goes with it.
+  new_geom <- if (is_cortical_atlas(atlas) || is_flatmap_atlas(atlas)) {
+    draw_context_first(geom, new_core)
+  } else {
+    geom_drop_labels(
+      geom,
+      setdiff(atlas_slot(atlas, "core")$label, labels_to_keep)
+    )
+  }
+
   new_data <- rebuild_data_with_geom(
     atlas_slot(atlas, "data"),
-    geom_from_data(atlas_slot(atlas, "data")),
+    new_geom,
     keep_row = function(label) label %in% labels_to_keep
   )
 
