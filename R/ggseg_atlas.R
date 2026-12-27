@@ -157,17 +157,6 @@ is_white_matter_atlas <- function(x) {
   inherits(x, "white_matter_atlas") && validate_ggseg_atlas(x)
 }
 
-#' The atlas types whose regions tile one unfolded sheet
-#'
-#' Add a new flatmap type here and every caller that cares follows. The
-#' hippocampal type (HippUnfold) is a flatmap too and belongs in this vector
-#' as soon as it lands.
-#' @noRd
-#' @keywords internal
-flatmap_atlas_types <- function() {
-  "cerebellar"
-}
-
 #' @describeIn is_ggseg_atlas Is this a flatmap atlas? The regions of a
 #'   flatmap tile one continuous unfolded sheet, so removing a region leaves a
 #'   hole in the sheet rather than revealing a backdrop behind it --- which is
@@ -1291,4 +1280,15 @@ abort_not_ggseg_atlas <- function(
     parent = parent,
     call = call
   )
+}
+
+#' The atlas types whose regions tile one unfolded sheet
+#'
+#' Add a new flatmap type here and every caller that cares follows. The
+#' hippocampal type (HippUnfold) is a flatmap too and belongs in this vector
+#' as soon as it lands.
+#' @noRd
+#' @keywords internal
+flatmap_atlas_types <- function() {
+  "cerebellar"
 }
