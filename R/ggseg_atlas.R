@@ -174,23 +174,6 @@ is_hippocampal_atlas <- function(x) {
   inherits(x, "hippocampal_atlas") && validate_ggseg_atlas(x)
 }
 
-#' Does this atlas type declare itself a flatmap?
-#'
-#' Read from the class registered for the type now, not from the class frozen
-#' into the object: an atlas serialised before a parent was added keeps the
-#' hierarchy it was built with, and answering from it would call a published
-#' flatmap something else.
-#' @noRd
-type_is_flatmap <- function(type) {
-  cls <- atlas_class_for_type(type)
-  while (inherits(cls, "S7_class")) {
-    if (identical(cls@name, "flatmap_atlas")) {
-      return(TRUE)
-    }
-    cls <- cls@parent
-  }
-  FALSE
-}
 
 #' @rdname is_ggseg_atlas
 #' @export
@@ -1305,4 +1288,23 @@ abort_not_ggseg_atlas <- function(
     parent = parent,
     call = call
   )
+}
+
+
+#' Does this atlas type declare itself a flatmap?
+#'
+#' Read from the class registered for the type now, not from the class frozen
+#' into the object: an atlas serialised before a parent was added keeps the
+#' hierarchy it was built with, and answering from it would call a published
+#' flatmap something else.
+#' @noRd
+type_is_flatmap <- function(type) {
+  cls <- atlas_class_for_type(type)
+  while (inherits(cls, "S7_class")) {
+    if (identical(cls@name, "flatmap_atlas")) {
+      return(TRUE)
+    }
+    cls <- cls@parent
+  }
+  FALSE
 }
