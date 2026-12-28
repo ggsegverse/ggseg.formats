@@ -101,3 +101,39 @@ describe("suit atlas", {
     expect_s3_class(atlas_sf(suit()), "sf")
   })
 })
+
+
+describe("hippunfold atlas", {
+  it("is a valid hippocampal ggseg_atlas", {
+    expect_true(is_ggseg_atlas(hippunfold()))
+    expect_true(is_hippocampal_atlas(hippunfold()))
+    expect_identical(atlas_name(hippunfold()), "hippunfold")
+    expect_identical(atlas_type(hippunfold()), "hippocampal")
+    expect_s3_class(atlas_data(hippunfold()), "ggseg_data_hippocampal")
+    expect_identical(atlas_template(hippunfold()), "hippunfold")
+  })
+
+  it("has the five HippUnfold subfields in each hemisphere", {
+    core <- atlas_core(hippunfold())
+    expect_setequal(core$hemi, c("left", "right"))
+    expect_setequal(
+      core$region,
+      c("subiculum", "ca1", "ca2", "ca3", "ca4")
+    )
+    expect_identical(nrow(core), 10L)
+    expect_length(atlas_palette(hippunfold()), 10L)
+  })
+
+  it("stores 2D geometry as sf-optional polygons in the geom slot", {
+    expect_true(is_atlas_polygon(hippunfold()))
+    expect_s3_class(atlas_geom(hippunfold()), "brain_polygons")
+    expect_identical(unique(atlas_sf(hippunfold())$view), "flatmap")
+  })
+
+  it("indexes vertices that fit the bundled HippUnfold mesh", {
+    idx <- unlist(atlas_vertices(hippunfold())$vertices)
+    n <- nrow(get_hippocampal_mesh("lh")$vertices)
+    expect_gte(min(idx), 0L)
+    expect_lt(max(idx), n)
+  })
+})

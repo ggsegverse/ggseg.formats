@@ -81,6 +81,7 @@ Cerebral Cortex, 14(1):11-22.
 
 Other ggseg_atlases:
 \code{\link[=aseg]{aseg()}},
+\code{\link[=hippunfold]{hippunfold()}},
 \code{\link[=suit]{suit()}},
 \code{\link[=tracula]{tracula()}}
 }

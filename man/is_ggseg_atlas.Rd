@@ -8,6 +8,7 @@
 \alias{is_cerebellar_atlas}
 \alias{is_white_matter_atlas}
 \alias{is_flatmap_atlas}
+\alias{is_hippocampal_atlas}
 \alias{is_wm_atlas}
 \alias{is_brain_atlas}
 \title{Check ggseg atlas class}
@@ -25,6 +26,8 @@ is_cerebellar_atlas(x)
 is_white_matter_atlas(x)
 
 is_flatmap_atlas(x)
+
+is_hippocampal_atlas(x)
 
 is_wm_atlas(x)
 

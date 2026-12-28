@@ -5,7 +5,7 @@
 #'
 #' @param atlas atlas short name, length one
 #' @param type atlas type: one of `"cortical"`, `"subcortical"`, `"tract"`,
-#'   `"cerebellar"` or `"white_matter"`; see [atlas_types()]
+#'   `"cerebellar"`, `"white_matter"` or `"hippocampal"`; see [atlas_types()]
 #' @param palette named character vector of colours keyed by label
 #' @param provenance optional named list recording how the atlas was built.
 #'   Must carry `pipeline` and `created` when supplied; see
@@ -21,8 +21,9 @@
 #'   for grouping or metadata (e.g., lobe, network, Brodmann area).
 #' @param data a ggseg_atlas_data object created by
 #'   [ggseg_data_cortical()], [ggseg_data_subcortical()],
-#'   [ggseg_data_tract()], [ggseg_data_cerebellar()] or
-#'   [ggseg_data_white_matter()]. Must match the specified type.
+#'   [ggseg_data_tract()], [ggseg_data_cerebellar()],
+#'   [ggseg_data_white_matter()] or [ggseg_data_hippocampal()]. Must match
+#'   the specified type.
 #'
 #' @return an object of class 'ggseg_atlas'
 #'
@@ -164,8 +165,15 @@ is_white_matter_atlas <- function(x) {
 #'   instead of deleting their geometry.
 #' @export
 is_flatmap_atlas <- function(x) {
-  is_ggseg_atlas(x) && atlas_type(x) %in% flatmap_atlas_types()
+  is_ggseg_atlas(x) && type_is_flatmap(atlas_type(x))
 }
+
+#' @rdname is_ggseg_atlas
+#' @export
+is_hippocampal_atlas <- function(x) {
+  inherits(x, "hippocampal_atlas") && validate_ggseg_atlas(x)
+}
+
 
 #' @rdname is_ggseg_atlas
 #' @export
@@ -741,8 +749,8 @@ validate_ggseg_atlas_inputs <- function(atlas, core, data, type) {
     cli::cli_abort(c(
       "{.arg data} must be a {.cls ggseg_atlas_data} object.",
       "i" = "Use {.fn ggseg_data_cortical}, {.fn ggseg_data_subcortical},
-      {.fn ggseg_data_tract}, {.fn ggseg_data_cerebellar}, or
-      {.fn ggseg_data_white_matter}."
+      {.fn ggseg_data_tract}, {.fn ggseg_data_cerebellar},
+      {.fn ggseg_data_white_matter}, or {.fn ggseg_data_hippocampal}."
     ))
   }
 
@@ -1282,13 +1290,21 @@ abort_not_ggseg_atlas <- function(
   )
 }
 
-#' The atlas types whose regions tile one unfolded sheet
+
+#' Does this atlas type declare itself a flatmap?
 #'
-#' Add a new flatmap type here and every caller that cares follows. The
-#' hippocampal type (HippUnfold) is a flatmap too and belongs in this vector
-#' as soon as it lands.
+#' Read from the class registered for the type now, not from the class frozen
+#' into the object: an atlas serialised before a parent was added keeps the
+#' hierarchy it was built with, and answering from it would call a published
+#' flatmap something else.
 #' @noRd
-#' @keywords internal
-flatmap_atlas_types <- function() {
-  "cerebellar"
+type_is_flatmap <- function(type) {
+  cls <- atlas_class_for_type(type)
+  while (inherits(cls, "S7_class")) {
+    if (identical(cls@name, "flatmap_atlas")) {
+      return(TRUE)
+    }
+    cls <- cls@parent
+  }
+  FALSE
 }

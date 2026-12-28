@@ -74,16 +74,34 @@ tract_atlas <- S7::new_class(
   parent = ggseg_atlas_class
 )
 
+#' A flatmap atlas, whose regions tile one continuous unfolded sheet
+#'
+#' Parenting a type here is how it declares itself a flatmap, so a new
+#' unfolded anatomy states it where the class is defined rather than in a
+#' list somewhere else.
+#' @noRd
+flatmap_atlas <- S7::new_class(
+  "flatmap_atlas",
+  parent = ggseg_atlas_class,
+  abstract = TRUE
+)
+
 #' @noRd
 cerebellar_atlas <- S7::new_class(
   "cerebellar_atlas",
-  parent = ggseg_atlas_class
+  parent = flatmap_atlas
 )
 
 #' @noRd
 white_matter_atlas <- S7::new_class(
   "white_matter_atlas",
   parent = subcortical_atlas
+)
+
+#' @noRd
+hippocampal_atlas <- S7::new_class(
+  "hippocampal_atlas",
+  parent = flatmap_atlas
 )
 
 atlas_class_for_type <- function(type) {
@@ -94,6 +112,7 @@ atlas_class_for_type <- function(type) {
     tract = tract_atlas,
     cerebellar = cerebellar_atlas,
     white_matter = white_matter_atlas,
+    hippocampal = hippocampal_atlas,
     cli::cli_abort("No atlas class for type {.val {type}}.")
   )
 }

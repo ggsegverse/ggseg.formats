@@ -70,6 +70,7 @@ Frontiers in Neuroinformatics, 5:23.
 Other ggseg_atlases:
 \code{\link[=aseg]{aseg()}},
 \code{\link[=dk]{dk()}},
+\code{\link[=hippunfold]{hippunfold()}},
 \code{\link[=suit]{suit()}}
 }
 \concept{ggseg_atlases}

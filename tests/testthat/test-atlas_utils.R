@@ -4174,3 +4174,48 @@ describe("region verbs and the 2D geometry they leave behind", {
     }
   })
 })
+
+
+describe("hippocampal region ops preserve vertices", {
+  it("atlas_region_remove keeps the hippocampal type and the other label", {
+    hip <- hippocampal_atlas_fixture(polygons = TRUE)
+    result <- atlas_region_remove(hip, "right_CA1", match_on = "label")
+
+    expect_identical(atlas_type(result), "hippocampal")
+    expect_s3_class(atlas_data(result), "ggseg_data_hippocampal")
+    expect_identical(atlas_data(result)$vertices$label, "left_CA1")
+  })
+})
+
+
+describe("a flatmap keep leaves the sheet whole", {
+  # Built from the constructor, not from the bundled atlas: a stored atlas
+  # carries its own frozen class, so a sysdata fixture stays green even if
+  # the type stops being parented to flatmap_atlas.
+  it("keeps every region's geometry on a hippocampal atlas", {
+    hip <- hippocampal_atlas_fixture(polygons = TRUE)
+    kept <- atlas_region_keep(hip, "left_CA1", match_on = "label")
+
+    expect_identical(atlas_labels(kept), "left_CA1")
+    expect_setequal(
+      unique(atlas_polygons(kept)$label),
+      unique(atlas_polygons(hip)$label)
+    )
+    expect_setequal(atlas_context(kept), "right_CA1")
+  })
+
+  it("keeps it whole for an atlas stored before the class existed", {
+    stored <- hippocampal_atlas_fixture(polygons = TRUE)
+    class(stored) <- setdiff(
+      class(stored),
+      c("flatmap_atlas", "ggseg.formats::flatmap_atlas")
+    )
+
+    kept <- atlas_region_keep(stored, "left_CA1", match_on = "label")
+
+    expect_setequal(
+      unique(atlas_polygons(kept)$label),
+      c("left_CA1", "right_CA1")
+    )
+  })
+})

@@ -9,7 +9,7 @@ atlas_types(from_volume = NULL)
 \arguments{
 \item{from_volume}{Optionally filter by geometry provenance. \code{TRUE} returns
 the types delineated on a labelled volume, \code{FALSE} those built from
-streamlines. The default, \code{NULL}, returns every type.}
+streamlines or surface labels. The default, \code{NULL}, returns every type.}
 }
 \value{
 Character vector of the valid atlas types.
@@ -25,9 +25,10 @@ silently, and the omission shows up as a type being rejected for no reason.
 
 \code{from_volume} answers where a type's geometry comes from, so a caller that
 only handles one provenance can filter rather than restate the list.
-\code{tract} is the lone type built from streamlines; the rest are delineated on
-a labelled volume, which is why a lookup table can describe them and cannot
-describe a tract.
+\code{tract} is built from streamlines and \code{hippocampal} from surface labels on
+the HippUnfold template; the rest are delineated on a labelled volume,
+which is why a lookup table can describe them and cannot describe the
+other two.
 }
 \examples{
 atlas_types()

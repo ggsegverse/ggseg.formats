@@ -107,3 +107,17 @@
       2D (ggseg): 1 labels (sf), views: sagittal
       3D (ggseg3d): 1 centerlines (10 points)
 
+# ggseg_data_hippocampal / creates ggseg_data_hippocampal with sf and vertices
+
+    Code
+      print(data)
+    Message
+      
+      -- ggseg_data_hippocampal --
+      
+      2D (ggseg): 1 labels (sf), views: flatmap
+      3D (ggseg3d): vertex indices (HippUnfold surface)
+    Output
+           label   vertices
+      1 left_CA1 <int [10]>
+

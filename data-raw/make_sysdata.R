@@ -10,7 +10,8 @@
 #
 # Prerequisites:
 #   - at least one of data/dk.rda, data/aseg.rda, data/tracula.rda,
-#     data/suit.rda, built by the matching make_*_atlas.R script
+#     data/suit.rda, data/hippunfold.rda, built by the matching
+#     make_*_atlas.R script
 #   - data-raw/make_brain_mesh_inflated.R must have been run
 #   - data-raw/make_cerebellar_mesh.R must have been run
 #
@@ -25,7 +26,8 @@ atlases <- c(
   dk = ".dk_atlas",
   aseg = ".aseg_atlas",
   tracula = ".tracula_atlas",
-  suit = ".suit_atlas"
+  suit = ".suit_atlas",
+  hippunfold = ".hippunfold_atlas"
 )
 
 rebuilt <- character()

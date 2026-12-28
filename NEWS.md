@@ -1,3 +1,18 @@
+# ggseg.formats 0.0.4.9076
+
+- A type declares itself a flatmap by parenting its class to the new
+  `flatmap_atlas`, replacing the list of type names that `hippocampal` was
+  missing from. `is_flatmap_atlas()` reads that declaration off the type, so
+  it answers correctly for atlases serialised before the class existed;
+  `cerebellar` and `hippocampal` are the two today.
+- `atlas_region_keep()` no longer deletes the unkept regions' geometry from a
+  hippocampal atlas, which punched holes in a sheet whose regions are the
+  surface.
+- New atlas type `hippocampal`, drawn on the HippUnfold unfolded hippocampus:
+  `ggseg_data_hippocampal()`, `is_hippocampal_atlas()`, the `hippunfold`
+  template, and `get_hippocampal_mesh()` for the bundled per-hemisphere
+  HippUnfold midthickness meshes (MNI152NLin2009cAsym, 0.5 mm density).
+
 # ggseg.formats 0.0.4.9075
 
 - `atlas_region_keep()` no longer leaves the unkept regions' 2D geometry

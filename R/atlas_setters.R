@@ -61,7 +61,7 @@ set_atlas_palette <- function(atlas, value) {
 #'
 #' @inheritParams atlas_palette
 #' @param value Atlas type; one of `"cortical"`, `"subcortical"`, `"tract"`,
-#'   `"cerebellar"` or `"white_matter"`; see [atlas_types()].
+#'   `"cerebellar"`, `"white_matter"` or `"hippocampal"`; see [atlas_types()].
 #'
 #' @return The `ggseg_atlas` with its type, subclass and payload class in
 #'   agreement.

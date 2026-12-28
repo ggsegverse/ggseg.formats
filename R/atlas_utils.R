@@ -1693,6 +1693,11 @@ rebuild_data_with_geom <- function(data, geom, keep_row = NULL) {
         geom = geom,
         vertices = filt(atlas_slot(data, "vertices"))
       )
+    } else if (inherits(data, "ggseg_data_hippocampal")) {
+      ggseg_data_hippocampal(
+        geom = geom,
+        vertices = filt(atlas_slot(data, "vertices"))
+      )
     } else {
       ggseg_data_cortical(
         geom = geom,

@@ -306,7 +306,8 @@ describe("the published dispatch surface", {
       "ggseg_data_subcortical",
       "ggseg_data_cerebellar",
       "ggseg_data_tract",
-      "ggseg_data_white_matter"
+      "ggseg_data_white_matter",
+      "ggseg_data_hippocampal"
     )
     # Only generics a consumer can actually reach.
     published <- c(

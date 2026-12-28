@@ -41,6 +41,7 @@ reference:
       - has_concept("atlas accessors")
       - starts_with("is_atlas")
       - get_cerebellar_mesh
+      - get_hippocampal_mesh
   - title: Setters
     desc: Replace atlas properties, returning a modified `ggseg_atlas`.
     contents:
@@ -97,6 +98,7 @@ reference:
       - aseg
       - tracula
       - suit
+      - hippunfold
   - title: FreeSurfer I/O
     desc: Read FreeSurfer statistics files into R.
     contents:

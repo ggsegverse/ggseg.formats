@@ -153,6 +153,10 @@ describe("the surface a vertex atlas is drawn on", {
     ))
   })
 
+  it("names hippunfold for a hippocampal atlas", {
+    expect_identical(atlas_template(hippocampal_atlas_fixture()), "hippunfold")
+  })
+
   it("survives a rebuild, because it is derived rather than stored", {
     out <- suppressMessages(atlas_region_remove(
       suit(),
@@ -183,7 +187,9 @@ describe("atlas_surface() is the former name", {
   it("names a template, not one of a template's surfaces", {
     # fsaverage5 is a subject; pial, white and inflated are its surfaces.
     # Passing a template where a surface belongs was the category error.
-    expect_true(all(atlas_templates() %in% c("fsaverage5", "suit")))
+    expect_true(all(
+      atlas_templates() %in% c("fsaverage5", "suit", "hippunfold")
+    ))
     expect_false("pial" %in% atlas_templates())
   })
 })

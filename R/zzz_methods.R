@@ -93,3 +93,5 @@ S7::method(print, S7::new_S3_class("ggseg_data_cerebellar")) <-
   print_ggseg_data_cerebellar
 S7::method(print, S7::new_S3_class("ggseg_data_tract")) <-
   print_ggseg_data_tract
+S7::method(print, S7::new_S3_class("ggseg_data_hippocampal")) <-
+  print_ggseg_data_hippocampal
