@@ -112,6 +112,14 @@ Modified `ggseg_atlas` object
 
 - `atlas_region_keep()`: keep only matching regions
 
+The two are not mirror images. `atlas_region_remove()` always takes the
+matched regions' geometry with them, whatever the atlas type: removing a
+cortical parcel does leave a hole, and that is what was asked for.
+`atlas_region_keep()` instead demotes the unkept regions of a cortical
+atlas or a flatmap to context, because there the regions are the surface
+and deleting all but a few would delete the brain. See its own entry
+below.
+
 - `atlas_region_rename()`: rename regions in core
 
 - `atlas_region_contextual()`: keep geometry but remove from
@@ -174,8 +182,16 @@ itself, see
   reported with a warning.
 
 - `atlas_region_keep()`: Keep only matching regions. Non-matching
-  regions are removed from core, palette, and 3D data but sf geometry is
-  preserved for surface continuity.
+  regions always leave core, palette and the 3D payload; what becomes of
+  their 2D geometry depends on the atlas. On a cortical atlas or a
+  flatmap
+  ([`is_flatmap_atlas()`](https://ggsegverse.github.io/ggseg.formats/reference/is_ggseg_atlas.md))
+  the parcels are the surface, so an unkept one stays as context — grey,
+  out of the legend, drawn behind the kept regions — and the brain keeps
+  its outline. Every other type draws discrete structures over a
+  backdrop of its own, so an unkept structure's geometry goes with it
+  and only the kept structures and the backdrop are drawn. Genuine
+  context rows, whose labels were never in core, survive either way.
 
 ## See also
 

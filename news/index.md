@@ -1,5 +1,17 @@
 # Changelog
 
+## ggseg.formats 0.0.4.9075
+
+- [`atlas_region_keep()`](https://ggsegverse.github.io/ggseg.formats/reference/region_manipulation.md)
+  no longer leaves the unkept regions’ 2D geometry behind on a
+  subcortical, tract or white-matter atlas, where it drew as grey
+  context over the backdrop. On a cortical atlas or a flatmap the unkept
+  parcels are kept as context on purpose, so the surface keeps its
+  outline.
+- New
+  [`is_flatmap_atlas()`](https://ggsegverse.github.io/ggseg.formats/reference/is_ggseg_atlas.md)
+  for the types whose regions tile one unfolded sheet.
+
 ## ggseg.formats 0.0.4.9073
 
 - [`atlas_region_remove()`](https://ggsegverse.github.io/ggseg.formats/reference/region_manipulation.md)

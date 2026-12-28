@@ -11,7 +11,7 @@ or does not belong to them:"><meta property="og:image" content="https://ggsegver
 
     <a class="navbar-brand me-2" href="../index.html">ggseg.formats</a>
 
-    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">0.0.4.9073</small>
+    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">0.0.4.9075</small>
 
 
     <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbar" aria-controls="navbar" aria-expanded="false" aria-label="Toggle navigation">
@@ -159,7 +159,12 @@ function.</p></dd>
 
 <ul><li><p><code>atlas_region_remove()</code>: completely remove regions</p></li>
 <li><p><code>atlas_region_keep()</code>: keep only matching regions</p></li>
-<li><p><code>atlas_region_rename()</code>: rename regions in core</p></li>
+</ul><p>The two are not mirror images. <code>atlas_region_remove()</code> always takes the
+matched regions' geometry with them, whatever the atlas type: removing a
+cortical parcel does leave a hole, and that is what was asked for.
+<code>atlas_region_keep()</code> instead demotes the unkept regions of a cortical
+atlas or a flatmap to context, because there the regions are the surface
+and deleting all but a few would delete the brain. See its own entry below.</p><ul><li><p><code>atlas_region_rename()</code>: rename regions in core</p></li>
 <li><p><code>atlas_region_contextual()</code>: keep geometry but remove from core/palette</p></li>
 <li><p><code>atlas_context_remove()</code>: drop all contextual geometry</p></li>
 <li><p><code>atlas_region_op()</code>: combine two regions' geometry with a boolean op
@@ -208,8 +213,15 @@ pattern that matches no row, and a string that changes nothing because
 the pattern is in the labels but not in their regions, are each reported
 with a warning.</p></li>
 <li><p><code>atlas_region_keep()</code>: Keep only matching regions. Non-matching
-regions are removed from core, palette, and 3D data but sf geometry
-is preserved for surface continuity.</p></li>
+regions always leave core, palette and the 3D payload; what becomes of
+their 2D geometry depends on the atlas. On a cortical atlas or a flatmap
+(<code><a href="is_ggseg_atlas.html">is_flatmap_atlas()</a></code>) the parcels are the surface, so an unkept one stays
+as context — grey, out of the legend, drawn behind the kept regions —
+and the brain keeps its outline. Every other type draws discrete
+structures
+over a backdrop of its own, so an unkept structure's geometry goes with
+it and only the kept structures and the backdrop are drawn. Genuine
+context rows, whose labels were never in core, survive either way.</p></li>
 </ul></div>
     <div class="section level2">
     <h2 id="see-also">See also<a class="anchor" aria-label="anchor" href="#see-also"></a></h2>

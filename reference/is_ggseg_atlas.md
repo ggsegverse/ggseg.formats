@@ -21,6 +21,8 @@ is_cerebellar_atlas(x)
 
 is_white_matter_atlas(x)
 
+is_flatmap_atlas(x)
+
 is_wm_atlas(x)
 
 is_brain_atlas(x)
@@ -35,6 +37,14 @@ is_brain_atlas(x)
 ## Value
 
 logical
+
+## Functions
+
+- `is_flatmap_atlas()`: Is this a flatmap atlas? The regions of a
+  flatmap tile one continuous unfolded sheet, so removing a region
+  leaves a hole in the sheet rather than revealing a backdrop behind it
+  — which is why the region verbs demote the unkept regions of a flatmap
+  to context instead of deleting their geometry.
 
 ## See also
 

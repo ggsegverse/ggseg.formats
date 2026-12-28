@@ -9,7 +9,7 @@
 
     <a class="navbar-brand me-2" href="../index.html">ggseg.formats</a>
 
-    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">0.0.4.9073</small>
+    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">0.0.4.9075</small>
 
 
     <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbar" aria-controls="navbar" aria-expanded="false" aria-label="Toggle navigation">
@@ -45,6 +45,12 @@
       <small>Source: <a href="https://github.com/ggsegverse/ggseg.formats/blob/main/NEWS.md" class="external-link"><code>NEWS.md</code></a></small>
     </div>
 
+    <div class="section level2">
+<h2 class="pkg-version" data-toc-text="0.0.4.9075" id="ggsegformats-0049075">ggseg.formats 0.0.4.9075<a class="anchor" aria-label="anchor" href="#ggsegformats-0049075"></a></h2>
+<ul><li>
+<code><a href="../reference/region_manipulation.html">atlas_region_keep()</a></code> no longer leaves the unkept regions’ 2D geometry behind on a subcortical, tract or white-matter atlas, where it drew as grey context over the backdrop. On a cortical atlas or a flatmap the unkept parcels are kept as context on purpose, so the surface keeps its outline.</li>
+<li>New <code><a href="../reference/is_ggseg_atlas.html">is_flatmap_atlas()</a></code> for the types whose regions tile one unfolded sheet.</li>
+</ul></div>
     <div class="section level2">
 <h2 class="pkg-version" data-toc-text="0.0.4.9073" id="ggsegformats-0049073">ggseg.formats 0.0.4.9073<a class="anchor" aria-label="anchor" href="#ggsegformats-0049073"></a></h2>
 <ul><li>
