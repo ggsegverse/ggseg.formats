@@ -7,6 +7,7 @@
 \alias{is_tract_atlas}
 \alias{is_cerebellar_atlas}
 \alias{is_white_matter_atlas}
+\alias{is_flatmap_atlas}
 \alias{is_wm_atlas}
 \alias{is_brain_atlas}
 \title{Check ggseg atlas class}
@@ -23,6 +24,8 @@ is_cerebellar_atlas(x)
 
 is_white_matter_atlas(x)
 
+is_flatmap_atlas(x)
+
 is_wm_atlas(x)
 
 is_brain_atlas(x)
@@ -38,6 +41,15 @@ These functions check both the class tag and structural validity
 by passing the object through \code{\link[=ggseg_atlas]{ggseg_atlas()}}. An object that
 carries the right class but fails validation returns \code{FALSE}.
 }
+\section{Functions}{
+\itemize{
+\item \code{is_flatmap_atlas()}: Is this a flatmap atlas? The regions of a
+flatmap tile one continuous unfolded sheet, so removing a region leaves a
+hole in the sheet rather than revealing a backdrop behind it --- which is
+why the region verbs demote the unkept regions of a flatmap to context
+instead of deleting their geometry.
+
+}}
 \examples{
 is_ggseg_atlas(dk())
 is_cortical_atlas(dk())
