@@ -28,7 +28,7 @@ brain_atlas(atlas, type, core, data, palette = NULL)
 - type:
 
   atlas type: one of `"cortical"`, `"subcortical"`, `"tract"`,
-  `"cerebellar"` or `"white_matter"`; see
+  `"cerebellar"`, `"white_matter"` or `"hippocampal"`; see
   [`atlas_types()`](https://ggsegverse.github.io/ggseg.formats/reference/atlas_types.md)
 
 - core:
@@ -44,9 +44,10 @@ brain_atlas(atlas, type, core, data, palette = NULL)
   [`ggseg_data_cortical()`](https://ggsegverse.github.io/ggseg.formats/reference/ggseg_data_cortical.md),
   [`ggseg_data_subcortical()`](https://ggsegverse.github.io/ggseg.formats/reference/ggseg_data_subcortical.md),
   [`ggseg_data_tract()`](https://ggsegverse.github.io/ggseg.formats/reference/ggseg_data_tract.md),
-  [`ggseg_data_cerebellar()`](https://ggsegverse.github.io/ggseg.formats/reference/ggseg_data_cerebellar.md)
+  [`ggseg_data_cerebellar()`](https://ggsegverse.github.io/ggseg.formats/reference/ggseg_data_cerebellar.md),
+  [`ggseg_data_white_matter()`](https://ggsegverse.github.io/ggseg.formats/reference/ggseg_data_white_matter.md)
   or
-  [`ggseg_data_white_matter()`](https://ggsegverse.github.io/ggseg.formats/reference/ggseg_data_white_matter.md).
+  [`ggseg_data_hippocampal()`](https://ggsegverse.github.io/ggseg.formats/reference/ggseg_data_hippocampal.md).
   Must match the specified type.
 
 - palette:

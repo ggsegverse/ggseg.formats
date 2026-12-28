@@ -13,7 +13,7 @@ so a new one is a deliberate addition here, not something a caller invents."><me
 
     <a class="navbar-brand me-2" href="../index.html">ggseg.formats</a>
 
-    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">0.0.4.9075</small>
+    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">0.0.4.9076</small>
 
 
     <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbar" aria-controls="navbar" aria-expanded="false" aria-label="Toggle navigation">
@@ -68,7 +68,7 @@ so a new one is a deliberate addition here, not something a caller invents.</p>
 <dl><dt id="arg-from-volume">from_volume<a class="anchor" aria-label="anchor" href="#arg-from-volume"></a></dt>
 <dd><p>Optionally filter by geometry provenance. <code>TRUE</code> returns
 the types delineated on a labelled volume, <code>FALSE</code> those built from
-streamlines. The default, <code>NULL</code>, returns every type.</p></dd>
+streamlines or surface labels. The default, <code>NULL</code>, returns every type.</p></dd>
 
 </dl></div>
     <div class="section level2">
@@ -81,9 +81,10 @@ streamlines. The default, <code>NULL</code>, returns every type.</p></dd>
 silently, and the omission shows up as a type being rejected for no reason.</p>
 <p><code>from_volume</code> answers where a type's geometry comes from, so a caller that
 only handles one provenance can filter rather than restate the list.
-<code>tract</code> is the lone type built from streamlines; the rest are delineated on
-a labelled volume, which is why a lookup table can describe them and cannot
-describe a tract.</p>
+<code>tract</code> is built from streamlines and <code>hippocampal</code> from surface labels on
+the HippUnfold template; the rest are delineated on a labelled volume,
+which is why a lookup table can describe them and cannot describe the
+other two.</p>
     </div>
     <div class="section level2">
     <h2 id="see-also">See also<a class="anchor" aria-label="anchor" href="#see-also"></a></h2>
@@ -94,6 +95,7 @@ describe a tract.</p>
     <h2 id="ref-examples">Examples<a class="anchor" aria-label="anchor" href="#ref-examples"></a></h2>
     <div class="sourceCode"><pre class="sourceCode r"><code><span class="r-in"><span><span class="fu">atlas_types</span><span class="op">(</span><span class="op">)</span></span></span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> [1] "cortical"     "subcortical"  "tract"        "cerebellar"   "white_matter"</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> [6] "hippocampal" </span>
 <span class="r-in"><span></span></span>
 <span class="r-in"><span><span class="fu"><a href="atlas_type.html">atlas_type</a></span><span class="op">(</span><span class="fu"><a href="dk.html">dk</a></span><span class="op">(</span><span class="op">)</span><span class="op">)</span> <span class="op"><a href="https://rdrr.io/r/base/match.html" class="external-link">%in%</a></span> <span class="fu">atlas_types</span><span class="op">(</span><span class="op">)</span></span></span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> [1] TRUE</span>

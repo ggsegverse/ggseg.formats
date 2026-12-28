@@ -1,10 +1,11 @@
 # ggseg.formats: Brain Atlas Data Structures for the 'ggsegverse' Ecosystem
 
 Provides the 'ggseg_atlas' class, built on 'S7', used across the
-'ggsegverse' ecosystem for 2D and 3D brain visualisation. Ships four
+'ggsegverse' ecosystem for 2D and 3D brain visualisation. Ships five
 bundled atlases ('Desikan-Killiany', 'FreeSurfer' 'aseg', 'TRACULA',
-'SUIT') and functions for querying, subsetting, renaming, and enriching
-atlas objects. Also includes readers for 'FreeSurfer' statistics files.
+'SUIT', 'HippUnfold') and functions for querying, subsetting, renaming,
+and enriching atlas objects. Also includes readers for 'FreeSurfer'
+statistics files.
 
 ## Where the coordinates sit
 
@@ -32,7 +33,7 @@ be measured. Each kind of geometry sits in its own frame.
   translation is not kept anywhere in the atlas, so it cannot be undone
   from the object.
 
-- Cortical and cerebellar surface geometry
+- Cortical, cerebellar and hippocampal surface geometry
   ([`atlas_vertices()`](https://ggsegverse.github.io/ggseg.formats/reference/atlas_vertices.md))
   is vertex indices into a shared surface, not coordinates at all.
 
@@ -71,3 +72,6 @@ Other contributors:
 
 - Center for Lifespan Changes in Brain and Cognition (LCBC), University
   of Oslo \[copyright holder\]
+
+- Khan Computational Imaging Lab (HippUnfold template meshes and
+  subfield labels (MIT)) \[copyright holder\]

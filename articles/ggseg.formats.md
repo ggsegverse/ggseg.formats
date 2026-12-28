@@ -94,6 +94,7 @@ returns:
 
 atlas_types()
 #> [1] "cortical"     "subcortical"  "tract"        "cerebellar"   "white_matter"
+#> [6] "hippocampal"
 ```
 
 The type is not stored separately from the class — it is read off it, so

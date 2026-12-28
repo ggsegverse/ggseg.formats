@@ -24,6 +24,9 @@ Create and inspect ggseg atlas objects.
   [`brain_data_cortical()`](https://ggsegverse.github.io/ggseg.formats/reference/ggseg_data_cortical.md)
   : Create cortical atlas data
 
+- [`ggseg_data_hippocampal()`](https://ggsegverse.github.io/ggseg.formats/reference/ggseg_data_hippocampal.md)
+  : Create hippocampal atlas data
+
 - [`ggseg_data_subcortical()`](https://ggsegverse.github.io/ggseg.formats/reference/ggseg_data_subcortical.md)
   [`brain_data_subcortical()`](https://ggsegverse.github.io/ggseg.formats/reference/ggseg_data_subcortical.md)
   : Create subcortical atlas data
@@ -46,6 +49,7 @@ Create and inspect ggseg atlas objects.
   [`is_cerebellar_atlas()`](https://ggsegverse.github.io/ggseg.formats/reference/is_ggseg_atlas.md)
   [`is_white_matter_atlas()`](https://ggsegverse.github.io/ggseg.formats/reference/is_ggseg_atlas.md)
   [`is_flatmap_atlas()`](https://ggsegverse.github.io/ggseg.formats/reference/is_ggseg_atlas.md)
+  [`is_hippocampal_atlas()`](https://ggsegverse.github.io/ggseg.formats/reference/is_ggseg_atlas.md)
   [`is_wm_atlas()`](https://ggsegverse.github.io/ggseg.formats/reference/is_ggseg_atlas.md)
   [`is_brain_atlas()`](https://ggsegverse.github.io/ggseg.formats/reference/is_ggseg_atlas.md)
   : Check ggseg atlas class
@@ -119,6 +123,7 @@ Convert old ggseg/ggseg3d atlases to the unified ggseg_atlas format.
   [`is_cerebellar_atlas()`](https://ggsegverse.github.io/ggseg.formats/reference/is_ggseg_atlas.md)
   [`is_white_matter_atlas()`](https://ggsegverse.github.io/ggseg.formats/reference/is_ggseg_atlas.md)
   [`is_flatmap_atlas()`](https://ggsegverse.github.io/ggseg.formats/reference/is_ggseg_atlas.md)
+  [`is_hippocampal_atlas()`](https://ggsegverse.github.io/ggseg.formats/reference/is_ggseg_atlas.md)
   [`is_wm_atlas()`](https://ggsegverse.github.io/ggseg.formats/reference/is_ggseg_atlas.md)
   [`is_brain_atlas()`](https://ggsegverse.github.io/ggseg.formats/reference/is_ggseg_atlas.md)
   : Check ggseg atlas class
@@ -240,6 +245,9 @@ Query atlas contents without reaching into slots directly.
 
 - [`get_cerebellar_mesh()`](https://ggsegverse.github.io/ggseg.formats/reference/get_cerebellar_mesh.md)
   : Get SUIT cerebellar surface mesh
+
+- [`get_hippocampal_mesh()`](https://ggsegverse.github.io/ggseg.formats/reference/get_hippocampal_mesh.md)
+  : Get HippUnfold hippocampal surface mesh
 
 ## Setters
 
@@ -382,6 +390,8 @@ Ready-to-use atlases shipped with the package.
   : TRACULA White Matter Tract Atlas
 - [`suit()`](https://ggsegverse.github.io/ggseg.formats/reference/suit.md)
   : SUIT Cerebellar Lobular Atlas
+- [`hippunfold()`](https://ggsegverse.github.io/ggseg.formats/reference/hippunfold.md)
+  : HippUnfold hippocampal subfield atlas
 
 ## FreeSurfer I/O
 

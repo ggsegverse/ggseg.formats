@@ -26,9 +26,10 @@ subject, then the surface.
 
 There is one template per structure, so it follows from the atlas type
 rather than being recorded on the atlas. Cortical atlases are drawn on
-fsaverage5, cerebellar ones on SUIT. Atlases that carry their own
-geometry – subcortical meshes, tract centerlines – have a coordinate
-space instead, see
+fsaverage5, cerebellar ones on SUIT, hippocampal ones on the HippUnfold
+unfolded hippocampus. Atlases that carry their own geometry –
+subcortical meshes, tract centerlines – have a coordinate space instead,
+see
 [`atlas_space()`](https://ggsegverse.github.io/ggseg.formats/reference/atlas_space.md).
 
 ## See also
@@ -46,5 +47,5 @@ Other mesh spaces:
 
 ``` r
 atlas_templates()
-#> [1] "fsaverage5" "suit"      
+#> [1] "fsaverage5" "suit"       "hippunfold"
 ```

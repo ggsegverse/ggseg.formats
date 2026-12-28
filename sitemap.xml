@@ -62,14 +62,17 @@
 <url><loc>https://ggsegverse.github.io/ggseg.formats/reference/drawing_manipulation.html</loc></url>
 <url><loc>https://ggsegverse.github.io/ggseg.formats/reference/get_brain_mesh.html</loc></url>
 <url><loc>https://ggsegverse.github.io/ggseg.formats/reference/get_cerebellar_mesh.html</loc></url>
+<url><loc>https://ggsegverse.github.io/ggseg.formats/reference/get_hippocampal_mesh.html</loc></url>
 <url><loc>https://ggsegverse.github.io/ggseg.formats/reference/ggseg.formats-package.html</loc></url>
 <url><loc>https://ggsegverse.github.io/ggseg.formats/reference/ggseg_atlas.html</loc></url>
 <url><loc>https://ggsegverse.github.io/ggseg.formats/reference/ggseg_data_cerebellar.html</loc></url>
 <url><loc>https://ggsegverse.github.io/ggseg.formats/reference/ggseg_data_cortical.html</loc></url>
+<url><loc>https://ggsegverse.github.io/ggseg.formats/reference/ggseg_data_hippocampal.html</loc></url>
 <url><loc>https://ggsegverse.github.io/ggseg.formats/reference/ggseg_data_subcortical.html</loc></url>
 <url><loc>https://ggsegverse.github.io/ggseg.formats/reference/ggseg_data_tract.html</loc></url>
 <url><loc>https://ggsegverse.github.io/ggseg.formats/reference/ggseg_data_white_matter.html</loc></url>
 <url><loc>https://ggsegverse.github.io/ggseg.formats/reference/has_atlas_geometry.html</loc></url>
+<url><loc>https://ggsegverse.github.io/ggseg.formats/reference/hippunfold.html</loc></url>
 <url><loc>https://ggsegverse.github.io/ggseg.formats/reference/index.html</loc></url>
 <url><loc>https://ggsegverse.github.io/ggseg.formats/reference/is_atlas_class.html</loc></url>
 <url><loc>https://ggsegverse.github.io/ggseg.formats/reference/is_ggseg3d_atlas.html</loc></url>

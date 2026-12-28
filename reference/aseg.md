@@ -108,6 +108,7 @@ for the atlas class constructor
 
 Other ggseg_atlases:
 [`dk()`](https://ggsegverse.github.io/ggseg.formats/reference/dk.md),
+[`hippunfold()`](https://ggsegverse.github.io/ggseg.formats/reference/hippunfold.md),
 [`suit()`](https://ggsegverse.github.io/ggseg.formats/reference/suit.md),
 [`tracula()`](https://ggsegverse.github.io/ggseg.formats/reference/tracula.md)
 

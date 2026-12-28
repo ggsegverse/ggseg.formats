@@ -9,7 +9,7 @@
 
     <a class="navbar-brand me-2" href="../index.html">ggseg.formats</a>
 
-    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">0.0.4.9075</small>
+    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">0.0.4.9076</small>
 
 
     <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbar" aria-controls="navbar" aria-expanded="false" aria-label="Toggle navigation">
@@ -45,6 +45,13 @@
       <small>Source: <a href="https://github.com/ggsegverse/ggseg.formats/blob/main/NEWS.md" class="external-link"><code>NEWS.md</code></a></small>
     </div>
 
+    <div class="section level2">
+<h2 class="pkg-version" data-toc-text="0.0.4.9076" id="ggsegformats-0049076">ggseg.formats 0.0.4.9076<a class="anchor" aria-label="anchor" href="#ggsegformats-0049076"></a></h2>
+<ul><li>A type declares itself a flatmap by parenting its class to the new <code>flatmap_atlas</code>, replacing the list of type names that <code>hippocampal</code> was missing from. <code><a href="../reference/is_ggseg_atlas.html">is_flatmap_atlas()</a></code> reads that declaration off the type, so it answers correctly for atlases serialised before the class existed; <code>cerebellar</code> and <code>hippocampal</code> are the two today.</li>
+<li>
+<code><a href="../reference/region_manipulation.html">atlas_region_keep()</a></code> no longer deletes the unkept regions’ geometry from a hippocampal atlas, which punched holes in a sheet whose regions are the surface.</li>
+<li>New atlas type <code>hippocampal</code>, drawn on the HippUnfold unfolded hippocampus: <code><a href="../reference/ggseg_data_hippocampal.html">ggseg_data_hippocampal()</a></code>, <code><a href="../reference/is_ggseg_atlas.html">is_hippocampal_atlas()</a></code>, the <code>hippunfold</code> template, and <code><a href="../reference/get_hippocampal_mesh.html">get_hippocampal_mesh()</a></code> for the bundled per-hemisphere HippUnfold midthickness meshes (MNI152NLin2009cAsym, 0.5 mm density).</li>
+</ul></div>
     <div class="section level2">
 <h2 class="pkg-version" data-toc-text="0.0.4.9075" id="ggsegformats-0049075">ggseg.formats 0.0.4.9075<a class="anchor" aria-label="anchor" href="#ggsegformats-0049075"></a></h2>
 <ul><li>

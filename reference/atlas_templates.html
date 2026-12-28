@@ -13,7 +13,7 @@ different anatomy on a different subject."><meta property="og:image" content="ht
 
     <a class="navbar-brand me-2" href="../index.html">ggseg.formats</a>
 
-    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">0.0.4.9075</small>
+    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">0.0.4.9076</small>
 
 
     <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbar" aria-controls="navbar" aria-expanded="false" aria-label="Toggle navigation">
@@ -76,7 +76,8 @@ layout says it: <code>$SUBJECTS_DIR/fsaverage5/surf/lh.pial</code> is the subjec
 then the surface.</p>
 <p>There is one template per structure, so it follows from the atlas type
 rather than being recorded on the atlas. Cortical atlases are drawn on
-fsaverage5, cerebellar ones on SUIT. Atlases that carry their own geometry
+fsaverage5, cerebellar ones on SUIT, hippocampal ones on the HippUnfold
+unfolded hippocampus. Atlases that carry their own geometry
 – subcortical meshes, tract centerlines – have a coordinate space
 instead, see <code><a href="atlas_space.html">atlas_space()</a></code>.</p>
     </div>
@@ -94,7 +95,7 @@ one.</p>
     <div class="section level2">
     <h2 id="ref-examples">Examples<a class="anchor" aria-label="anchor" href="#ref-examples"></a></h2>
     <div class="sourceCode"><pre class="sourceCode r"><code><span class="r-in"><span><span class="fu">atlas_templates</span><span class="op">(</span><span class="op">)</span></span></span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> [1] "fsaverage5" "suit"      </span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> [1] "fsaverage5" "suit"       "hippunfold"</span>
 </code></pre></div>
     </div>
   </main><aside class="col-md-3"><nav id="toc" aria-label="Table of contents"><h2>On this page</h2>

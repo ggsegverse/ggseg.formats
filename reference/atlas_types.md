@@ -16,8 +16,8 @@ atlas_types(from_volume = NULL)
 - from_volume:
 
   Optionally filter by geometry provenance. `TRUE` returns the types
-  delineated on a labelled volume, `FALSE` those built from streamlines.
-  The default, `NULL`, returns every type.
+  delineated on a labelled volume, `FALSE` those built from streamlines
+  or surface labels. The default, `NULL`, returns every type.
 
 ## Value
 
@@ -31,9 +31,10 @@ reason.
 
 `from_volume` answers where a type's geometry comes from, so a caller
 that only handles one provenance can filter rather than restate the
-list. `tract` is the lone type built from streamlines; the rest are
-delineated on a labelled volume, which is why a lookup table can
-describe them and cannot describe a tract.
+list. `tract` is built from streamlines and `hippocampal` from surface
+labels on the HippUnfold template; the rest are delineated on a labelled
+volume, which is why a lookup table can describe them and cannot
+describe the other two.
 
 ## See also
 
@@ -45,6 +46,7 @@ describe them and cannot describe a tract.
 ``` r
 atlas_types()
 #> [1] "cortical"     "subcortical"  "tract"        "cerebellar"   "white_matter"
+#> [6] "hippocampal" 
 
 atlas_type(dk()) %in% atlas_types()
 #> [1] TRUE

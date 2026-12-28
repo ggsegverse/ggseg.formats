@@ -23,6 +23,8 @@ is_white_matter_atlas(x)
 
 is_flatmap_atlas(x)
 
+is_hippocampal_atlas(x)
+
 is_wm_atlas(x)
 
 is_brain_atlas(x)
