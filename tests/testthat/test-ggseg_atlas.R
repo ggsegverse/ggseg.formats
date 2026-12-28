@@ -1132,3 +1132,60 @@ describe("a reshaping verb carries through every slot it does not change", {
     })
   }
 })
+
+
+describe("flatmap-ness is declared by the class hierarchy", {
+  it("holds for every type parented to flatmap_atlas, and no other", {
+    ancestry <- function(cls) {
+      out <- character()
+      while (inherits(cls, "S7_class")) {
+        out <- c(out, cls@name)
+        cls <- cls@parent
+      }
+      out
+    }
+    flat <- vapply(
+      atlas_types(),
+      function(type) {
+        "flatmap_atlas" %in% ancestry(atlas_class_for_type(type))
+      },
+      logical(1)
+    )
+    expect_setequal(names(flat)[flat], c("cerebellar", "hippocampal"))
+  })
+
+  it("agrees with the predicate on the bundled atlases", {
+    expect_true(is_flatmap_atlas(suit()))
+    expect_true(is_flatmap_atlas(hippunfold()))
+    expect_false(is_flatmap_atlas(dk()))
+    expect_false(is_flatmap_atlas(aseg()))
+    expect_false(is_flatmap_atlas(tracula()))
+  })
+
+  it("answers for an atlas stored before the class existed", {
+    # A serialised S7 object keeps the hierarchy it was built with. Reading
+    # flatmap-ness off the instance called every published cerebellar atlas
+    # a non-flatmap, so it is read off the type instead.
+    stored <- hippocampal_atlas_fixture()
+    class(stored) <- setdiff(
+      class(stored),
+      c("flatmap_atlas", "ggseg.formats::flatmap_atlas")
+    )
+
+    expect_false(inherits(stored, "flatmap_atlas"))
+    expect_true(is_flatmap_atlas(stored))
+  })
+
+  it("declares every type explicitly, flatmap or not", {
+    # The silent miss that caused the defect was a type added without saying
+    # which it was, so the default must not be a quiet "no".
+    parents <- vapply(
+      atlas_types(),
+      function(type) atlas_class_for_type(type)@parent@name,
+      character(1)
+    )
+    expect_true(all(
+      parents %in% c("flatmap_atlas", "ggseg_atlas", "subcortical_atlas")
+    ))
+  })
+})

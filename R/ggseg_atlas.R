@@ -165,13 +165,31 @@ is_white_matter_atlas <- function(x) {
 #'   instead of deleting their geometry.
 #' @export
 is_flatmap_atlas <- function(x) {
-  is_ggseg_atlas(x) && atlas_type(x) %in% flatmap_atlas_types()
+  is_ggseg_atlas(x) && type_is_flatmap(atlas_type(x))
 }
 
 #' @rdname is_ggseg_atlas
 #' @export
 is_hippocampal_atlas <- function(x) {
   inherits(x, "hippocampal_atlas") && validate_ggseg_atlas(x)
+}
+
+#' Does this atlas type declare itself a flatmap?
+#'
+#' Read from the class registered for the type now, not from the class frozen
+#' into the object: an atlas serialised before a parent was added keeps the
+#' hierarchy it was built with, and answering from it would call a published
+#' flatmap something else.
+#' @noRd
+type_is_flatmap <- function(type) {
+  cls <- atlas_class_for_type(type)
+  while (inherits(cls, "S7_class")) {
+    if (identical(cls@name, "flatmap_atlas")) {
+      return(TRUE)
+    }
+    cls <- cls@parent
+  }
+  FALSE
 }
 
 #' @rdname is_ggseg_atlas
@@ -1287,15 +1305,4 @@ abort_not_ggseg_atlas <- function(
     parent = parent,
     call = call
   )
-}
-
-#' The atlas types whose regions tile one unfolded sheet
-#'
-#' Add a new flatmap type here and every caller that cares follows. The
-#' hippocampal type (HippUnfold) is a flatmap too and belongs in this vector
-#' as soon as it lands.
-#' @noRd
-#' @keywords internal
-flatmap_atlas_types <- function() {
-  "cerebellar"
 }
