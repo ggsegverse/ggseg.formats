@@ -13,4 +13,6 @@ permissions:
 jobs:
   code-quality:
     uses: ggsegverse/.github/.github/workflows/code-quality.yaml@main
+    with:
+      max-tarball-mb: 5
     secrets: inherit
