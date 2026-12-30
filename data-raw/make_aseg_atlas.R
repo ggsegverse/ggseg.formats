@@ -118,14 +118,10 @@ aseg_raw_simple <- atlas_prune_region(
 
 # Tiling the label bounding box puts slabs where the structures are not: the
 # most superior axial and the most anterior coronal come back carrying a
-# handful of regions against a full backdrop. Which ones those are is decided
-# from the geometry, never by naming them, because a name that stops existing
-# is a silent no-op.
-counts <- atlas_view_region_counts(aseg_raw_simple)
-cli::cli_alert_info(
-  "Views by region count: {paste0(names(counts), '=', as.integer(counts))}"
-)
-
+# handful of regions against a full backdrop. Which ones go is read off the
+# geometry, never named here, because a name that stops existing is a silent
+# no-op -- the verb reports what it dropped.
+#
 # A view earns a panel by being the clearest look at something: each region
 # goes to the view that draws it largest, and a view survives if it wins any.
 # Coverage follows rather than being a second rule -- every region wins
@@ -135,10 +131,6 @@ cli::cli_alert_info(
 # `axial_1`, which holds few structures but is the only legible view of the
 # right cerebellar cortex, and on a tract atlas, where the build spreads the
 # tracts over several panels so each stays readable, it discards every view.
-best <- atlas_view_best_regions(aseg_raw_simple)
-cli::cli_alert_info(
-  "Regions each view shows best: {paste0(names(best), '=', lengths(best))}"
-)
 aseg_raw_simple <- atlas_view_remove_redundant(aseg_raw_simple)
 
 cli::cli_alert_info("Gathering views")

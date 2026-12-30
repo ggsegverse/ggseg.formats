@@ -67,6 +67,27 @@ describe("aseg atlas", {
     expect_false(is.null(atlas_geom(aseg())))
     expect_s3_class(atlas_geom(aseg()), "brain_polygons")
   })
+
+  it("keeps the view that draws each region largest", {
+    geom <- atlas_sf(aseg())
+    area <- stats::aggregate(
+      list(area = as.numeric(sf::st_area(geom))),
+      list(label = geom$label, view = geom$view),
+      sum
+    )
+    best <- do.call(
+      rbind,
+      lapply(split(area, area$label), function(x) x[which.max(x$area), ])
+    )
+
+    expect_setequal(unique(best$view), atlas_views(aseg()))
+    # axial_1 is the best look at this one structure and at nothing else, so a
+    # rule that keeps views by how crowded they are prunes it away again.
+    expect_identical(
+      best$view[best$label == "Right-Cerebellum-Cortex"],
+      "axial_1"
+    )
+  })
 })
 
 
