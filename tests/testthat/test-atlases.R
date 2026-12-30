@@ -75,10 +75,8 @@ describe("aseg atlas", {
       list(label = geom$label, view = geom$view),
       sum
     )
-    best <- do.call(
-      rbind,
-      lapply(split(area, area$label), function(x) x[which.max(x$area), ])
-    )
+    best <- area[order(area$label, -area$area), ]
+    best <- best[!duplicated(best$label), ]
 
     expect_setequal(unique(best$view), atlas_views(aseg()))
     # axial_1 is the best look at this one structure and at nothing else, so a
