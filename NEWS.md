@@ -1,3 +1,10 @@
+# ggseg.formats 0.0.4.9077
+
+- `aseg` is rebuilt with `atlas_view_best_regions()`, so it keeps the four
+  views that each draw some structure better than any other view does. The
+  density rule it replaces dropped `axial_1`, the only panel showing the right
+  cerebellar cortex clearly. Its regions, palette and core are unchanged.
+
 # ggseg.formats 0.0.4.9076
 
 - A type declares itself a flatmap by parenting its class to the new

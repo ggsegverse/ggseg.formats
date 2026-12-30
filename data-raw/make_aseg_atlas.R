@@ -118,28 +118,28 @@ aseg_raw_simple <- atlas_prune_region(
 
 # Tiling the label bounding box puts slabs where the structures are not: the
 # most superior axial and the most anterior coronal come back carrying a
-# handful of regions against a full backdrop. Drop them by counting what each
-# view actually holds, rather than by naming the views, because a name that
-# stops existing is a silent no-op.
+# handful of regions against a full backdrop. Which ones those are is decided
+# from the geometry, never by naming them, because a name that stops existing
+# is a silent no-op.
 counts <- atlas_view_region_counts(aseg_raw_simple)
 cli::cli_alert_info(
   "Views by region count: {paste0(names(counts), '=', as.integer(counts))}"
 )
 
-# A view earns a panel by showing at least half the structures. Below that it
-# repeats what the denser views already show: of the two this drops, one is
-# the best view of no structure at all, and the other only of the right
-# cerebellar cortex, which the kept axial still shows at 61% of that size.
-# Expressed as a share rather than a count so it cannot silently stop
-# discriminating when the atlas gains or loses regions.
-drawn_labels <- setdiff(
-  atlas_labels(aseg_raw_simple),
-  atlas_context(aseg_raw_simple)
+# A view earns a panel by being the clearest look at something: each region
+# goes to the view that draws it largest, and a view survives if it wins any.
+# Coverage follows rather than being a second rule -- every region wins
+# somewhere, so nothing can be dropped out of the atlas.
+#
+# Counting regions instead measures how busy a panel is. It discarded
+# `axial_1`, which holds few structures but is the only legible view of the
+# right cerebellar cortex, and on a tract atlas, where the build spreads the
+# tracts over several panels so each stays readable, it discards every view.
+best <- atlas_view_best_regions(aseg_raw_simple)
+cli::cli_alert_info(
+  "Regions each view shows best: {paste0(names(best), '=', lengths(best))}"
 )
-aseg_raw_simple <- atlas_view_remove_sparse(
-  aseg_raw_simple,
-  min_regions = ceiling(length(drawn_labels) / 2)
-)
+aseg_raw_simple <- atlas_view_remove_redundant(aseg_raw_simple)
 
 cli::cli_alert_info("Gathering views")
 aseg_raw_simple <- atlas_view_gather(aseg_raw_simple)

@@ -3893,13 +3893,18 @@ describe("view patterns are validated like region patterns", {
   })
 
   it("still takes a real regular expression", {
-    expect_length(
+    views <- atlas_views(aseg())
+    axial <- grep("axial", views, value = TRUE)
+    # Without this the subset assertion below passes on two empty sets.
+    expect_true(length(axial) > 0 && length(axial) < length(views))
+
+    expect_setequal(
       atlas_views(atlas_view_keep(aseg(), ".*", match = "pattern")),
-      3L
+      views
     )
-    expect_length(
+    expect_setequal(
       atlas_views(atlas_view_keep(aseg(), "axial", match = "pattern")),
-      1L
+      axial
     )
   })
 })
