@@ -1,3 +1,20 @@
+# ggseg.formats 0.0.4.9077
+
+- The bundled atlases' `display` names are title-cased, as every auto-derived
+  `display` now is: `Banks of Superior Temporal Sulcus`, `Ventral
+  Diencephalon`, `Lobules I-IV`. Only the casing changes -- the words,
+  `region` and `label` are untouched, and punctuation is preserved, so a
+  range like `I-IV` and a compound like `Mid-Anterior` survive intact. Code
+  matching a display name literally needs updating; code keyed on `label`,
+  as it should be, does not
+- `core_contract` described `region` as "derived from `display`", which its
+  own two examples disproved. It is derived from the source's own name,
+  which is why `dk` has display `Banks of Superior Temporal Sulcus` and
+  region `bankssts`
+- `data-raw/refresh_sysdata_metadata.R` reached into atlases with `$`, which
+  S7 rejects, so correcting a metadata column was impossible without a full
+  FreeSurfer rebuild. It uses the accessors now
+
 # ggseg.formats 0.0.4.9076
 
 - A type declares itself a flatmap by parenting its class to the new

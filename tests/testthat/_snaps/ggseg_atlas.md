@@ -26,16 +26,16 @@
       9  left        inferiortemporal        lh_inferiortemporal
       10 left        isthmuscingulate        lh_isthmuscingulate
                                    display         lobe
-      1  banks of superior temporal sulcus     temporal
-      2          caudal anterior cingulate    cingulate
-      3              caudal middle frontal      frontal
-      4                    corpus callosum white matter
-      5                             cuneus    occipital
-      6                         entorhinal     temporal
-      7                           fusiform     temporal
-      8                  inferior parietal     parietal
-      9                  inferior temporal     temporal
-      10                 isthmus cingulate    cingulate
+      1  Banks of Superior Temporal Sulcus     temporal
+      2          Caudal Anterior Cingulate    cingulate
+      3              Caudal Middle Frontal      frontal
+      4                    Corpus Callosum white matter
+      5                             Cuneus    occipital
+      6                         Entorhinal     temporal
+      7                           Fusiform     temporal
+      8                  Inferior Parietal     parietal
+      9                  Inferior Temporal     temporal
+      10                 Isthmus Cingulate    cingulate
     Message
       ... with 60 more rows
 
@@ -60,9 +60,9 @@
       2 left caudalanteriorcingulate lh_caudalanteriorcingulate
       3 left     caudalmiddlefrontal     lh_caudalmiddlefrontal
                                   display      lobe
-      1 banks of superior temporal sulcus  temporal
-      2         caudal anterior cingulate cingulate
-      3             caudal middle frontal   frontal
+      1 Banks of Superior Temporal Sulcus  temporal
+      2         Caudal Anterior Cingulate cingulate
+      3             Caudal Middle Frontal   frontal
     Message
       ... with 67 more rows
 
@@ -90,12 +90,12 @@
       5 left                  cuneus                  lh_cuneus
       6 left              entorhinal              lh_entorhinal
                                   display         lobe
-      1 banks of superior temporal sulcus     temporal
-      2         caudal anterior cingulate    cingulate
-      3             caudal middle frontal      frontal
-      4                   corpus callosum white matter
-      5                            cuneus    occipital
-      6                        entorhinal     temporal
+      1 Banks of Superior Temporal Sulcus     temporal
+      2         Caudal Anterior Cingulate    cingulate
+      3             Caudal Middle Frontal      frontal
+      4                   Corpus Callosum white matter
+      5                            Cuneus    occipital
+      6                        Entorhinal     temporal
     Message
       ... with 64 more rows
 
@@ -127,16 +127,16 @@
       9  midline cc splenium cc.splenium.bbr.prep cc.splenium
       10    left          af       lh.af.bbr.prep       lh.af
                                  display     tract_group
-      1              anterior commissure      commissure
-      2     corpus callosum body central corpus callosum
-      3    corpus callosum body parietal corpus callosum
-      4  corpus callosum body prefrontal corpus callosum
-      5    corpus callosum body premotor corpus callosum
-      6    corpus callosum body temporal corpus callosum
-      7             corpus callosum genu corpus callosum
-      8          corpus callosum rostrum corpus callosum
-      9         corpus callosum splenium corpus callosum
-      10              arcuate fasciculus     association
+      1              Anterior Commissure      commissure
+      2     Corpus Callosum Body Central corpus callosum
+      3    Corpus Callosum Body Parietal corpus callosum
+      4  Corpus Callosum Body Prefrontal corpus callosum
+      5    Corpus Callosum Body Premotor corpus callosum
+      6    Corpus Callosum Body Temporal corpus callosum
+      7             Corpus Callosum Genu corpus callosum
+      8          Corpus Callosum Rostrum corpus callosum
+      9         Corpus Callosum Splenium corpus callosum
+      10              Arcuate Fasciculus     association
     Message
       ... with 32 more rows
 
@@ -157,16 +157,16 @@
       --------------------------------------------------------------------------------
     Output
             hemi            region                  label              display
-      1     left cerebellum cortex Left-Cerebellum-Cortex    cerebellum cortex
-      2     left          thalamus          Left-Thalamus             thalamus
-      3     left           caudate           Left-Caudate              caudate
-      4     left           putamen           Left-Putamen              putamen
-      5     left          pallidum          Left-Pallidum             pallidum
-      6  midline        brain stem             Brain-Stem           brain stem
-      7     left       hippocampus       Left-Hippocampus          hippocampus
-      8     left          amygdala          Left-Amygdala             amygdala
-      9     left    accumbens area    Left-Accumbens-area            accumbens
-      10    left         ventraldc         Left-VentralDC ventral diencephalon
+      1     left cerebellum cortex Left-Cerebellum-Cortex    Cerebellum Cortex
+      2     left          thalamus          Left-Thalamus             Thalamus
+      3     left           caudate           Left-Caudate              Caudate
+      4     left           putamen           Left-Putamen              Putamen
+      5     left          pallidum          Left-Pallidum             Pallidum
+      6  midline        brain stem             Brain-Stem           Brain Stem
+      7     left       hippocampus       Left-Hippocampus          Hippocampus
+      8     left          amygdala          Left-Amygdala             Amygdala
+      9     left    accumbens area    Left-Accumbens-area            Accumbens
+      10    left         ventraldc         Left-VentralDC Ventral Diencephalon
              structure
       1     cerebellum
       2  basal ganglia
@@ -209,16 +209,16 @@
       9  left        inferiortemporal        lh_inferiortemporal
       10 left        isthmuscingulate        lh_isthmuscingulate
                                    display         lobe
-      1  banks of superior temporal sulcus     temporal
-      2          caudal anterior cingulate    cingulate
-      3              caudal middle frontal      frontal
-      4                    corpus callosum white matter
-      5                             cuneus    occipital
-      6                         entorhinal     temporal
-      7                           fusiform     temporal
-      8                  inferior parietal     parietal
-      9                  inferior temporal     temporal
-      10                 isthmus cingulate    cingulate
+      1  Banks of Superior Temporal Sulcus     temporal
+      2          Caudal Anterior Cingulate    cingulate
+      3              Caudal Middle Frontal      frontal
+      4                    Corpus Callosum white matter
+      5                             Cuneus    occipital
+      6                         Entorhinal     temporal
+      7                           Fusiform     temporal
+      8                  Inferior Parietal     parietal
+      9                  Inferior Temporal     temporal
+      10                 Isthmus Cingulate    cingulate
     Message
       ... with 60 more rows
 
@@ -269,16 +269,16 @@
       9  left        inferiortemporal        lh_inferiortemporal
       10 left        isthmuscingulate        lh_isthmuscingulate
                                    display         lobe
-      1  banks of superior temporal sulcus     temporal
-      2          caudal anterior cingulate    cingulate
-      3              caudal middle frontal      frontal
-      4                    corpus callosum white matter
-      5                             cuneus    occipital
-      6                         entorhinal     temporal
-      7                           fusiform     temporal
-      8                  inferior parietal     parietal
-      9                  inferior temporal     temporal
-      10                 isthmus cingulate    cingulate
+      1  Banks of Superior Temporal Sulcus     temporal
+      2          Caudal Anterior Cingulate    cingulate
+      3              Caudal Middle Frontal      frontal
+      4                    Corpus Callosum white matter
+      5                             Cuneus    occipital
+      6                         Entorhinal     temporal
+      7                           Fusiform     temporal
+      8                  Inferior Parietal     parietal
+      9                  Inferior Temporal     temporal
+      10                 Isthmus Cingulate    cingulate
     Message
       ... with 60 more rows
 

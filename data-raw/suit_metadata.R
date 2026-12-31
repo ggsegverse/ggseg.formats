@@ -31,18 +31,18 @@ suit_metadata <- data.frame(
     "Fastigial"
   ),
   display = c(
-    "lobules I-IV",
-    "lobule V",
-    "lobule VI",
+    "Lobules I-IV",
+    "Lobule V",
+    "Lobule VI",
     "Crus I",
     "Crus II",
-    "lobule VIIb",
-    "lobule VIIIa",
-    "lobule VIIIb",
-    "lobule IX",
-    "lobule X",
-    "dentate nucleus",
-    "interposed nucleus",
-    "fastigial nucleus"
+    "Lobule VIIb",
+    "Lobule VIIIa",
+    "Lobule VIIIb",
+    "Lobule IX",
+    "Lobule X",
+    "Dentate Nucleus",
+    "Interposed Nucleus",
+    "Fastigial Nucleus"
   )
 )

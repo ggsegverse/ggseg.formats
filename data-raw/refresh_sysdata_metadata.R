@@ -31,7 +31,7 @@ apply_metadata <- function(
   meta_key,
   extra = character()
 ) {
-  core <- atlas$core
+  core <- ggseg.formats::atlas_core(atlas)
   cols <- intersect(
     c("region", "display", "label_short", extra),
     names(metadata)
@@ -52,8 +52,7 @@ apply_metadata <- function(
     ),
     setdiff(names(core), c("hemi", "region", "label", "label_short", "display"))
   )
-  atlas$core <- core[, ordered, drop = FALSE]
-  atlas
+  ggseg.formats::set_atlas_core(atlas, core[, ordered, drop = FALSE])
 }
 
 env$.dk_atlas <- apply_metadata(
@@ -105,7 +104,7 @@ for (nm in names(legacy_regions)) {
   atlas <- env[[paste0(".", nm, "_atlas")]]
   stopifnot(
     "every recorded legacy label must still exist" = all(
-      legacy_regions[[nm]]$label %in% atlas$core$label
+      legacy_regions[[nm]]$label %in% ggseg.formats::atlas_core(atlas)$label
     )
   )
 }

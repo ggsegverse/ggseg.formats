@@ -5,10 +5,10 @@
 # there is no `hemi` column (hemisphere is assigned per annotation file when
 # the atlas is built). `lobe` groups regions.
 #
-# `display` holds the curated long-form display name. For this atlas it
-# coincides
-# with the `region` value CRAN 0.0.4 shipped, because the annotation's
-# spelled-out names already read well; that is a coincidence, not the contract.
+# `display` holds the curated long-form display name, title-cased as every
+# `display` in the ecosystem is. Its words are the ones CRAN 0.0.4 shipped as
+# `region`, because the annotation's spelled-out names already read well; that
+# is a coincidence, not the contract, and the casing differs.
 # Migration from the old keys goes through `legacy_region_map()`.
 #
 # Based on: https://surfer.nmr.mgh.harvard.edu/fswiki/CorticalParcellation
@@ -52,41 +52,41 @@ dk_metadata <- data.frame(
     "transversetemporal"
   ),
   display = c(
-    "banks of superior temporal sulcus",
-    "caudal anterior cingulate",
-    "caudal middle frontal",
-    "corpus callosum",
-    "cuneus",
-    "entorhinal",
-    "frontal pole",
-    "fusiform",
-    "inferior parietal",
-    "inferior temporal",
-    "insula",
-    "isthmus cingulate",
-    "lateral occipital",
-    "lateral orbitofrontal",
-    "lingual",
-    "medial orbitofrontal",
-    "middle temporal",
-    "paracentral",
-    "parahippocampal",
-    "pars opercularis",
-    "pars orbitalis",
-    "pars triangularis",
-    "pericalcarine",
-    "postcentral",
-    "posterior cingulate",
-    "precentral",
-    "precuneus",
-    "rostral anterior cingulate",
-    "rostral middle frontal",
-    "superior frontal",
-    "superior parietal",
-    "superior temporal",
-    "supramarginal",
-    "temporal pole",
-    "transverse temporal"
+    "Banks of Superior Temporal Sulcus",
+    "Caudal Anterior Cingulate",
+    "Caudal Middle Frontal",
+    "Corpus Callosum",
+    "Cuneus",
+    "Entorhinal",
+    "Frontal Pole",
+    "Fusiform",
+    "Inferior Parietal",
+    "Inferior Temporal",
+    "Insula",
+    "Isthmus Cingulate",
+    "Lateral Occipital",
+    "Lateral Orbitofrontal",
+    "Lingual",
+    "Medial Orbitofrontal",
+    "Middle Temporal",
+    "Paracentral",
+    "Parahippocampal",
+    "Pars Opercularis",
+    "Pars Orbitalis",
+    "Pars Triangularis",
+    "Pericalcarine",
+    "Postcentral",
+    "Posterior Cingulate",
+    "Precentral",
+    "Precuneus",
+    "Rostral Anterior Cingulate",
+    "Rostral Middle Frontal",
+    "Superior Frontal",
+    "Superior Parietal",
+    "Superior Temporal",
+    "Supramarginal",
+    "Temporal Pole",
+    "Transverse Temporal"
   ),
   lobe = c(
     "temporal",

@@ -11,19 +11,26 @@
 #'     hemisphere, and is what user data joins on and what a palette is keyed
 #'     by. Never derived from the others.}
 #'   \item{`display`}{The best human-readable name for the region: what a
-#'     legend or an axis should show. It exists because `region` is derived
-#'     and lossy -- deriving it lowercases and replaces punctuation, so
-#'     `L_V1_ROI` becomes `v1 roi` and the published name is gone.
+#'     legend or an axis should show, and the most spelled-out of the three.
+#'     It exists because `region` is compressed -- deriving `region` strips
+#'     and lower-cases, so `L_V1_ROI` becomes `v1` and the published name is
+#'     gone.
 #'
-#'     Two kinds occur, and both are legitimate. Usually it is the source's
-#'     own name, verbatim, with the hemisphere affix the pipeline added
-#'     taken back off. Sometimes it is curated: `dk` publishes
-#'     `banks of superior temporal sulcus` for the label `lh_bankssts`,
-#'     which is editorial knowledge no amount of stripping would recover.
-#'     [migrate_atlas_display()] therefore fills the column and never
-#'     replaces it.}
-#'   \item{`region`}{A grouping key, derived from `display`. Whether it
-#'     aggregates across hemispheres depends on the source, which is what
+#'     Two kinds occur, and both are legitimate. Usually it is derived from
+#'     the source's own name: separators become spaces and the result is
+#'     title-cased, so `L_V1_ROI` reads `L V1 ROI`. Sometimes it is curated:
+#'     `dk` publishes `Banks of Superior Temporal Sulcus` for the label
+#'     `lh_bankssts`, which is editorial knowledge no amount of stripping
+#'     would recover. Whatever a lookup table declares is used verbatim, and
+#'     [migrate_atlas_display()] fills the column without replacing it.}
+#'   \item{`region`}{A grouping key, sitting between the other two: more
+#'     legible than `label`, less spelled out than `display`, and carrying
+#'     no information another column already holds. It is derived from the
+#'     source's own name -- **not** from `display`, which may have been
+#'     curated into something no derivation would produce -- by stripping
+#'     the hemisphere wherever it appears and dropping generic filler such
+#'     as `region`, `parcel` and `7networks`. Whether it aggregates across
+#'     hemispheres depends on the source, which is what
 #'     [atlas_region_semantics()] reports.}
 #' }
 #'
@@ -33,11 +40,12 @@
 #' hemispheres the same name, so `region` aggregates them and `hemi`
 #' disambiguates: grouping by `region` gives one row per structure.
 #'
-#' A parcellation that numbers its parcels does not. `region_0001` and
-#' `region_0002` are two different parcels, not one structure seen twice,
-#' and no hemisphere-free name exists to recover -- the source never gave
-#' one. There `region` is 1:1 with `label` and grouping by it aggregates
-#' nothing.
+#' A parcellation that numbers its parcels does not. `Region_0001` and
+#' `Region_0002` -- `region` `0001` and `0002`, since the word `region`
+#' names the container rather than the structure -- are two different
+#' parcels, not one structure seen twice, and no hemisphere-free name exists
+#' to recover: the source never gave one. There `region` is 1:1 with `label`
+#' and grouping by it aggregates nothing.
 #'
 #' Both are correct for their source. What was missing was a way to ask
 #' which you have, short of testing whether any name is shared across
