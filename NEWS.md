@@ -1,5 +1,9 @@
-# ggseg.formats 0.0.4.9077
+# ggseg.formats 0.0.4.9078
 
+- `aseg` is rebuilt with `atlas_view_best_regions()`, so it keeps the four
+  views that each draw some structure better than any other view does. The
+  density rule it replaces dropped `axial_1`, the only panel showing the right
+  cerebellar cortex clearly. Its regions, palette and core are unchanged.
 - The bundled atlases' `display` names are title-cased, as every auto-derived
   `display` now is: `Banks of Superior Temporal Sulcus`, `Ventral
   Diencephalon`, `Lobules I-IV`. Only the casing changes -- the words,
