@@ -7,7 +7,7 @@ recoverable; see legacy_region_map()."><meta property="og:description" content="
 each region, as against the short key in region and the atlas identifier
 in label. For the atlases bundled here it is also the region value
 shipped before the 0.1.0 re-keying, which is what makes that re-keying
-recoverable; see legacy_region_map()."><meta property="og:image" content="https://ggsegverse.github.io/ggseg.formats/logo.svg"></head><body>
+recoverable; see legacy_region_map()."><meta property="og:image" content="https://ggsegverse.github.io/ggseg.formats/logo.png"><meta property="og:image:alt" content="The package's ggsegverse hex logo"></head><body>
     <a href="#main" class="visually-hidden-focusable">Skip to contents</a>
 
 
@@ -17,7 +17,7 @@ recoverable; see legacy_region_map()."><meta property="og:image" content="https:
 
     <a class="navbar-brand me-2" href="../index.html">ggseg.formats</a>
 
-    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">0.0.4.9076</small>
+    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">0.0.4.9078</small>
 
 
     <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbar" aria-controls="navbar" aria-expanded="false" aria-label="Toggle navigation">
@@ -119,57 +119,57 @@ the distinct set. A zero-length character vector when the atlas carries no
     <div class="section level2">
     <h2 id="ref-examples">Examples<a class="anchor" aria-label="anchor" href="#ref-examples"></a></h2>
     <div class="sourceCode"><pre class="sourceCode r"><code><span class="r-in"><span><span class="fu">atlas_display</span><span class="op">(</span><span class="fu"><a href="dk.html">dk</a></span><span class="op">(</span><span class="op">)</span><span class="op">)</span></span></span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>  [1] "banks of superior temporal sulcus" "caudal anterior cingulate"        </span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>  [3] "caudal middle frontal"             "corpus callosum"                  </span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>  [5] "cuneus"                            "entorhinal"                       </span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>  [7] "fusiform"                          "inferior parietal"                </span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>  [9] "inferior temporal"                 "isthmus cingulate"                </span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> [11] "lateral occipital"                 "lateral orbitofrontal"            </span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> [13] "lingual"                           "medial orbitofrontal"             </span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> [15] "middle temporal"                   "parahippocampal"                  </span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> [17] "paracentral"                       "pars opercularis"                 </span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> [19] "pars orbitalis"                    "pars triangularis"                </span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> [21] "pericalcarine"                     "postcentral"                      </span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> [23] "posterior cingulate"               "precentral"                       </span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> [25] "precuneus"                         "rostral anterior cingulate"       </span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> [27] "rostral middle frontal"            "superior frontal"                 </span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> [29] "superior parietal"                 "superior temporal"                </span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> [31] "supramarginal"                     "frontal pole"                     </span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> [33] "temporal pole"                     "transverse temporal"              </span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> [35] "insula"                            "banks of superior temporal sulcus"</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> [37] "caudal anterior cingulate"         "caudal middle frontal"            </span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> [39] "corpus callosum"                   "cuneus"                           </span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> [41] "entorhinal"                        "fusiform"                         </span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> [43] "inferior parietal"                 "inferior temporal"                </span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> [45] "isthmus cingulate"                 "lateral occipital"                </span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> [47] "lateral orbitofrontal"             "lingual"                          </span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> [49] "medial orbitofrontal"              "middle temporal"                  </span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> [51] "parahippocampal"                   "paracentral"                      </span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> [53] "pars opercularis"                  "pars orbitalis"                   </span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> [55] "pars triangularis"                 "pericalcarine"                    </span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> [57] "postcentral"                       "posterior cingulate"              </span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> [59] "precentral"                        "precuneus"                        </span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> [61] "rostral anterior cingulate"        "rostral middle frontal"           </span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> [63] "superior frontal"                  "superior parietal"                </span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> [65] "superior temporal"                 "supramarginal"                    </span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> [67] "frontal pole"                      "temporal pole"                    </span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> [69] "transverse temporal"               "insula"                           </span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>  [1] "Banks of Superior Temporal Sulcus" "Caudal Anterior Cingulate"        </span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>  [3] "Caudal Middle Frontal"             "Corpus Callosum"                  </span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>  [5] "Cuneus"                            "Entorhinal"                       </span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>  [7] "Fusiform"                          "Inferior Parietal"                </span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>  [9] "Inferior Temporal"                 "Isthmus Cingulate"                </span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> [11] "Lateral Occipital"                 "Lateral Orbitofrontal"            </span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> [13] "Lingual"                           "Medial Orbitofrontal"             </span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> [15] "Middle Temporal"                   "Parahippocampal"                  </span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> [17] "Paracentral"                       "Pars Opercularis"                 </span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> [19] "Pars Orbitalis"                    "Pars Triangularis"                </span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> [21] "Pericalcarine"                     "Postcentral"                      </span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> [23] "Posterior Cingulate"               "Precentral"                       </span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> [25] "Precuneus"                         "Rostral Anterior Cingulate"       </span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> [27] "Rostral Middle Frontal"            "Superior Frontal"                 </span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> [29] "Superior Parietal"                 "Superior Temporal"                </span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> [31] "Supramarginal"                     "Frontal Pole"                     </span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> [33] "Temporal Pole"                     "Transverse Temporal"              </span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> [35] "Insula"                            "Banks of Superior Temporal Sulcus"</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> [37] "Caudal Anterior Cingulate"         "Caudal Middle Frontal"            </span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> [39] "Corpus Callosum"                   "Cuneus"                           </span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> [41] "Entorhinal"                        "Fusiform"                         </span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> [43] "Inferior Parietal"                 "Inferior Temporal"                </span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> [45] "Isthmus Cingulate"                 "Lateral Occipital"                </span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> [47] "Lateral Orbitofrontal"             "Lingual"                          </span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> [49] "Medial Orbitofrontal"              "Middle Temporal"                  </span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> [51] "Parahippocampal"                   "Paracentral"                      </span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> [53] "Pars Opercularis"                  "Pars Orbitalis"                   </span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> [55] "Pars Triangularis"                 "Pericalcarine"                    </span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> [57] "Postcentral"                       "Posterior Cingulate"              </span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> [59] "Precentral"                        "Precuneus"                        </span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> [61] "Rostral Anterior Cingulate"        "Rostral Middle Frontal"           </span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> [63] "Superior Frontal"                  "Superior Parietal"                </span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> [65] "Superior Temporal"                 "Supramarginal"                    </span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> [67] "Frontal Pole"                      "Temporal Pole"                    </span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> [69] "Transverse Temporal"               "Insula"                           </span>
 <span class="r-in"><span><span class="fu">atlas_display</span><span class="op">(</span><span class="fu"><a href="aseg.html">aseg</a></span><span class="op">(</span><span class="op">)</span><span class="op">)</span></span></span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>  [1] "cerebellum cortex"             "thalamus"                     </span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>  [3] "caudate"                       "putamen"                      </span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>  [5] "pallidum"                      "brain stem"                   </span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>  [7] "hippocampus"                   "amygdala"                     </span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>  [9] "accumbens"                     "ventral diencephalon"         </span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> [11] "vessel"                        "choroid plexus"               </span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> [13] "cerebellum cortex"             "thalamus"                     </span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> [15] "caudate"                       "putamen"                      </span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> [17] "pallidum"                      "hippocampus"                  </span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> [19] "amygdala"                      "accumbens"                    </span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> [21] "ventral diencephalon"          "vessel"                       </span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> [23] "choroid plexus"                "optic chiasm"                 </span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> [25] "corpus callosum posterior"     "corpus callosum mid-posterior"</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> [27] "corpus callosum central"       "corpus callosum mid-anterior" </span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> [29] "corpus callosum anterior"     </span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>  [1] "Cerebellum Cortex"             "Thalamus"                     </span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>  [3] "Caudate"                       "Putamen"                      </span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>  [5] "Pallidum"                      "Brain Stem"                   </span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>  [7] "Hippocampus"                   "Amygdala"                     </span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>  [9] "Accumbens"                     "Ventral Diencephalon"         </span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> [11] "Vessel"                        "Choroid Plexus"               </span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> [13] "Cerebellum Cortex"             "Thalamus"                     </span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> [15] "Caudate"                       "Putamen"                      </span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> [17] "Pallidum"                      "Hippocampus"                  </span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> [19] "Amygdala"                      "Accumbens"                    </span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> [21] "Ventral Diencephalon"          "Vessel"                       </span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> [23] "Choroid Plexus"                "Optic Chiasm"                 </span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> [25] "Corpus Callosum Posterior"     "Corpus Callosum Mid-Posterior"</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> [27] "Corpus Callosum Central"       "Corpus Callosum Mid-Anterior" </span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> [29] "Corpus Callosum Anterior"     </span>
 <span class="r-in"><span></span></span>
 </code></pre></div>
     </div>

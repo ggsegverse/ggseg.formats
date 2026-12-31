@@ -29,7 +29,7 @@
 
     <a class="navbar-brand me-2" href="../index.html">ggseg.formats</a>
 
-    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">0.0.4.9076</small>
+    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">0.0.4.9078</small>
 
 
     <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbar" aria-controls="navbar" aria-expanded="false" aria-label="Toggle navigation">
@@ -125,16 +125,16 @@ atlas to see what that looks like:</p>
 <span><span class="co">#&gt; 9  left        inferiortemporal        lh_inferiortemporal</span></span>
 <span><span class="co">#&gt; 10 left        isthmuscingulate        lh_isthmuscingulate</span></span>
 <span><span class="co">#&gt;                              display         lobe</span></span>
-<span><span class="co">#&gt; 1  banks of superior temporal sulcus     temporal</span></span>
-<span><span class="co">#&gt; 2          caudal anterior cingulate    cingulate</span></span>
-<span><span class="co">#&gt; 3              caudal middle frontal      frontal</span></span>
-<span><span class="co">#&gt; 4                    corpus callosum white matter</span></span>
-<span><span class="co">#&gt; 5                             cuneus    occipital</span></span>
-<span><span class="co">#&gt; 6                         entorhinal     temporal</span></span>
-<span><span class="co">#&gt; 7                           fusiform     temporal</span></span>
-<span><span class="co">#&gt; 8                  inferior parietal     parietal</span></span>
-<span><span class="co">#&gt; 9                  inferior temporal     temporal</span></span>
-<span><span class="co">#&gt; 10                 isthmus cingulate    cingulate</span></span>
+<span><span class="co">#&gt; 1  Banks of Superior Temporal Sulcus     temporal</span></span>
+<span><span class="co">#&gt; 2          Caudal Anterior Cingulate    cingulate</span></span>
+<span><span class="co">#&gt; 3              Caudal Middle Frontal      frontal</span></span>
+<span><span class="co">#&gt; 4                    Corpus Callosum white matter</span></span>
+<span><span class="co">#&gt; 5                             Cuneus    occipital</span></span>
+<span><span class="co">#&gt; 6                         Entorhinal     temporal</span></span>
+<span><span class="co">#&gt; 7                           Fusiform     temporal</span></span>
+<span><span class="co">#&gt; 8                  Inferior Parietal     parietal</span></span>
+<span><span class="co">#&gt; 9                  Inferior Temporal     temporal</span></span>
+<span><span class="co">#&gt; 10                 Isthmus Cingulate    cingulate</span></span>
 <span><span class="co">#&gt; <span style="font-style: italic;">... with 60 more rows</span></span></span></code></pre></div>
 <p>The print method gives you a quick overview: the atlas name, type,
 how many regions it has, which hemispheres are present, what views the
@@ -189,12 +189,12 @@ often include <code>hemi</code> and additional metadata like
 <span><span class="co">#&gt; 5 left                  cuneus                  lh_cuneus</span></span>
 <span><span class="co">#&gt; 6 left              entorhinal              lh_entorhinal</span></span>
 <span><span class="co">#&gt;                             display         lobe</span></span>
-<span><span class="co">#&gt; 1 banks of superior temporal sulcus     temporal</span></span>
-<span><span class="co">#&gt; 2         caudal anterior cingulate    cingulate</span></span>
-<span><span class="co">#&gt; 3             caudal middle frontal      frontal</span></span>
-<span><span class="co">#&gt; 4                   corpus callosum white matter</span></span>
-<span><span class="co">#&gt; 5                            cuneus    occipital</span></span>
-<span><span class="co">#&gt; 6                        entorhinal     temporal</span></span></code></pre></div>
+<span><span class="co">#&gt; 1 Banks of Superior Temporal Sulcus     temporal</span></span>
+<span><span class="co">#&gt; 2         Caudal Anterior Cingulate    cingulate</span></span>
+<span><span class="co">#&gt; 3             Caudal Middle Frontal      frontal</span></span>
+<span><span class="co">#&gt; 4                   Corpus Callosum white matter</span></span>
+<span><span class="co">#&gt; 5                            Cuneus    occipital</span></span>
+<span><span class="co">#&gt; 6                        Entorhinal     temporal</span></span></code></pre></div>
 <p>Finally <code><a href="../reference/atlas_data.html">atlas_data()</a></code> returns the
 <code>ggseg_atlas_data</code> object holding the geometry. Its contents
 depend on the atlas type, and in practice you want one of the geometry
@@ -274,7 +274,7 @@ long-form display name). Most atlases also carry <code>hemi</code>:</p>
 <span><span class="co">#&gt;  $ hemi   : chr  "left" "left" "left" "left" ...</span></span>
 <span><span class="co">#&gt;  $ region : chr  "bankssts" "caudalanteriorcingulate" "caudalmiddlefrontal" "corpuscallosum" ...</span></span>
 <span><span class="co">#&gt;  $ label  : chr  "lh_bankssts" "lh_caudalanteriorcingulate" "lh_caudalmiddlefrontal" "lh_corpuscallosum" ...</span></span>
-<span><span class="co">#&gt;  $ display: chr  "banks of superior temporal sulcus" "caudal anterior cingulate" "caudal middle frontal" "corpus callosum" ...</span></span>
+<span><span class="co">#&gt;  $ display: chr  "Banks of Superior Temporal Sulcus" "Caudal Anterior Cingulate" "Caudal Middle Frontal" "Corpus Callosum" ...</span></span>
 <span><span class="co">#&gt;  $ lobe   : chr  "temporal" "cingulate" "frontal" "white matter" ...</span></span></code></pre></div>
 <p>Some atlases include additional metadata columns. The <code>dk</code>
 atlas, for instance, has <code>lobe</code>:</p>
@@ -329,8 +329,8 @@ to join geometry):</p>
 names — what you want for a figure legend:</p>
 <div class="sourceCode" id="cb17"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="fu"><a href="https://rdrr.io/r/utils/head.html" class="external-link">head</a></span><span class="op">(</span><span class="fu"><a href="../reference/atlas_display.html">atlas_display</a></span><span class="op">(</span><span class="fu"><a href="../reference/aseg.html">aseg</a></span><span class="op">(</span><span class="op">)</span><span class="op">)</span><span class="op">)</span></span>
-<span><span class="co">#&gt; [1] "cerebellum cortex" "thalamus"          "caudate"          </span></span>
-<span><span class="co">#&gt; [4] "putamen"           "pallidum"          "brain stem"</span></span></code></pre></div>
+<span><span class="co">#&gt; [1] "Cerebellum Cortex" "Thalamus"          "Caudate"          </span></span>
+<span><span class="co">#&gt; [4] "Putamen"           "Pallidum"          "Brain Stem"</span></span></code></pre></div>
 <p><code>region</code> held long-form names itself until version 0.1.0.
 <code><a href="../reference/legacy_region_map.html">legacy_region_map()</a></code> translates those old values to the
 current keys, which is what you need to fix a table or script written
@@ -348,7 +348,7 @@ bundled atlas shipped at 0.0.4, so it is not the same thing as
 <code class="sourceCode R"><span><span class="fu"><a href="../reference/atlas_views.html">atlas_views</a></span><span class="op">(</span><span class="fu"><a href="../reference/dk.html">dk</a></span><span class="op">(</span><span class="op">)</span><span class="op">)</span></span>
 <span><span class="co">#&gt; [1] "inferior" "lateral"  "medial"   "superior"</span></span>
 <span><span class="fu"><a href="../reference/atlas_views.html">atlas_views</a></span><span class="op">(</span><span class="fu"><a href="../reference/aseg.html">aseg</a></span><span class="op">(</span><span class="op">)</span><span class="op">)</span></span>
-<span><span class="co">#&gt; [1] "axial_2"       "coronal_2"     "sagittal_left"</span></span>
+<span><span class="co">#&gt; [1] "axial_1"       "axial_2"       "coronal_2"     "sagittal_left"</span></span>
 <span><span class="fu"><a href="../reference/atlas_views.html">atlas_views</a></span><span class="op">(</span><span class="fu"><a href="../reference/tracula.html">tracula</a></span><span class="op">(</span><span class="op">)</span><span class="op">)</span></span>
 <span><span class="co">#&gt; [1] "superior_axial" "mid_axial"      "inferior_axial" "coronal"       </span></span>
 <span><span class="co">#&gt; [5] "sagittal"</span></span></code></pre></div>
@@ -401,10 +401,10 @@ in:</p>
 <span><span class="co">#&gt; 184    rh_unknown inferior &lt;NA&gt;       &lt;NA&gt;       &lt;NA&gt;    &lt;NA&gt;</span></span>
 <span><span class="co">#&gt; 185    rh_unknown  lateral &lt;NA&gt;       &lt;NA&gt;       &lt;NA&gt;    &lt;NA&gt;</span></span>
 <span><span class="co">#&gt; 186    rh_unknown   medial &lt;NA&gt;       &lt;NA&gt;       &lt;NA&gt;    &lt;NA&gt;</span></span>
-<span><span class="co">#&gt; 1   lh_precentral inferior left precentral precentral frontal</span></span>
-<span><span class="co">#&gt; 2   lh_precentral  lateral left precentral precentral frontal</span></span>
-<span><span class="co">#&gt; 3   lh_precentral   medial left precentral precentral frontal</span></span>
-<span><span class="co">#&gt; 4   lh_precentral superior left precentral precentral frontal</span></span>
+<span><span class="co">#&gt; 1   lh_precentral inferior left precentral Precentral frontal</span></span>
+<span><span class="co">#&gt; 2   lh_precentral  lateral left precentral Precentral frontal</span></span>
+<span><span class="co">#&gt; 3   lh_precentral   medial left precentral Precentral frontal</span></span>
+<span><span class="co">#&gt; 4   lh_precentral superior left precentral Precentral frontal</span></span>
 <span><span class="co">#&gt;                           geometry  colour</span></span>
 <span><span class="co">#&gt; 181 MULTIPOLYGON (((60.04165 58...    &lt;NA&gt;</span></span>
 <span><span class="co">#&gt; 182 MULTIPOLYGON (((306.684 22....    &lt;NA&gt;</span></span>
@@ -435,16 +435,16 @@ rendering:</p>
 <span><span class="co">#&gt; 9         lh_inferiortemporal &lt;int [271]&gt; left        inferiortemporal</span></span>
 <span><span class="co">#&gt; 10        lh_isthmuscingulate &lt;int [123]&gt; left        isthmuscingulate</span></span>
 <span><span class="co">#&gt;                              display         lobe  colour</span></span>
-<span><span class="co">#&gt; 1  banks of superior temporal sulcus     temporal #196428</span></span>
-<span><span class="co">#&gt; 2          caudal anterior cingulate    cingulate #7D64A0</span></span>
-<span><span class="co">#&gt; 3              caudal middle frontal      frontal #641900</span></span>
-<span><span class="co">#&gt; 4                    corpus callosum white matter #784632</span></span>
-<span><span class="co">#&gt; 5                             cuneus    occipital #DC1464</span></span>
-<span><span class="co">#&gt; 6                         entorhinal     temporal #DC140A</span></span>
-<span><span class="co">#&gt; 7                           fusiform     temporal #B4DC8C</span></span>
-<span><span class="co">#&gt; 8                  inferior parietal     parietal #DC3CDC</span></span>
-<span><span class="co">#&gt; 9                  inferior temporal     temporal #B42878</span></span>
-<span><span class="co">#&gt; 10                 isthmus cingulate    cingulate #8C148C</span></span>
+<span><span class="co">#&gt; 1  Banks of Superior Temporal Sulcus     temporal #196428</span></span>
+<span><span class="co">#&gt; 2          Caudal Anterior Cingulate    cingulate #7D64A0</span></span>
+<span><span class="co">#&gt; 3              Caudal Middle Frontal      frontal #641900</span></span>
+<span><span class="co">#&gt; 4                    Corpus Callosum white matter #784632</span></span>
+<span><span class="co">#&gt; 5                             Cuneus    occipital #DC1464</span></span>
+<span><span class="co">#&gt; 6                         Entorhinal     temporal #DC140A</span></span>
+<span><span class="co">#&gt; 7                           Fusiform     temporal #B4DC8C</span></span>
+<span><span class="co">#&gt; 8                  Inferior Parietal     parietal #DC3CDC</span></span>
+<span><span class="co">#&gt; 9                  Inferior Temporal     temporal #B42878</span></span>
+<span><span class="co">#&gt; 10                 Isthmus Cingulate    cingulate #8C148C</span></span>
 <span><span class="co">#&gt; <span style="font-style: italic;">... with 60 more rows</span></span></span></code></pre></div>
 <p><code><a href="../reference/atlas_meshes.html">atlas_meshes()</a></code> returns mesh data for subcortical or
 tract 3D rendering:</p>

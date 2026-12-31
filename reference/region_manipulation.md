@@ -236,15 +236,15 @@ dk() |> atlas_region_remove(first_region, match_on = "region")
 #> 9  left        isthmuscingulate        lh_isthmuscingulate
 #> 10 left        lateraloccipital        lh_lateraloccipital
 #>                      display         lobe
-#> 1  caudal anterior cingulate    cingulate
-#> 2      caudal middle frontal      frontal
-#> 3            corpus callosum white matter
-#> 4                     cuneus    occipital
-#> 5                 entorhinal     temporal
-#> 6                   fusiform     temporal
-#> 7          inferior parietal     parietal
-#> 8          inferior temporal     temporal
-#> 9          isthmus cingulate    cingulate
-#> 10         lateral occipital    occipital
+#> 1  Caudal Anterior Cingulate    cingulate
+#> 2      Caudal Middle Frontal      frontal
+#> 3            Corpus Callosum white matter
+#> 4                     Cuneus    occipital
+#> 5                 Entorhinal     temporal
+#> 6                   Fusiform     temporal
+#> 7          Inferior Parietal     parietal
+#> 8          Inferior Temporal     temporal
+#> 9          Isthmus Cingulate    cingulate
+#> 10         Lateral Occipital    occipital
 #> ... with 58 more rows
 ```

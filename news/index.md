@@ -1,5 +1,27 @@
 # Changelog
 
+## ggseg.formats 0.0.4.9078
+
+- `aseg` is rebuilt with `atlas_view_best_regions()`, so it keeps the
+  four views that each draw some structure better than any other view
+  does. The density rule it replaces dropped `axial_1`, the only panel
+  showing the right cerebellar cortex clearly. Its regions, palette and
+  core are unchanged.
+- The bundled atlases’ `display` names are title-cased, as every
+  auto-derived `display` now is: `Banks of Superior Temporal Sulcus`,
+  `Ventral Diencephalon`, `Lobules I-IV`. Only the casing changes – the
+  words, `region` and `label` are untouched, and punctuation is
+  preserved, so a range like `I-IV` and a compound like `Mid-Anterior`
+  survive intact. Code matching a display name literally needs updating;
+  code keyed on `label`, as it should be, does not
+- `core_contract` described `region` as “derived from `display`”, which
+  its own two examples disproved. It is derived from the source’s own
+  name, which is why `dk` has display
+  `Banks of Superior Temporal Sulcus` and region `bankssts`
+- `data-raw/refresh_sysdata_metadata.R` reached into atlases with `$`,
+  which S7 rejects, so correcting a metadata column was impossible
+  without a full FreeSurfer rebuild. It uses the accessors now
+
 ## ggseg.formats 0.0.4.9076
 
 - A type declares itself a flatmap by parenting its class to the new

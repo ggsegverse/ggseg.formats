@@ -149,7 +149,7 @@ tells you what 2D views an atlas has:
 ``` r
 
 atlas_views(aseg())
-#> [1] "axial_2"       "coronal_2"     "sagittal_left"
+#> [1] "axial_1"       "axial_2"       "coronal_2"     "sagittal_left"
 ```
 
 [`atlas_view_keep()`](https://ggsegverse.github.io/ggseg.formats/reference/view_manipulation.md)
@@ -172,7 +172,7 @@ Or remove several views at once by passing a vector:
 
 fewer <- atlas_view_remove(aseg(), c("axial_2", "coronal_2"))
 atlas_views(fewer)
-#> [1] "sagittal_left"
+#> [1] "axial_1"       "sagittal_left"
 ```
 
 ## Cleaning up geometry
@@ -306,16 +306,16 @@ publication_aseg
 #> ✔ ggseg3d (meshes)
 #> ────────────────────────────────────────────────────────────────────────────────
 #>       hemi            region                  label              display
-#> 1     left cerebellum cortex Left-Cerebellum-Cortex    cerebellum cortex
-#> 2     left          thalamus          Left-Thalamus             thalamus
-#> 3     left           caudate           Left-Caudate              caudate
-#> 4     left           putamen           Left-Putamen              putamen
-#> 5     left          pallidum          Left-Pallidum             pallidum
-#> 6  midline        brain stem             Brain-Stem           brain stem
-#> 7     left       hippocampus       Left-Hippocampus          hippocampus
-#> 8     left          amygdala          Left-Amygdala             amygdala
-#> 9     left         ventraldc         Left-VentralDC ventral diencephalon
-#> 10    left            vessel            Left-vessel               vessel
+#> 1     left cerebellum cortex Left-Cerebellum-Cortex    Cerebellum Cortex
+#> 2     left          thalamus          Left-Thalamus             Thalamus
+#> 3     left           caudate           Left-Caudate              Caudate
+#> 4     left           putamen           Left-Putamen              Putamen
+#> 5     left          pallidum          Left-Pallidum             Pallidum
+#> 6  midline        brain stem             Brain-Stem           Brain Stem
+#> 7     left       hippocampus       Left-Hippocampus          Hippocampus
+#> 8     left          amygdala          Left-Amygdala             Amygdala
+#> 9     left         ventraldc         Left-VentralDC Ventral Diencephalon
+#> 10    left            vessel            Left-vessel               Vessel
 #>        structure
 #> 1     cerebellum
 #> 2  basal ganglia

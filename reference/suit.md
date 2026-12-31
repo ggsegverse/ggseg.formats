@@ -103,13 +103,13 @@ suit()
 #> ✔ ggseg3d (meshes)
 #> ────────────────────────────────────────────────────────────────────────────────
 #>       hemi region        label      display
-#> 1     left   I_IV    left_I_IV lobules I-IV
-#> 2    right   I_IV   right_I_IV lobules I-IV
-#> 3     left      V       left_V     lobule V
-#> 4    right      V      right_V     lobule V
-#> 5     left     VI      left_VI    lobule VI
-#> 6  midline     VI    vermis_VI    lobule VI
-#> 7    right     VI     right_VI    lobule VI
+#> 1     left   I_IV    left_I_IV Lobules I-IV
+#> 2    right   I_IV   right_I_IV Lobules I-IV
+#> 3     left      V       left_V     Lobule V
+#> 4    right      V      right_V     Lobule V
+#> 5     left     VI      left_VI    Lobule VI
+#> 6  midline     VI    vermis_VI    Lobule VI
+#> 7    right     VI     right_VI    Lobule VI
 #> 8     left  CrusI   left_CrusI       Crus I
 #> 9  midline  CrusI vermis_CrusI       Crus I
 #> 10   right  CrusI  right_CrusI       Crus I

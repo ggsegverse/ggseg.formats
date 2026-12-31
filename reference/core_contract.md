@@ -9,11 +9,12 @@ A parcellation that names its structures anatomically gives both
 hemispheres the same name, so `region` aggregates them and `hemi`
 disambiguates: grouping by `region` gives one row per structure.
 
-A parcellation that numbers its parcels does not. `region_0001` and
-`region_0002` are two different parcels, not one structure seen twice,
-and no hemisphere-free name exists to recover – the source never gave
-one. There `region` is 1:1 with `label` and grouping by it aggregates
-nothing.
+A parcellation that numbers its parcels does not. `Region_0001` and
+`Region_0002` – `region` `0001` and `0002`, since the word `region`
+names the container rather than the structure – are two different
+parcels, not one structure seen twice, and no hemisphere-free name
+exists to recover: the source never gave one. There `region` is 1:1 with
+`label` and grouping by it aggregates nothing.
 
 Both are correct for their source. What was missing was a way to ask
 which you have, short of testing whether any name is shared across

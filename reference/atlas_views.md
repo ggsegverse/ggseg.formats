@@ -55,7 +55,7 @@ Other atlas accessors:
 
 ``` r
 atlas_views(aseg())
-#> [1] "axial_2"       "coronal_2"     "sagittal_left"
+#> [1] "axial_1"       "axial_2"       "coronal_2"     "sagittal_left"
 atlas_views(tracula())
 #> [1] "superior_axial" "mid_axial"      "inferior_axial" "coronal"       
 #> [5] "sagittal"      

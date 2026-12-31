@@ -65,10 +65,10 @@ head(verts)
 #> 5                  lh_cuneus <int [102]> left                  cuneus
 #> 6              lh_entorhinal  <int [48]> left              entorhinal
 #>                             display         lobe  colour
-#> 1 banks of superior temporal sulcus     temporal #196428
-#> 2         caudal anterior cingulate    cingulate #7D64A0
-#> 3             caudal middle frontal      frontal #641900
-#> 4                   corpus callosum white matter #784632
-#> 5                            cuneus    occipital #DC1464
-#> 6                        entorhinal     temporal #DC140A
+#> 1 Banks of Superior Temporal Sulcus     temporal #196428
+#> 2         Caudal Anterior Cingulate    cingulate #7D64A0
+#> 3             Caudal Middle Frontal      frontal #641900
+#> 4                   Corpus Callosum white matter #784632
+#> 5                            Cuneus    occipital #DC1464
+#> 6                        Entorhinal     temporal #DC140A
 ```

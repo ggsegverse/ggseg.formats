@@ -69,15 +69,15 @@ atlas_core_add(dk(), lobes)
 #> 9  left        inferiortemporal        lh_inferiortemporal
 #> 10 left        isthmuscingulate        lh_isthmuscingulate
 #>                              display         lobe network
-#> 1  banks of superior temporal sulcus     temporal       a
-#> 2          caudal anterior cingulate    cingulate       b
-#> 3              caudal middle frontal      frontal    <NA>
-#> 4                    corpus callosum white matter    <NA>
-#> 5                             cuneus    occipital    <NA>
-#> 6                         entorhinal     temporal    <NA>
-#> 7                           fusiform     temporal    <NA>
-#> 8                  inferior parietal     parietal    <NA>
-#> 9                  inferior temporal     temporal    <NA>
-#> 10                 isthmus cingulate    cingulate    <NA>
+#> 1  Banks of Superior Temporal Sulcus     temporal       a
+#> 2          Caudal Anterior Cingulate    cingulate       b
+#> 3              Caudal Middle Frontal      frontal    <NA>
+#> 4                    Corpus Callosum white matter    <NA>
+#> 5                             Cuneus    occipital    <NA>
+#> 6                         Entorhinal     temporal    <NA>
+#> 7                           Fusiform     temporal    <NA>
+#> 8                  Inferior Parietal     parietal    <NA>
+#> 9                  Inferior Temporal     temporal    <NA>
+#> 10                 Isthmus Cingulate    cingulate    <NA>
 #> ... with 60 more rows
 ```

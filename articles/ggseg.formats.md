@@ -47,16 +47,16 @@ dk()
 #> 9  left        inferiortemporal        lh_inferiortemporal
 #> 10 left        isthmuscingulate        lh_isthmuscingulate
 #>                              display         lobe
-#> 1  banks of superior temporal sulcus     temporal
-#> 2          caudal anterior cingulate    cingulate
-#> 3              caudal middle frontal      frontal
-#> 4                    corpus callosum white matter
-#> 5                             cuneus    occipital
-#> 6                         entorhinal     temporal
-#> 7                           fusiform     temporal
-#> 8                  inferior parietal     parietal
-#> 9                  inferior temporal     temporal
-#> 10                 isthmus cingulate    cingulate
+#> 1  Banks of Superior Temporal Sulcus     temporal
+#> 2          Caudal Anterior Cingulate    cingulate
+#> 3              Caudal Middle Frontal      frontal
+#> 4                    Corpus Callosum white matter
+#> 5                             Cuneus    occipital
+#> 6                         Entorhinal     temporal
+#> 7                           Fusiform     temporal
+#> 8                  Inferior Parietal     parietal
+#> 9                  Inferior Temporal     temporal
+#> 10                 Isthmus Cingulate    cingulate
 #> ... with 60 more rows
 ```
 
@@ -130,12 +130,12 @@ head(atlas_core(dk()))
 #> 5 left                  cuneus                  lh_cuneus
 #> 6 left              entorhinal              lh_entorhinal
 #>                             display         lobe
-#> 1 banks of superior temporal sulcus     temporal
-#> 2         caudal anterior cingulate    cingulate
-#> 3             caudal middle frontal      frontal
-#> 4                   corpus callosum white matter
-#> 5                            cuneus    occipital
-#> 6                        entorhinal     temporal
+#> 1 Banks of Superior Temporal Sulcus     temporal
+#> 2         Caudal Anterior Cingulate    cingulate
+#> 3             Caudal Middle Frontal      frontal
+#> 4                   Corpus Callosum white matter
+#> 5                            Cuneus    occipital
+#> 6                        Entorhinal     temporal
 ```
 
 Finally
@@ -241,7 +241,7 @@ str(atlas_core(dk()))
 #>  $ hemi   : chr  "left" "left" "left" "left" ...
 #>  $ region : chr  "bankssts" "caudalanteriorcingulate" "caudalmiddlefrontal" "corpuscallosum" ...
 #>  $ label  : chr  "lh_bankssts" "lh_caudalanteriorcingulate" "lh_caudalmiddlefrontal" "lh_corpuscallosum" ...
-#>  $ display: chr  "banks of superior temporal sulcus" "caudal anterior cingulate" "caudal middle frontal" "corpus callosum" ...
+#>  $ display: chr  "Banks of Superior Temporal Sulcus" "Caudal Anterior Cingulate" "Caudal Middle Frontal" "Corpus Callosum" ...
 #>  $ lobe   : chr  "temporal" "cingulate" "frontal" "white matter" ...
 ```
 
@@ -316,8 +316,8 @@ legend:
 ``` r
 
 head(atlas_display(aseg()))
-#> [1] "cerebellum cortex" "thalamus"          "caudate"          
-#> [4] "putamen"           "pallidum"          "brain stem"
+#> [1] "Cerebellum Cortex" "Thalamus"          "Caudate"          
+#> [4] "Putamen"           "Pallidum"          "Brain Stem"
 ```
 
 `region` held long-form names itself until version 0.1.0.
@@ -344,7 +344,7 @@ returns the available 2D views:
 atlas_views(dk())
 #> [1] "inferior" "lateral"  "medial"   "superior"
 atlas_views(aseg())
-#> [1] "axial_2"       "coronal_2"     "sagittal_left"
+#> [1] "axial_1"       "axial_2"       "coronal_2"     "sagittal_left"
 atlas_views(tracula())
 #> [1] "superior_axial" "mid_axial"      "inferior_axial" "coronal"       
 #> [5] "sagittal"
@@ -409,10 +409,10 @@ sf_data
 #> 184    rh_unknown inferior <NA>       <NA>       <NA>    <NA>
 #> 185    rh_unknown  lateral <NA>       <NA>       <NA>    <NA>
 #> 186    rh_unknown   medial <NA>       <NA>       <NA>    <NA>
-#> 1   lh_precentral inferior left precentral precentral frontal
-#> 2   lh_precentral  lateral left precentral precentral frontal
-#> 3   lh_precentral   medial left precentral precentral frontal
-#> 4   lh_precentral superior left precentral precentral frontal
+#> 1   lh_precentral inferior left precentral Precentral frontal
+#> 2   lh_precentral  lateral left precentral Precentral frontal
+#> 3   lh_precentral   medial left precentral Precentral frontal
+#> 4   lh_precentral superior left precentral Precentral frontal
 #>                           geometry  colour
 #> 181 MULTIPOLYGON (((60.04165 58...    <NA>
 #> 182 MULTIPOLYGON (((306.684 22....    <NA>
@@ -447,16 +447,16 @@ vert_data
 #> 9         lh_inferiortemporal <int [271]> left        inferiortemporal
 #> 10        lh_isthmuscingulate <int [123]> left        isthmuscingulate
 #>                              display         lobe  colour
-#> 1  banks of superior temporal sulcus     temporal #196428
-#> 2          caudal anterior cingulate    cingulate #7D64A0
-#> 3              caudal middle frontal      frontal #641900
-#> 4                    corpus callosum white matter #784632
-#> 5                             cuneus    occipital #DC1464
-#> 6                         entorhinal     temporal #DC140A
-#> 7                           fusiform     temporal #B4DC8C
-#> 8                  inferior parietal     parietal #DC3CDC
-#> 9                  inferior temporal     temporal #B42878
-#> 10                 isthmus cingulate    cingulate #8C148C
+#> 1  Banks of Superior Temporal Sulcus     temporal #196428
+#> 2          Caudal Anterior Cingulate    cingulate #7D64A0
+#> 3              Caudal Middle Frontal      frontal #641900
+#> 4                    Corpus Callosum white matter #784632
+#> 5                             Cuneus    occipital #DC1464
+#> 6                         Entorhinal     temporal #DC140A
+#> 7                           Fusiform     temporal #B4DC8C
+#> 8                  Inferior Parietal     parietal #DC3CDC
+#> 9                  Inferior Temporal     temporal #B42878
+#> 10                 Isthmus Cingulate    cingulate #8C148C
 #> ... with 60 more rows
 ```
 

@@ -115,16 +115,16 @@ tracula()
 #> 9  midline cc splenium cc.splenium.bbr.prep cc.splenium
 #> 10    left          af       lh.af.bbr.prep       lh.af
 #>                            display     tract_group
-#> 1              anterior commissure      commissure
-#> 2     corpus callosum body central corpus callosum
-#> 3    corpus callosum body parietal corpus callosum
-#> 4  corpus callosum body prefrontal corpus callosum
-#> 5    corpus callosum body premotor corpus callosum
-#> 6    corpus callosum body temporal corpus callosum
-#> 7             corpus callosum genu corpus callosum
-#> 8          corpus callosum rostrum corpus callosum
-#> 9         corpus callosum splenium corpus callosum
-#> 10              arcuate fasciculus     association
+#> 1              Anterior Commissure      commissure
+#> 2     Corpus Callosum Body Central corpus callosum
+#> 3    Corpus Callosum Body Parietal corpus callosum
+#> 4  Corpus Callosum Body Prefrontal corpus callosum
+#> 5    Corpus Callosum Body Premotor corpus callosum
+#> 6    Corpus Callosum Body Temporal corpus callosum
+#> 7             Corpus Callosum Genu corpus callosum
+#> 8          Corpus Callosum Rostrum corpus callosum
+#> 9         Corpus Callosum Splenium corpus callosum
+#> 10              Arcuate Fasciculus     association
 #> ... with 32 more rows
 plot(tracula())
 
