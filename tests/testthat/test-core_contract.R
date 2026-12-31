@@ -111,10 +111,10 @@ describe("migrate_atlas_display()", {
   })
 
   it("never overwrites a curated display name", {
-    # dk publishes 'banks of superior temporal sulcus'.
+    # dk publishes 'Banks of Superior Temporal Sulcus'.
     atlas <- dk()
     curated <- atlas_display(atlas)[1]
-    expect_identical(curated, "banks of superior temporal sulcus")
+    expect_identical(curated, "Banks of Superior Temporal Sulcus")
     expect_identical(atlas_display(migrate_atlas_display(atlas))[1], curated)
   })
 

@@ -35,16 +35,16 @@
       9         lh_inferiortemporal <int [271]> left        inferiortemporal
       10        lh_isthmuscingulate <int [123]> left        isthmuscingulate
                                    display         lobe  colour
-      1  banks of superior temporal sulcus     temporal #196428
-      2          caudal anterior cingulate    cingulate #7D64A0
-      3              caudal middle frontal      frontal #641900
-      4                    corpus callosum white matter #784632
-      5                             cuneus    occipital #DC1464
-      6                         entorhinal     temporal #DC140A
-      7                           fusiform     temporal #B4DC8C
-      8                  inferior parietal     parietal #DC3CDC
-      9                  inferior temporal     temporal #B42878
-      10                 isthmus cingulate    cingulate #8C148C
+      1  Banks of Superior Temporal Sulcus     temporal #196428
+      2          Caudal Anterior Cingulate    cingulate #7D64A0
+      3              Caudal Middle Frontal      frontal #641900
+      4                    Corpus Callosum white matter #784632
+      5                             Cuneus    occipital #DC1464
+      6                         Entorhinal     temporal #DC140A
+      7                           Fusiform     temporal #B4DC8C
+      8                  Inferior Parietal     parietal #DC3CDC
+      9                  Inferior Temporal     temporal #B42878
+      10                 Isthmus Cingulate    cingulate #8C148C
     Message
       ... with 60 more rows
 

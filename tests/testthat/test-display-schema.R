@@ -62,7 +62,7 @@ describe("atlas_display", {
     result <- atlas_display(dk())
     expect_type(result, "character")
     expect_identical(result, atlas_core(dk())$display)
-    expect_true("banks of superior temporal sulcus" %in% result)
+    expect_true("Banks of Superior Temporal Sulcus" %in% result)
   })
 
   it("works for every bundled atlas", {
@@ -523,10 +523,10 @@ describe("display is the curated display name, not the legacy key", {
     core <- atlas_core(aseg())
     name_of <- function(label) core$display[core$label == label]
 
-    expect_identical(name_of("Left-VentralDC"), "ventral diencephalon")
-    expect_identical(name_of("Left-Accumbens-area"), "accumbens")
-    expect_identical(name_of("CC_Posterior"), "corpus callosum posterior")
-    expect_identical(name_of("CC_Mid_Anterior"), "corpus callosum mid-anterior")
+    expect_identical(name_of("Left-VentralDC"), "Ventral Diencephalon")
+    expect_identical(name_of("Left-Accumbens-area"), "Accumbens")
+    expect_identical(name_of("CC_Posterior"), "Corpus Callosum Posterior")
+    expect_identical(name_of("CC_Mid_Anterior"), "Corpus Callosum Mid-Anterior")
   })
 
   it("does not reuse the 0.0.4 region strings as aseg display names", {
@@ -544,10 +544,10 @@ describe("display is the curated display name, not the legacy key", {
 
     expect_match(
       name_of("lh.slf1.bbr.prep"),
-      "superior longitudinal fasciculus I",
+      "Superior Longitudinal Fasciculus I",
       fixed = TRUE
     )
-    expect_identical(name_of("cc.genu.bbr.prep"), "corpus callosum genu")
+    expect_identical(name_of("cc.genu.bbr.prep"), "Corpus Callosum Genu")
   })
 
   it("does not reuse the 0.0.4 region strings as tracula display names", {
